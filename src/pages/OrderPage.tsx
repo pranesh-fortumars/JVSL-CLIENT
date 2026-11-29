@@ -58,6 +58,8 @@ import { HeartPulse, BookOpen, AlertTriangle, Star, ThumbsUp, Send, ChefHat, Sci
 import { MilkbasketCategoryExplorer } from '@/components/MilkbasketCategoryExplorer';
 import { JvlsdAuthenticitySeal } from '@/components/Logo';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
+import { CommunityStickers } from '@/components/CommunityStickers';
+import { EmojiFeedbackChart } from '@/components/EmojiFeedbackChart';
 
 type Cart = Record<string, number>; // productId -> quantity
 
@@ -3197,6 +3199,16 @@ function OrderConfirmed({
                 </div>
               </form>
             )}
+          </div>
+
+          {/* Free Digital Gift: WhatsApp Sticker Pack */}
+          <div className="mt-8 text-left">
+            <CommunityStickers compact={true} />
+          </div>
+
+          {/* 1 - 10 Emoji Emotions & Satisfaction Feedback Form */}
+          <div className="mt-8 text-left">
+            <EmojiFeedbackChart />
           </div>
 
           <button onClick={onReset} className="btn-primary mt-8 px-6 py-3">

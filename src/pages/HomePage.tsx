@@ -20,6 +20,7 @@ import { KitchenEmpathyBanner } from '@/components/KitchenEmpathyBanner';
 import { JourneyConnect } from '@/components/JourneyConnect';
 import { RecipePortionCalculator } from '@/components/RecipePortionCalculator';
 import { EmojiFeedbackChart } from '@/components/EmojiFeedbackChart';
+import { CommunityStickers } from '@/components/CommunityStickers';
 import { useAuth } from '@/lib/auth';
 
 const HERO_IMG =
@@ -365,6 +366,13 @@ export function HomePage() {
           <div className="mt-16 max-w-5xl mx-auto">
             <Reveal delay={180}>
               <EmojiFeedbackChart />
+            </Reveal>
+          </div>
+
+          {/* Free Creative WhatsApp Sticker Pack Gallery & Download */}
+          <div className="mt-16 max-w-5xl mx-auto">
+            <Reveal delay={190}>
+              <CommunityStickers />
             </Reveal>
           </div>
 
