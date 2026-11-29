@@ -377,6 +377,7 @@ export type Product = {
   price?: number;
   available_today: boolean;
   display_order: number;
+  min_order_qty?: number; // Minimum order quantity required for delivery (e.g., 3kg leafy veg, 25kg tomato, 5kg fruits)
 };
 
 export type Enquiry = {
@@ -515,37 +516,50 @@ export type SurveyRow = SurveySubmission & {
 };
 
 export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
-  // Vegetables with weight breakdown
-  { name: 'Fresh Tomato (ટામેટા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 40, available_today: true, display_order: 1 },
-  { name: 'Red Onion (ડુંગળી - Immediate Dispatch Only)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 2 },
-  { name: 'Farm Potato (બટાકા - Immediate Dispatch Only)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 35, available_today: true, display_order: 3 },
-  { name: 'Fresh Methi Leaves (લીલી મેથી - 250g / 500g)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 60, available_today: true, display_order: 4 },
-  { name: 'Green Spinach Palak (તાજી પાલક - 250g / 500g)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 5 },
-  { name: 'Cabbage Patta Gobi (કોબીજ)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 35, available_today: true, display_order: 6 },
-  { name: 'Cauliflower Phool Gobi (ફ્લાવર)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 45, available_today: true, display_order: 7 },
-  { name: 'Raw Green Banana (કાચા કેળા - શાક માટે)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 40, available_today: true, display_order: 8 },
+  // Vegetables with weight breakdown and minimum order delivery thresholds
+  { name: 'Fresh Tomato (ટામેટા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 40, available_today: true, display_order: 1, min_order_qty: 25 },
+  { name: 'Red Onion (ડુંગળી)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 2, min_order_qty: 2 },
+  { name: 'Farm Potato (બટાકા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 35, available_today: true, display_order: 3, min_order_qty: 2 },
+  { name: 'Fresh Green Chili (તીખા લીલા મરચા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 60, available_today: true, display_order: 4, min_order_qty: 2 },
+  { name: 'Fresh Green Spring Onion (લીલી ડુંગળી)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 55, available_today: true, display_order: 5, min_order_qty: 2 },
+  { name: 'Fresh Coriander Dhaniya (લીલી કોથમીર / ધાણા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 6, min_order_qty: 2 },
 
-  // Fruits with piece, size, kg weight breakdowns
-  { name: 'Robusta Big Banana (મોટા કેળા - 1 Pc / 6 Pcs / 1 Dozen)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80', unit: 'dozen', price: 60, available_today: true, display_order: 9 },
-  { name: 'Kerala Nendran Banana (કેરાલા કેળા - Per Kg)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 85, available_today: true, display_order: 10 },
-  { name: 'Elaichi Small Banana (એલચી કેળા - Per Kg)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 90, available_today: true, display_order: 11 },
-  { name: 'Royal Apple Shimla (સફરજન - Medium/Large)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 180, available_today: true, display_order: 12 },
-  { name: 'Sweet Orange Mosambi (મોસંબી)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 80, available_today: true, display_order: 13 },
-  { name: 'Nagpur Orange (સંતરા)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 95, available_today: true, display_order: 14 },
-  { name: 'Fresh Pineapple (અનાનસ - Per Piece / Whole)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80', unit: 'piece', price: 75, available_today: true, display_order: 15 },
-  { name: 'Green Kiwi (કીવી - Pack of 3 / Size Grade)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80', unit: 'pack', price: 90, available_today: true, display_order: 16 },
-  { name: 'Sweet Chiku Sapota (ચીકુ)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1596450514735-2425897368ce?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 65, available_today: true, display_order: 17 },
-  { name: 'Muskmelon Kharbooja (શક્કરટેટી)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 18 },
-  { name: 'Fresh Grapes (દ્રાક્ષ - Green Seedless)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 110, available_today: true, display_order: 19 },
-  { name: 'Red Dragon Fruit (ડ્રેગન ફ્રુટ)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1527325678964-54921661f888?auto=format&fit=crop&w=600&q=80', unit: 'piece', price: 95, available_today: true, display_order: 20 },
-  { name: 'Ruby Pomegranate (દાડમ - Grade A)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 160, available_today: true, display_order: 21 },
-  { name: 'Combo Whole Fruit Harvest Basket (સંપૂર્ણ ફ્રૂટ કોમ્બો - 1.5kg / 2.5kg)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 240, available_today: true, display_order: 22 },
+  // 3kg Minimum Delivery Items (All Leafy Veg, Muttar, Green Tuvar, Gavar)
+  { name: 'Fresh Green Muttar Peas (લીલા વટાણા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1587735243615-c03f25aaff15?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 70, available_today: true, display_order: 7, min_order_qty: 3 },
+  { name: 'Fresh Green Tuvar Lilva (લીલી તુવેર દાણા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 90, available_today: true, display_order: 8, min_order_qty: 3 },
+  { name: 'Fresh Cluster Beans Gavar (દેશી ગુવાર)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 65, available_today: true, display_order: 9, min_order_qty: 3 },
+  { name: 'Fresh Methi Leaves (લીલી મેથી - Leafy Veg)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 60, available_today: true, display_order: 10, min_order_qty: 3 },
+  { name: 'Green Spinach Palak (તાજી પાલક - Leafy Veg)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 11, min_order_qty: 3 },
+
+  // 5kg Minimum Delivery Items (Full Garlic, Mooli, All Fruits)
+  { name: 'Full Garlic Bulbs (આખું લસણ)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 180, available_today: true, display_order: 12, min_order_qty: 5 },
+  { name: 'Fresh White Radish Mooli (તાજા મૂળા)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 40, available_today: true, display_order: 13, min_order_qty: 5 },
+
+  // 1kg Minimum Delivery Items (Soya Leaves)
+  { name: 'Fresh Soya Leaves Dill (તાજી સુવા ભાજી / સોયા પાન)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 70, available_today: true, display_order: 14, min_order_qty: 1 },
+
+  // Other Standard Vegetables
+  { name: 'Cabbage Patta Gobi (કોબીજ)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 35, available_today: true, display_order: 15 },
+  { name: 'Cauliflower Phool Gobi (ફ્લાવર)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 45, available_today: true, display_order: 16 },
+  { name: 'Raw Green Banana (કાચા કેળા - શાક માટે)', category: 'vegetable', image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 40, available_today: true, display_order: 17 },
+
+  // Fruits (All Fruits: 5kg Min Delivery Threshold)
+  { name: 'Robusta Big Banana (મોટા કેળા - 1 Dozen / Bulk)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80', unit: 'dozen', price: 60, available_today: true, display_order: 18, min_order_qty: 5 },
+  { name: 'Kerala Nendran Banana (કેરાલા કેળા - Per Kg)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 85, available_today: true, display_order: 19, min_order_qty: 5 },
+  { name: 'Elaichi Small Banana (એલચી કેળા - Per Kg)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 90, available_today: true, display_order: 20, min_order_qty: 5 },
+  { name: 'Royal Apple Shimla (સફરજન - Medium/Large)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 180, available_today: true, display_order: 21, min_order_qty: 5 },
+  { name: 'Sweet Orange Mosambi (મોસંબી)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 80, available_today: true, display_order: 22, min_order_qty: 5 },
+  { name: 'Nagpur Orange (સંતરા)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 95, available_today: true, display_order: 23, min_order_qty: 5 },
+  { name: 'Sweet Chiku Sapota (ચીકુ)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1596450514735-2425897368ce?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 65, available_today: true, display_order: 24, min_order_qty: 5 },
+  { name: 'Muskmelon Kharbooja (શક્કરટેટી)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 50, available_today: true, display_order: 25, min_order_qty: 5 },
+  { name: 'Fresh Grapes (દ્રાક્ષ - Green Seedless)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 110, available_today: true, display_order: 26, min_order_qty: 5 },
+  { name: 'Ruby Pomegranate (દાડમ - Grade A)', category: 'fruit', image_url: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80', unit: 'kg', price: 160, available_today: true, display_order: 27, min_order_qty: 5 },
 
   // Dairy Pouch & Packet Options with Detailed Description
-  { name: 'Desi Cow Milk (A2 ગાયનું દૂધ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 35, available_today: true, display_order: 23 },
-  { name: 'Pure Farm Buffalo Milk (ભેંસનું દૂધ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 38, available_today: true, display_order: 24 },
-  { name: 'Fresh Cultured Curd Dahi (તાજું મોળું દહીં - 400g Seal Pack)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=600&q=80', unit: 'pack', price: 40, available_today: true, display_order: 25 },
-  { name: 'Traditional Spiced Chaas (મસાલા છાશ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 18, available_today: true, display_order: 26 },
+  { name: 'Desi Cow Milk (A2 ગાયનું દૂધ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 35, available_today: true, display_order: 28 },
+  { name: 'Pure Farm Buffalo Milk (ભેંસનું દૂધ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 38, available_today: true, display_order: 29 },
+  { name: 'Fresh Cultured Curd Dahi (તાજું મોળું દહીં - 400g Seal Pack)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=600&q=80', unit: 'pack', price: 40, available_today: true, display_order: 30 },
+  { name: 'Traditional Spiced Chaas (મસાલા છાશ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 18, available_today: true, display_order: 31 },
 ];
 
 /**

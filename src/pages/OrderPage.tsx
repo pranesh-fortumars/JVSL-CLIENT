@@ -203,6 +203,24 @@ export function OrderPage() {
   const itemCount = cartItems.length;
   const totalQty = cartItems.reduce((s, i) => s + i.quantity, 0);
 
+  // Minimum Order Delivery Quantity Violations Check
+  const minQtyViolations = useMemo(() => {
+    const violations: { id: string; name: string; current: number; min: number; unit: string }[] = [];
+    cartItems.forEach((it) => {
+      const prod = productById[it.id];
+      if (prod && prod.min_order_qty && it.quantity < prod.min_order_qty) {
+        violations.push({
+          id: it.id,
+          name: prod.name,
+          current: it.quantity,
+          min: prod.min_order_qty,
+          unit: prod.unit,
+        });
+      }
+    });
+    return violations;
+  }, [cartItems, productById]);
+
   const isSelectable = (p: Product) => mode === 'next_day' || p.available_today;
 
   const setQty = (id: string, qty: number) => {
@@ -1046,10 +1064,29 @@ export function OrderPage() {
                 </div>
               </div>
 
+              {/* Minimum Delivery Quantity Notice in Cart */}
+              {minQtyViolations.length > 0 && (
+                <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+                  <p className="font-bold flex items-center gap-1 text-amber-900">
+                    <AlertCircle className="h-3.5 w-3.5 text-amber-700" /> Minimum Order Quantity Required
+                  </p>
+                  <ul className="mt-1 space-y-1 text-[11px] text-amber-900 list-disc pl-4">
+                    {minQtyViolations.map((v) => (
+                      <li key={v.id}>
+                        <strong>{v.name}</strong>: min {v.min}{v.unit} required for delivery (currently {v.current}{v.unit})
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-[10px] text-amber-800 italic">
+                    Please adjust quantity to at least the minimum delivery requirement before proceeding.
+                  </p>
+                </div>
+              )}
+
               <button
                 onClick={() => setStep('checkout')}
-                disabled={itemCount === 0}
-                className="btn-primary mt-5 w-full py-3"
+                disabled={itemCount === 0 || minQtyViolations.length > 0}
+                className="btn-primary mt-5 w-full py-3 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Proceed to checkout <ArrowRight className="h-4 w-4" />
               </button>
@@ -1223,6 +1260,11 @@ function CategoryGroup({
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="font-display text-sm font-bold text-ink-900">{p.name}</h3>
+                    {p.min_order_qty && (
+                      <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase text-amber-900 border border-amber-300">
+                        Min Delivery: {p.min_order_qty} {p.unit}
+                      </span>
+                    )}
                     {seasonalMatch && (
                       <button
                         type="button"
@@ -1306,25 +1348,46 @@ function CategoryGroup({
                     {/* Quick unit chips for flexible weights */}
                     {p.unit === 'kg' && (
                       <div className="flex flex-wrap gap-1">
-                        {[
-                          { label: '250g', val: 0.25 },
-                          { label: '500g', val: 0.5 },
-                          { label: '750g', val: 0.75 },
-                          { label: '1kg', val: 1.0 },
-                        ].map((chip) => (
-                          <button
-                            key={chip.label}
-                            type="button"
-                            onClick={() => onSet(p.id, chip.val)}
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
-                              qty === chip.val
-                                ? 'bg-brand-700 text-white'
-                                : 'bg-ink-100 text-ink-600 hover:bg-ink-200'
-                            }`}
-                          >
-                            {chip.label}
-                          </button>
-                        ))}
+                        {p.min_order_qty && p.min_order_qty >= 2 ? (
+                          [
+                            { label: `${p.min_order_qty}kg (Min)`, val: p.min_order_qty },
+                            { label: `${p.min_order_qty + (p.min_order_qty >= 5 ? 5 : 1)}kg`, val: p.min_order_qty + (p.min_order_qty >= 5 ? 5 : 1) },
+                            { label: `${p.min_order_qty * 2}kg`, val: p.min_order_qty * 2 },
+                          ].map((chip) => (
+                            <button
+                              key={chip.label}
+                              type="button"
+                              onClick={() => onSet(p.id, chip.val)}
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                                qty === chip.val
+                                  ? 'bg-amber-700 text-white'
+                                  : 'bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300'
+                              }`}
+                            >
+                              {chip.label}
+                            </button>
+                          ))
+                        ) : (
+                          [
+                            { label: '250g', val: 0.25 },
+                            { label: '500g', val: 0.5 },
+                            { label: '750g', val: 0.75 },
+                            { label: '1kg', val: 1.0 },
+                          ].map((chip) => (
+                            <button
+                              key={chip.label}
+                              type="button"
+                              onClick={() => onSet(p.id, chip.val)}
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                                qty === chip.val
+                                  ? 'bg-brand-700 text-white'
+                                  : 'bg-ink-100 text-ink-600 hover:bg-ink-200'
+                              }`}
+                            >
+                              {chip.label}
+                            </button>
+                          ))
+                        )}
                       </div>
                     )}
 
