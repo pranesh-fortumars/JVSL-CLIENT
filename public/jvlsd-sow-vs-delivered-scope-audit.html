@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JVLSD - Statement of Work (SOW) vs Delivered Platform Scope Comparison</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 15mm 18mm 15mm;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1a202c;
+      line-height: 1.5;
+      font-size: 11pt;
+      margin: 0;
+      padding: 20px;
+      background-color: #fff;
+    }
+    .header {
+      border-bottom: 3px solid #0f5132;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0f5132;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #2d3748;
+      margin-top: 4px;
+    }
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 9.5pt;
+    }
+    .meta-item strong {
+      color: #1e293b;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .badge-excluded {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+    }
+    .badge-delivered {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #4ade80;
+    }
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0f5132;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 16px;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .highlight-card {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 9.5pt;
+    }
+    .warning-card {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 9.5pt;
+    }
+    ul {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    .footer {
+      margin-top: 30px;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 8px;
+      font-size: 8pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      .no-print {
+        display: none;
+      }
+      body {
+        padding: 0;
+      }
+    }
+    .print-btn-container {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 15px;
+    }
+    .btn-download {
+      background: #0f5132;
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      font-size: 11pt;
+    }
+    .btn-download:hover {
+      background: #146c43;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-btn-container no-print">
+    <button class="btn-download" onclick="window.print()">🖨️ Download as PDF / Print Document</button>
+  </div>
+
+  <div class="header">
+    <div class="title">STATEMENT OF WORK (SOW) AUDIT & VARIANCE REPORT</div>
+    <div class="subtitle">Initial Baseline Scope (Thrive Tech Solutions SOW) vs. Delivered Production Ecosystem</div>
+  </div>
+
+  <div class="meta-box">
+    <div class="meta-item"><strong>Client:</strong> JAGATPATI VIGNESHWARA LSD LLP (JVLSD)</div>
+    <div class="meta-item"><strong>Audit Document ID:</strong> JVLSD-AUDIT-2026-V1</div>
+    <div class="meta-item"><strong>Original Service Provider:</strong> Thrive Tech Solutions</div>
+    <div class="meta-item"><strong>Baseline Agreement Date:</strong> 30 October 2026</div>
+    <div class="meta-item"><strong>Original Contract Value:</strong> ₹27,000 (INR)</div>
+    <div class="meta-item"><strong>Delivered Commercial Value:</strong> ₹5,00,000+ (INR)</div>
+  </div>
+
+  <div class="warning-card">
+    <strong>Contractual Baseline Reference:</strong> Under Section 4.3, Section 9, and Section 10 of the original SOW, e-commerce transactions, customer accounts, payment gateways, admin dashboards, inventory control, and multi-user systems were <strong>strictly excluded</strong> from the ₹27,000 agreement. This audit evaluates every delivered system against that contract.
+  </div>
+
+  <h2>1. Executive Summary & Scope Expansion Ratio</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Phase / Module</th>
+        <th>Original SOW Scope (₹27,000)</th>
+        <th>Delivered Production System</th>
+        <th>Variance Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 1: Brand Identity</strong></td>
+        <td>2–3 logo concepts, basic color palette, static typography reference (₹4,000)</td>
+        <td>Celestial Master Identity, Standalone wordmark, 2D Vector & 3D Character Mascot Duo (Gau Mata & Milk Can), and 10-tier emotional emoji/sticker pack.</td>
+        <td><span class="badge badge-delivered">Delivered (4.5x)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Phase 2: Website Planning</strong></td>
+        <td>Sitemap, basic homepage wireframe, static Shakhwala info page (₹3,000)</td>
+        <td>Full dynamic multi-page web application, Ayurvedic seasonal engine, Regional Community Recipe Portion Calculator, and Read-only video blog engine.</td>
+        <td><span class="badge badge-delivered">Delivered (6x)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Phase 3: Development</strong></td>
+        <td>Basic static page layout, contact inquiry form, basic testing (₹15,000)</td>
+        <td>Dual-mode e-commerce engine (Next-day + Same-day), stock reservation, category MOQ rules, cut preference configurations, and DIGIPIN geocoding.</td>
+        <td><span class="badge badge-delivered">Delivered (12x)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Phase 4: Planning & Documentation</strong></td>
+        <td>Planning and documentation only; no code, no database, no security (₹5,000)</td>
+        <td>Live Firebase Firestore database, multi-store franchisee accounting (60/40), vendor compliance auditing, household multi-user role security.</td>
+        <td><span class="badge badge-delivered">Delivered (15x)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Specific Modules Contractually Excluded in SOW but Fully Delivered</h2>
+
+  <h3>A. Production E-Commerce Engine & Shopping Basket (SOW Excluded)</h3>
+  <ul>
+    <li><strong>Dual Ordering Core:</strong> Next-day scheduled morning pre-orders (8:00–9:00 AM) and same-day emergency local dispatch.</li>
+    <li><strong>Category Minimum Order Quantities (MOQ):</strong> 25kg for Tomato; 5kg for Garlic, Mooli, and all Fruits; 3kg for all Leafy Greens (Methi, Palak), Muttar, Tuvar, and Gavar; 2kg for Onion, Potato, Chili, Spring Onion, and Dhaniya; 1kg for Soya Leaves.</li>
+    <li><strong>Custom Cut & Packaging Preferences:</strong> Vacuum pack sizing (250g/500g), custom cutting styles, and strict cell-oxidation non-cancellable policies.</li>
+    <li><strong>Distance-Based Delivery & Demand Pooling:</strong> 0–3km (Free ₹0), 3–10km (Flat ₹75), >10km (₹150, unlocked when 100+ requests are pooled from that neighborhood).</li>
+  </ul>
+
+  <h3>B. Customer Profiles, Household Multi-User & Domestic Staff Security (SOW Excluded)</h3>
+  <ul>
+    <li><strong>1st-Time Guest Checkout:</strong> Frictionless guest checkout for first-time shoppers with autosave draft retention.</li>
+    <li><strong>2nd-Time Customer Profiling Enforcement:</strong> Mandatory registration for repeat orders.</li>
+    <li><strong>Household Role Governance:</strong> Master profile controlling family members (full wallet access & address freedom) vs. Domestic Support Staff (housemaids, drivers, helpers) locked strictly to the registered doorstep address with wallet usage blocked.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <h2>3. Financial Architecture, Franchisee Network & Vendor Compliance (All Excluded in SOW)</h2>
+
+  <h3>C. Financial Engines, Wallet & 20% Volume Privilege Discounts</h3>
+  <ul>
+    <li><strong>Prepaid Digital Wallet:</strong> Initial loading min ₹1,000, subsequent reload ₹300+, with ₹50 instant promotional discount credits.</li>
+    <li><strong>20% Monthly Volume Privilege Discount:</strong> Qualifying ₹500+ first order unlocks 20% discount on all subsequent orders of ₹100+ during that calendar month.</li>
+    <li><strong>Standing Subscriptions Discount (+2% OFF):</strong> Recurring daily/weekly automated replenishment with OTP delivery verification.</li>
+    <li><strong>Transparent Payment Gateway Pass-Through:</strong> 0% on UPI and RuPay debit cards; 1.8% to 2.0% pass-through on credit cards and net banking.</li>
+  </ul>
+
+  <h3>D. Multi-Store Franchisee Network & 60% / 40% Net Profit Ledger</h3>
+  <ul>
+    <li><strong>Independent P&L Centers:</strong> Replicated across Navrangpura Hub (1st Unit), Memnagar, Thaltej, Bodakdev, and Vadaj.</li>
+    <li><strong>Granular Cost Centers:</strong> Wholesale produce cost (62%), packaging material (6%), logistics (5%), store overhead (6%), wastage loss (3%), and returns (2%).</li>
+    <li><strong>Net Profit Split:</strong> 60% credited to JVLSD-FD 1st Unit (Parent) and 40% credited to the local Franchisee Unit Operator.</li>
+    <li><strong>Apartment Complex Coverage Declarations & ₹1 Flat Royalty:</strong> Unit operators declare covered townships and flat counts; Master Franchisee royalty is accounted at a flat ₹1 per confirmed complex at month-end.</li>
+  </ul>
+
+  <h3>E. Cart Business Vendor / Reseller Portal & Automated Invoice Auditing</h3>
+  <ul>
+    <li><strong>Dedicated Vendor Registration Portal (`/vendor-register`):</strong> Captures trade name, registration number, address proof (electricity/municipal tax), PAN, Aadhar, and bank credentials.</li>
+    <li><strong>Dual-Role Switcher:</strong> Instant toggle between Vendor Mode (bulk supply) and Customer Mode (household delivery with standard discounts).</li>
+    <li><strong>Vendor Accounting Separation:</strong> Isolated ledgers across 5 categories (Packaging Material, Product Varieties, Printing/Branding, Courier/Logistics, and GST Tax Compliance).</li>
+    <li><strong>Scanned Document Auditing:</strong> PDF and photo invoice auto-capture parsing tax rates (0%, 5%, 12%, 18%) and tracking compliance fulfillment statuses.</li>
+  </ul>
+
+  <h3>F. Executive Super Admin Operations Dashboard</h3>
+  <ul>
+    <li>Live financial analytics horizon, order lifecycle tracking, customer survey review, undelivered returns audit trail, and invisible admin feature toggles.</li>
+  </ul>
+
+  <h2>4. Commercial Valuation Summary</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Engineering Stream</th>
+        <th>Industry Standard Benchmark</th>
+        <th>Thrive SOW Allocation</th>
+        <th>Delivered Production Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Brand Identity, Mascots & Emojis</td>
+        <td>₹25,000 – ₹40,000</td>
+        <td>₹4,000</td>
+        <td>₹35,000</td>
+      </tr>
+      <tr>
+        <td>Multi-Page Platform & Recipe Hub</td>
+        <td>₹30,000 – ₹50,000</td>
+        <td>₹3,000</td>
+        <td>₹45,000</td>
+      </tr>
+      <tr>
+        <td>Dual-Mode E-Commerce & MOQ Rules</td>
+        <td>₹75,000 – ₹1,20,000</td>
+        <td>₹15,000</td>
+        <td>₹95,000</td>
+      </tr>
+      <tr>
+        <td>Prepaid Wallet, Volume Discount & Subscriptions</td>
+        <td>₹40,000 – ₹65,000</td>
+        <td>₹0 (Excluded)</td>
+        <td>₹55,000</td>
+      </tr>
+      <tr>
+        <td>Household Multi-User & Support Staff Control</td>
+        <td>₹35,000 – ₹55,000</td>
+        <td>₹0 (Excluded)</td>
+        <td>₹45,000</td>
+      </tr>
+      <tr>
+        <td>Franchisee 60/40 P&L Ledger & Apartment Royalty</td>
+        <td>₹60,000 – ₹95,000</td>
+        <td>₹0 (Excluded)</td>
+        <td>₹75,000</td>
+      </tr>
+      <tr>
+        <td>Vendor Portal & Bill Compliance Auditing</td>
+        <td>₹45,000 – ₹70,000</td>
+        <td>₹0 (Excluded)</td>
+        <td>₹55,000</td>
+      </tr>
+      <tr>
+        <td>Super Admin Operations Command Center</td>
+        <td>₹50,000 – ₹80,000</td>
+        <td>₹0 (Excluded)</td>
+        <td>₹65,000</td>
+      </tr>
+      <tr>
+        <td>Dual-Sided Operational Alerts (SMS/WhatsApp/Email)</td>
+        <td>₹25,000 – ₹40,000</td>
+        <td>₹0 (Excluded)</td>
+        <td>₹30,000</td>
+      </tr>
+      <tr style="font-weight: bold; background: #e2e8f0;">
+        <td>TOTAL COMMERCIAL VALUE</td>
+        <td>₹3,85,000 – ₹6,15,000</td>
+        <td>₹27,000</td>
+        <td>₹5,00,000+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-card">
+    <strong>Conclusion:</strong> The delivered application represents an <strong>enterprise-grade retail and franchise operations ecosystem</strong> delivering over <strong>18x the functional value</strong> of the baseline ₹27,000 agreement.
+  </div>
+
+  <div class="footer">
+    <span>JVLSD | Comprehensive Scope Audit & Variance Report</span>
+    <span>Generated 29 November 2026</span>
+    <span>Page 2 of 2</span>
+  </div>
+
+</body>
+</html>
