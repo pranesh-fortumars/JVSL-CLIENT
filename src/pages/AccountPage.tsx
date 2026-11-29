@@ -53,6 +53,8 @@ import {
   updateAlertApprovalStatus,
   cancelOrderWithAccounting,
   fetchCustomerLienProfile,
+  fetchVendorProfile,
+  type CartBusinessVendor,
   type CustomerLienProfile,
   type OrderRow,
   type OrderFeedback,
@@ -135,6 +137,28 @@ export function AccountPage() {
   const [realLoyalty, setRealLoyalty] = useState<number>(0);
   const [customerLien, setCustomerLien] = useState<CustomerLienProfile | null>(null);
   const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
+
+  // Vendor Profile & Dual-Mode Toggle
+  const [vendorData, setVendorData] = useState<CartBusinessVendor | null>(null);
+  const [vendorMode, setVendorMode] = useState<'customer' | 'vendor'>(() => {
+    return (localStorage.getItem('jvlsd_active_view_mode') as 'customer' | 'vendor') || 'customer';
+  });
+
+  useEffect(() => {
+    if (!user) return;
+    fetchVendorProfile(user.uid).then((v) => {
+      setVendorData(v);
+      if (v && v.status === 'active') {
+        const saved = localStorage.getItem('jvlsd_active_view_mode') as 'customer' | 'vendor';
+        if (saved) setVendorMode(saved);
+      }
+    }).catch(() => {});
+  }, [user]);
+
+  const handleToggleVendorMode = (mode: 'customer' | 'vendor') => {
+    setVendorMode(mode);
+    localStorage.setItem('jvlsd_active_view_mode', mode);
+  };
 
   useEffect(() => {
     if (!user) return;
@@ -219,7 +243,7 @@ export function AccountPage() {
         {/* Header with User Info & Sign Out */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <p className="eyebrow">Customer Hub &amp; Family Dashboard</p>
               {(profile?.role === 'admin' || profile?.role === 'superadmin') && (
                 <button
@@ -230,11 +254,52 @@ export function AccountPage() {
                   Go to Admin Dashboard →
                 </button>
               )}
+              {vendorData && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-0.5 text-xs font-bold text-brand-900 border border-brand-200">
+                  Registered Cart Vendor ({vendorData.vendor_trade_name})
+                </span>
+              )}
             </div>
             <h1 className="section-title mt-3 uppercase tracking-wide">Hello, {displayName}</h1>
             <p className="mt-2 text-ink-600 font-mono text-sm">{user.email}</p>
           </div>
-          <div className="flex gap-2 self-start">
+          <div className="flex flex-wrap items-center gap-2 self-start">
+            {/* Vendor Mode / Customer Mode Toggle */}
+            {vendorData ? (
+              <div className="flex items-center rounded-2xl border border-brand-300 bg-white p-1 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => handleToggleVendorMode('customer')}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                    vendorMode === 'customer'
+                      ? 'bg-brand-700 text-white shadow-soft'
+                      : 'text-ink-600 hover:text-ink-900'
+                  }`}
+                >
+                  Customer Mode
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleToggleVendorMode('vendor')}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                    vendorMode === 'vendor'
+                      ? 'bg-amber-600 text-white shadow-soft'
+                      : 'text-ink-600 hover:text-ink-900'
+                  }`}
+                >
+                  Vendor Mode
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate('/vendor-register' as any)}
+                className="rounded-2xl border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition-colors shadow-2xs"
+              >
+                Register as Cart Vendor →
+              </button>
+            )}
+
             {(profile?.role === 'admin' || profile?.role === 'superadmin') && (
               <button
                 onClick={() => navigate(PATHS.admin)}
@@ -251,6 +316,29 @@ export function AccountPage() {
             </button>
           </div>
         </div>
+
+        {/* Vendor Mode Notice Banner */}
+        {vendorData && vendorMode === 'vendor' && (
+          <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-2xs">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-black uppercase tracking-wider text-amber-900">
+                  Active View: Cart Vendor Business Mode
+                </p>
+                <p className="mt-1 text-xs text-amber-800">
+                  Operating for <strong>{vendorData.vendor_trade_name}</strong> (Reg #{vendorData.official_registration_no}). Commercial bulk supply rates and direct cart dispatch active. You can switch to <strong>Customer Mode</strong> anytime to enjoy standard household 20% discounts and doorstep delivery.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleToggleVendorMode('customer')}
+                className="shrink-0 rounded-xl bg-white px-3 py-1 text-xs font-bold text-amber-950 border border-amber-300 shadow-2xs hover:bg-amber-100"
+              >
+                Switch to Customer Mode
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Navigation Tabs */}
         <div className="mt-8 flex gap-2 border-b border-ink-200 pb-2 overflow-x-auto">

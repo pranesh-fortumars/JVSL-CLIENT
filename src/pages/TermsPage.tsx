@@ -43,13 +43,14 @@ export function TermsPage() {
             <section>
               <h2 className="font-display text-lg font-bold text-ink-900">2. Service Scope, Delivery Charges &amp; Zones</h2>
               <p className="mt-2">
-                JVLSD operates the Fresh Daily (JVLSD-FD) delivery framework as an authorized franchisee partner of Shakhwala.com. Delivery dispatch adheres strictly to <strong>DIGIPIN as the 1st preferred navigation mode</strong> (precision 4m x 4m geo-grid), with Google Maps as a secondary fallback. Delivery fees and zones from the Navrangpura Hub are defined as follows:
+                JVLSD operates the Fresh Daily (JVLSD-FD) delivery framework as an authorized franchisee partner of Shakhwala.com. Delivery dispatch adheres strictly to <strong>DIGIPIN as the 1st preferred navigation mode</strong> (precision 4m x 4m geo-grid), with Google Maps as a secondary fallback. Delivery fees, time windows, and zones are defined as follows:
               </p>
-              <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
-                <li><strong>Within 3 km Radius:</strong> ₹0 (Free morning delivery).</li>
-                <li><strong>3 km to 10 km Radius:</strong> Standard delivery charge of ₹30.</li>
-                <li><strong>Beyond 10 km Radius:</strong> Strictly available only for Bites &amp; beyond dry snack produce. Delivery fee is ₹75 fulfilled directly by our service for a minimum order value of ₹500. Fresh vegetables, fruits, and dairy milk are restricted to within 10 km to guarantee zero-spoilage freshness.</li>
-                <li><strong>Same-Day Emergency Dispatch (where available):</strong> Emergency dispatch within local reach (₹125 for orders below ₹500, ₹75 for orders ₹500 and above).</li>
+              <ul className="mt-2 list-disc pl-5 space-y-1.5 text-ink-600">
+                <li><strong>0–3 km Radius:</strong> ₹0 (Free delivery). Delivery window: 30 minutes to 1 hour.</li>
+                <li><strong>3–10 km Radius:</strong> Flat delivery charge of ₹75. Delivery window: 1 to 2 hours.</li>
+                <li><strong>Beyond 10 km Radius:</strong> Delivery charge of ₹150 (Delivery window: 2+ hours). Strictly limited to non-perishable items and Bites dry snacks, <em>unless a minimum of 100+ advance collective requests are pooled from that residential sector</em>. When 100+ requests are active, fresh produce fulfillment unlocks automatically.</li>
+                <li><strong>Area Demand Pooling &amp; Referral Benefit:</strong> Customers beyond 10 km can pool orders with neighbors to reach the 100-household threshold. Additionally, when a customer refers a neighbor who registers and places an order fulfilling the monthly discount rule, both the referrer and referee receive an extra <strong>₹100 discount</strong> on their first order (valid for 1 month).</li>
+                <li><strong>Same-Day Emergency Dispatch (where available):</strong> Emergency local priority dispatch within local radius (₹125 for orders below ₹500, ₹75 for orders ₹500 and above).</li>
                 <li><strong>Dairy Product Safety &amp; Closed Container Mandate:</strong> Customers must provide a dedicated, clean, closed container outside their doorstep for safe drop-off of dairy milk pouches/bottles to protect against pets, stray animals, and environmental contamination. In the absence of a closed container, the customer assumes full liability and no return, exchange, or refund will be granted for tampered or exposed dairy goods.</li>
               </ul>
             </section>
@@ -113,6 +114,17 @@ export function TermsPage() {
               <p className="mt-2">
                 Operational notifications (order placed, payment confirmed, dispatch, arrival OTP) are simultaneously transmitted across SMS, WhatsApp, and Email to both the ordering party and the registered Master profile. Routine operational messages expire from active storage after 7 days; any order tied to an active customer query or support ticket is permanently retained as an audit trail.
               </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-lg font-bold text-ink-900">8. Cart Business Vendor &amp; Reseller Registration Compliance</h2>
+              <p className="mt-2 text-ink-600">
+                Commercial cart vendors and regional resellers operate under dedicated verified credentials:
+              </p>
+              <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
+                <li><strong>Mandatory Verification:</strong> Vendor registration requires formal submission and validation of Trade Name, Official Registration/License Number, Delivery Address Proof (Electricity Bill, Municipal Property Tax, or Rent Agreement), Authorized Contact Details, PAN, Aadhar, and full settlement Bank Account credentials (Bank Name, Account Number, IFSC, and Branch Address).</li>
+                <li><strong>Dual-Role Capability:</strong> Registered vendors can switch seamlessly between Vendor Mode (bulk procurement, commercial delivery slots, margin settlements) and Customer Mode. When switched to Customer Mode, the vendor account enjoys the standard household volume discount benefits (such as 20% discount on orders above ₹100 post a ₹500 qualifying order) and residential delivery.</li>
+              </ul>
             </section>
           </div>
         </div>

@@ -34,7 +34,7 @@ export type Profile = {
   id: string;
   email: string;
   full_name: string | null;
-  role: 'customer' | 'admin' | 'superadmin';
+  role: 'customer' | 'admin' | 'superadmin' | 'vendor';
   assigned_stores?: string[]; // Store operator store assignment e.g. ['store_navrangpura', 'store_thaltej']
   can_manage_discount_toggles?: boolean; // Allowed by Super Admin/Admin
   can_manage_subscription_scheme?: boolean; // Allowed by Super Admin/Admin
@@ -46,6 +46,64 @@ export type Profile = {
   preferred_language?: 'en' | 'gu' | 'hi';
   addresses?: UserAddress[];
   family_group_id?: string;
+  active_view_mode?: 'customer' | 'vendor'; // Toggle between customer and vendor views
+  is_vendor?: boolean;
+  vendor_id?: string;
+  referred_by_code?: string;
+  referral_code?: string;
+  first_order_reward_claimed?: boolean;
+};
+
+/* =========================================================================
+   Cart Business Vendor & Reseller Registration Model
+   ========================================================================= */
+
+export type VendorProofDocument = {
+  doc_type: 'pan' | 'aadhar' | 'electricity' | 'municipal_tax' | 'bank_proof' | 'shop_establishment' | 'fssai';
+  doc_number: string;
+  file_url?: string;
+  verified: boolean;
+};
+
+export type CartBusinessVendor = {
+  id: string;
+  user_id: string;
+  vendor_trade_name: string; // Cart Vendor Name / Enterprise Name
+  official_registration_no: string; // GST / FSSAI / Udyam / Municipal Shop License No
+  contact_person_name: string;
+  mobile: string;
+  email: string;
+  delivery_address: string;
+  area_locality: string;
+  city: string;
+  state: string;
+  country: string;
+  pincode: string;
+  digipin?: string;
+  address_proof_type: 'electricity' | 'municipal_tax' | 'rent_agreement' | 'property_deed';
+  address_proof_number: string;
+  pan_number: string;
+  aadhar_number: string;
+  bank_name: string;
+  bank_account_no: string;
+  bank_ifsc: string;
+  bank_branch_address: string;
+  documents: VendorProofDocument[];
+  status: 'pending_verification' | 'active' | 'suspended';
+  created_at: string;
+  updated_at: string;
+};
+
+/* =========================================================================
+   10km+ Area Demand Pooling & Referral Rewards Model
+   ========================================================================= */
+
+export type AreaDemandPool = {
+  area_name: string;
+  pincode: string;
+  request_count: number; // Threshold: 100+ requests unlocks perishable deliveries
+  is_unlocked: boolean;
+  registered_users: string[]; // List of user IDs
 };
 
 export type FamilyMemberRole =
@@ -2164,6 +2222,99 @@ export const DEFAULT_DISCOUNT_CONFIG: SystemDiscountConfig = {
   mix_veg_custom_amount_active: true, // Active: allows buying mix veg in kg and incremental ₹ amounts
 };
 
+export async function registerCartVendor(
+  vendorData: Omit<CartBusinessVendor, 'id' | 'created_at' | 'updated_at' | 'status'>
+): Promise<CartBusinessVendor> {
+  const newVendor: CartBusinessVendor = {
+    ...vendorData,
+    id: `VND_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    status: 'pending_verification',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+
+  try {
+    await setDoc(doc(db, 'cart_vendors', newVendor.id), newVendor);
+  } catch (e) {
+    console.warn('Firestore registerCartVendor notice:', e);
+  }
+  try {
+    const list: CartBusinessVendor[] = JSON.parse(
+      localStorage.getItem('jvlsd_cart_vendors') || '[]'
+    );
+    localStorage.setItem('jvlsd_cart_vendors', JSON.stringify([newVendor, ...list]));
+    localStorage.setItem(`jvlsd_vendor_${newVendor.user_id}`, JSON.stringify(newVendor));
+  } catch (e) {}
+
+  return newVendor;
+}
+
+export async function fetchVendorProfile(userId: string): Promise<CartBusinessVendor | null> {
+  try {
+    const q = query(collection(db, 'cart_vendors'), where('user_id', '==', userId));
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      return snap.docs[0].data() as CartBusinessVendor;
+    }
+  } catch (e) {}
+  try {
+    const local = localStorage.getItem(`jvlsd_vendor_${userId}`);
+    if (local) return JSON.parse(local);
+  } catch (e) {}
+  return null;
+}
+
+export async function fetchAreaDemandPool(pincode: string): Promise<AreaDemandPool> {
+  const defaultPool: AreaDemandPool = {
+    area_name: 'Outlying Dispatch Zone',
+    pincode,
+    request_count: 38, // simulated current requests
+    is_unlocked: false,
+    registered_users: [],
+  };
+  try {
+    const snap = await getDoc(doc(db, 'area_demand_pools', pincode));
+    if (snap.exists()) {
+      return snap.data() as AreaDemandPool;
+    }
+  } catch (e) {}
+  try {
+    const local = localStorage.getItem(`jvlsd_demand_pool_${pincode}`);
+    if (local) return JSON.parse(local);
+  } catch (e) {}
+  return defaultPool;
+}
+
+export async function incrementAreaDemandPool(
+  pincode: string,
+  userId: string,
+  areaName?: string
+): Promise<AreaDemandPool> {
+  const pool = await fetchAreaDemandPool(pincode);
+  const updatedUsers = pool.registered_users.includes(userId)
+    ? pool.registered_users
+    : [...pool.registered_users, userId];
+  const newCount = pool.request_count + 1;
+  const isUnlocked = newCount >= 100;
+
+  const updated: AreaDemandPool = {
+    ...pool,
+    area_name: areaName || pool.area_name,
+    request_count: newCount,
+    is_unlocked: isUnlocked,
+    registered_users: updatedUsers,
+  };
+
+  try {
+    await setDoc(doc(db, 'area_demand_pools', pincode), updated);
+  } catch (e) {}
+  try {
+    localStorage.setItem(`jvlsd_demand_pool_${pincode}`, JSON.stringify(updated));
+  } catch (e) {}
+
+  return updated;
+}
+
 export async function fetchSystemDiscountConfig(): Promise<SystemDiscountConfig> {
   try {
     const snap = await getDoc(doc(db, 'system_config', 'discount_rules'));
@@ -2175,7 +2326,9 @@ export async function fetchSystemDiscountConfig(): Promise<SystemDiscountConfig>
   }
   try {
     const local = localStorage.getItem('jvlsd_system_discount_config');
-    if (local) return { ...DEFAULT_DISCOUNT_CONFIG, ...JSON.parse(local) };
+    if (local) {
+      return { ...DEFAULT_DISCOUNT_CONFIG, ...JSON.parse(local) };
+    }
   } catch (e) {}
   return DEFAULT_DISCOUNT_CONFIG;
 }

@@ -11,6 +11,7 @@ export type Route =
   | { name: 'contact' }
   | { name: 'login' }
   | { name: 'account' }
+  | { name: 'vendor-register' }
   | { name: 'privacy' }
   | { name: 'terms' }
   | { name: 'admin-login' }
@@ -27,6 +28,7 @@ const ROUTES: Record<string, Route> = {
   '/contact': { name: 'contact' },
   '/login': { name: 'login' },
   '/account': { name: 'account' },
+  '/vendor-register': { name: 'vendor-register' },
   '/privacy': { name: 'privacy' },
   '/terms': { name: 'terms' },
   '/admin/login': { name: 'admin-login' },
@@ -69,6 +71,7 @@ export const PATHS = {
   contact: '/contact',
   login: '/login',
   account: '/account',
+  vendorRegister: '/vendor-register',
   privacy: '/privacy',
   terms: '/terms',
   adminLogin: '/admin/login',

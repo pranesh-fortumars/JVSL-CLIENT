@@ -1666,15 +1666,11 @@ function Checkout({
     });
   }, [cartItems]);
 
-  // Delivery Charges with Revised Rules:
-  // 1. Standard rules:
-  //    - Within 3 km: ₹0 (Free delivery)
-  //    - 3 to 10 km: ₹30
-  //    - Beyond 10 km: Strictly for Bites only (₹75 by our service for min order value ₹500)
-  // 2. Penalty rules for customers with repeated undelivered incidences:
-  //    - Within 3 km: ₹30 for all deliveries irrespective of value
-  //    - 3 to 10 km: ₹100 for all deliveries
-  // 3. Same-day emergency surcharge (if chosen): +₹75 (above ₹500) or +₹125 (below ₹500)
+  // Delivery Charges with Revised Rules (Part E):
+  // 1. 0 to 3 km: ₹0 (Free delivery, 30m - 1 hr delivery window)
+  // 2. 3 to 10 km: ₹75 (1 - 2 hr delivery window)
+  // 3. Beyond 10 km: ₹150 (2+ hrs, non-perishable only unless 100+ requests from that area unlocked)
+  // 4. Penalty observation: ₹30 within 3km, ₹100 for 3-10km
   const deliveryFee = useMemo(() => {
     // A: In penalty observation period
     if (lienProfile?.is_in_lien_period) {
@@ -1683,28 +1679,26 @@ function Checkout({
         : lienProfile.penalty_delivery_fee_3_10km || 100;
     }
 
-    // B: Beyond 10 km: Strictly allowed for Bites only, ₹75 for minimum value ₹500
+    // B: Beyond 10 km: ₹150 delivery fee (2+ hours dispatch)
     if (estimatedDistanceKm > 10.0) {
-      if (isOnlyBitesOrder && rawSubtotal >= 500) {
-        return 75;
-      }
-      return 75; // Handled by validator, but safe fallback
+      return 150;
     }
 
-    // C: 3 km to 10 km zone
+    // C: 3 km to 10 km zone: ₹75 (1 - 2 hours delivery)
     if (estimatedDistanceKm > 3.0 && estimatedDistanceKm <= 10.0) {
-      if (mode === 'same_day') {
-        return 30 + (rawSubtotal < 500 ? 125 : 75);
-      }
-      return 30; // Standard ₹30 for 3-10km
+      return 75;
     }
 
-    // D: 0 to 3 km zone
-    if (mode === 'same_day') {
-      return rawSubtotal < 500 ? 125 : 75;
-    }
-    return 0; // ₹0 for 3km radius
-  }, [lienProfile, estimatedDistanceKm, mode, rawSubtotal, isOnlyBitesOrder]);
+    // D: 0 to 3 km zone: ₹0 Free delivery (30 mins - 1 hr delivery)
+    return 0;
+  }, [lienProfile, estimatedDistanceKm]);
+
+  // Delivery Window Notice Text based on Distance Slab
+  const deliverySlabWindow = useMemo(() => {
+    if (estimatedDistanceKm <= 3.0) return '30 mins – 1 hr delivery window (₹0 Free Delivery)';
+    if (estimatedDistanceKm <= 10.0) return '1 – 2 hrs delivery window (₹75 delivery)';
+    return '2+ hrs dispatch (₹150 delivery) · Dry produce / Ambient only';
+  }, [estimatedDistanceKm]);
 
   const afterDiscountTotal = Math.max(0, rawSubtotal - tieredDiscountAmount - promoDiscount - couponDiscount - loyaltyDeduction + cardFee + deliveryFee);
 
@@ -1969,9 +1963,7 @@ function Checkout({
 
     if (calculatedDistance > 10.0) {
       if (!isOnlyBitesOrder) {
-        e.address = `Delivery address is ${calculatedDistance.toFixed(1)} km away. Deliveries beyond 10 km are strictly available only for Bites items. Fresh vegetables, fruits & milk are restricted within 10 km.`;
-      } else if (rawSubtotal < 500) {
-        e.address = `Delivery address is ${calculatedDistance.toFixed(1)} km away. Beyond 10 km, Bites deliveries require a minimum order value of ₹500 (Delivery fee ₹75 applies). Current cart: ₹${rawSubtotal.toFixed(2)}.`;
+        e.address = `Delivery address is ${calculatedDistance.toFixed(1)} km away (>10 km zone). Perishable produce is not dispatched beyond 10 km unless 100+ requests are pooled from your area. Please select Bites items or join the area demand pool.`;
       }
     }
 
@@ -2137,7 +2129,51 @@ function Checkout({
         <span>Review Order &amp; Make Payment</span>
       </div>
 
-      {/* 1st-Timer vs 2nd-Timer Notice Banner */}
+      {/* Distance Slab & Dispatch Time Window Information Pill */}
+      <div className="mt-4 rounded-2xl bg-stone-100 p-3.5 border border-stone-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Truck className="h-4 w-4 text-emerald-700 shrink-0" />
+          <span className="font-bold text-ink-900">
+            Dispatch Window: {deliverySlabWindow}
+          </span>
+        </div>
+        <span className="text-[11px] font-mono font-bold text-emerald-800 bg-white px-2 py-0.5 rounded border border-stone-200">
+          Estimated Distance: ~{estimatedDistanceKm.toFixed(1)} km
+        </span>
+      </div>
+
+      {/* 10km+ Area Demand Pooling & Referral Banner (Visible when distance > 10 km) */}
+      {estimatedDistanceKm > 10.0 && (
+        <div className="mt-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-amber-500/15 p-4 border border-amber-300 text-xs text-ink-900 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="font-bold text-amber-950 flex items-center gap-1.5">
+              <Sparkles className="h-4 w-4 text-amber-700" />
+              10km+ Area Demand Pooling: 100+ Requests Needed for Fresh Perishables
+            </span>
+            <span className="font-mono font-bold text-amber-900 bg-white px-2 py-0.5 rounded border border-amber-200 text-[11px]">
+              38 / 100 Area Requests
+            </span>
+          </div>
+          <p className="text-[11px] text-ink-700 leading-relaxed">
+            Your location is in our outer delivery zone (₹150 delivery, 2+ hrs dispatch). Perishable farm produce is unlocked once 100 households from your area register.
+          </p>
+          <div className="p-2.5 rounded-xl bg-white/90 border border-amber-200 text-[11px] text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              <strong>Referral Bonus:</strong> Invite neighbors or friends to join! When they register and order with your referral, <strong>both of you get an additional ₹100 discount</strong> on your first order (valid for 1 month).
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText('https://jvlsd.in/order?ref=AREA_POOL_100');
+                alert('Referral link copied! Share with your neighborhood to unlock ₹100 reward.');
+              }}
+              className="shrink-0 rounded-lg bg-amber-700 text-white px-3 py-1 font-bold text-[10px] hover:bg-amber-800"
+            >
+              Share Referral Link
+            </button>
+          </div>
+        </div>
+      )}
       {!user && previousOrdersCount === 0 && (
         <div className="mt-4 rounded-2xl bg-emerald-50/80 p-4 border border-emerald-300 text-xs text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
           <div className="flex items-center gap-2.5">
