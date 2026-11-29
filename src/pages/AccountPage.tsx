@@ -1769,6 +1769,45 @@ export function AccountPage() {
               className="mt-5 space-y-4"
             >
               <div className="space-y-3">
+                {/* 1 to 10 Emotional Needs & Feeling Intensity Track */}
+                <div className="rounded-2xl border border-emerald-300 bg-gradient-to-br from-emerald-50/60 via-amber-50/40 to-white p-4 shadow-2xs">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-extrabold text-ink-950 flex items-center gap-1.5">
+                      <Sparkles className="h-4 w-4 text-emerald-600" /> Kitchen Emotional Relief Meter:
+                    </span>
+                    <span className="font-mono font-black text-sm text-emerald-900 bg-white px-2 py-0.5 rounded-lg border border-emerald-200 shadow-2xs">
+                      {fbProduceFreshness * 2}/10 Intensity
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-ink-600">
+                    Pull to express your feelings: Red (1-3 High Strain) to Green (8-10 Pure Kitchen Relief &amp; Bliss).
+                  </p>
+
+                  <div className="mt-3">
+                    <input
+                      type="range"
+                      min={1}
+                      max={10}
+                      step={1}
+                      value={fbProduceFreshness * 2}
+                      onChange={(e) => {
+                        const val = Math.max(1, Math.round(Number(e.target.value) / 2));
+                        setFbProduceFreshness(val);
+                        setFbServiceRating(val);
+                      }}
+                      className="w-full h-2.5 rounded-lg appearance-none cursor-pointer accent-emerald-700 shadow-inner"
+                      style={{
+                        background: 'linear-gradient(to right, #ef4444 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #10b981 100%)',
+                      }}
+                    />
+                    <div className="mt-1.5 flex justify-between text-[10px] font-bold text-ink-500">
+                      <span className="text-rose-700">😫 1 Chaos</span>
+                      <span className="text-amber-700">😐 5 Managing</span>
+                      <span className="text-emerald-800">🥰 10 Sorted Bliss</span>
+                    </div>
+                  </div>
+                </div>
+
                 {/* 1. Item Quality */}
                 <div className="flex items-center justify-between rounded-xl bg-ink-50 p-3">
                   <div>

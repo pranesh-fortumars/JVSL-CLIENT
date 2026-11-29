@@ -191,7 +191,82 @@ Free for circulation & download. Powered by Jagatpati Vigneshwara LSD LLP.`;
           </button>
         </div>
 
-        {/* The 10 Buttons */}
+        {/* Free Download Pack Banner */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 p-4 border border-emerald-200">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="text-xs font-bold text-ink-950">
+                Creative Artistic Emojis &amp; Intensity Tracker — 100% Free Digital Download
+              </p>
+              <p className="text-[11px] text-ink-600">
+                Freely download, tag, and circulate in your WhatsApp chats, apps, emails &amp; family reviews.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleDownloadChart}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-1.5 text-xs font-bold shadow-soft transition-all"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {hasDownloaded ? 'Sticker & Chart Pack Saved ✓' : 'Download Free Pack (.zip / text)'}
+            </button>
+          </div>
+        </div>
+
+        {/* Continuous Red-to-Green Intensity Spectrum Pull Slider */}
+        <div className="mt-6 rounded-2xl bg-white p-4 border border-stone-200 shadow-2xs">
+          <div className="flex items-center justify-between text-xs font-bold text-ink-800 mb-2">
+            <span className="flex items-center gap-1 text-rose-700 font-extrabold">
+              <Frown className="h-4 w-4" /> 1 - High Kitchen Strain / Chaos (Red)
+            </span>
+            <span className="flex items-center gap-1 text-amber-700 font-bold">
+              <Meh className="h-4 w-4" /> 5 - Managing (Yellow)
+            </span>
+            <span className="flex items-center gap-1 text-emerald-800 font-black">
+              <Smile className="h-4 w-4" /> 10 - Pure Kitchen Bliss &amp; Relief (Green)
+            </span>
+          </div>
+
+          <div className="relative flex items-center">
+            <input
+              type="range"
+              min={1}
+              max={10}
+              step={1}
+              value={selectedScore}
+              onChange={(e) => {
+                setSelectedScore(Number(e.target.value));
+                setSubmitted(false);
+              }}
+              className="w-full h-3 rounded-lg appearance-none cursor-pointer accent-emerald-700 shadow-inner"
+              style={{
+                background: 'linear-gradient(to right, #ef4444 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #10b981 100%)',
+              }}
+              aria-label="1 to 10 Emotional Intensity Track"
+            />
+          </div>
+
+          <div className="mt-2 flex justify-between text-[10px] font-mono font-bold text-ink-400 px-1">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+              <span
+                key={n}
+                onClick={() => setSelectedScore(n)}
+                className={`cursor-pointer hover:text-ink-900 transition-colors ${
+                  selectedScore === n ? 'text-emerald-900 font-black text-xs scale-125' : ''
+                }`}
+              >
+                {n}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* The 10 Emoji Buttons with Color Intensity Indicators */}
         <div className="mt-5 grid grid-cols-5 sm:grid-cols-10 gap-2">
           {EMOJI_EMOTIONS_SCALE.map((item) => {
             const isSelected = selectedScore === item.score;
