@@ -2132,6 +2132,11 @@ export type SystemDiscountConfig = {
   subscription_scheme_active: boolean;
   store_subscription_activation: Record<string, boolean>;
   subscription_additional_discount_percent: number; // default 2%
+
+  // Master Admin Feature Toggles (Completely invisible in UI unless activated)
+  recipe_portion_boxes_active?: boolean; // Toggles recipe based box calculation & exploded serving checks
+  regional_community_blog_active?: boolean; // Toggles read-only language/community recipe video blog
+  mix_veg_custom_amount_active?: boolean; // Toggles min ₹100, ₹1000 incremental purchase selector
 };
 
 export const DEFAULT_DISCOUNT_CONFIG: SystemDiscountConfig = {
@@ -2154,6 +2159,9 @@ export const DEFAULT_DISCOUNT_CONFIG: SystemDiscountConfig = {
     store_vadaj: true,
   },
   subscription_additional_discount_percent: 2,
+  recipe_portion_boxes_active: false, // Default false: invisible in frontend until admin activates
+  regional_community_blog_active: false, // Default false: invisible in frontend until admin activates
+  mix_veg_custom_amount_active: true, // Active: allows buying mix veg in kg and incremental ₹ amounts
 };
 
 export async function fetchSystemDiscountConfig(): Promise<SystemDiscountConfig> {

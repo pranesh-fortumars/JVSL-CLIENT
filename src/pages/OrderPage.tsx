@@ -1352,36 +1352,59 @@ function CategoryGroup({
                       </div>
                     )}
 
-                    {/* Amount-Based Auto-Calculate Feature ("Buy by ₹") */}
+                    {/* Amount-Based Auto-Calculate Feature ("Buy by ₹") with Incremental Buttons */}
                     {p.price && (
-                      <div className="flex items-center justify-between gap-1.5 rounded-lg bg-emerald-50/90 px-2.5 py-1 text-[11px] border border-emerald-300 shadow-2xs">
-                        <span className="font-bold text-emerald-900">Buy by ₹:</span>
-                        <div className="flex items-center gap-1">
-                          <input
-                            type="number"
-                            placeholder={`₹${p.price}`}
-                            className="w-16 rounded border border-emerald-300 bg-white px-1.5 py-0.5 text-[11px] font-bold text-ink-900 focus:outline-none"
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault();
-                                const amt = Number(e.currentTarget.value);
+                      <div className="space-y-1 rounded-lg bg-emerald-50/90 p-2 text-[11px] border border-emerald-300 shadow-2xs">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="font-bold text-emerald-900">Buy by ₹:</span>
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="number"
+                              placeholder={`₹${p.price}`}
+                              className="w-16 rounded border border-emerald-300 bg-white px-1.5 py-0.5 text-[11px] font-bold text-ink-900 focus:outline-none"
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  e.preventDefault();
+                                  const amt = Number(e.currentTarget.value);
+                                  if (amt > 0 && p.price) {
+                                    const calcQty = Math.round((amt / p.price) * 100) / 100;
+                                    const minWeight = p.unit === 'kg' ? 0.25 : 1;
+                                    onSet(p.id, Math.max(minWeight, calcQty));
+                                  }
+                                }
+                              }}
+                              onBlur={(e) => {
+                                const amt = Number(e.target.value);
                                 if (amt > 0 && p.price) {
                                   const calcQty = Math.round((amt / p.price) * 100) / 100;
                                   const minWeight = p.unit === 'kg' ? 0.25 : 1;
                                   onSet(p.id, Math.max(minWeight, calcQty));
                                 }
-                              }
-                            }}
-                            onBlur={(e) => {
-                              const amt = Number(e.target.value);
-                              if (amt > 0 && p.price) {
-                                const calcQty = Math.round((amt / p.price) * 100) / 100;
-                                const minWeight = p.unit === 'kg' ? 0.25 : 1;
-                                onSet(p.id, Math.max(minWeight, calcQty));
-                              }
-                            }}
-                          />
-                          <span className="text-[10px] text-emerald-800 font-bold uppercase tracking-wider">Auto-Calc</span>
+                              }}
+                            />
+                            <span className="text-[10px] text-emerald-800 font-bold uppercase tracking-wider">Auto-Calc</span>
+                          </div>
+                        </div>
+
+                        {/* Quick Incremental Amount Chips (₹100, ₹250, ₹500, ₹1000) */}
+                        <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-emerald-200/60">
+                          <span className="text-[10px] text-emerald-950 font-semibold">Quick ₹:</span>
+                          {[100, 250, 500, 1000].map((quickAmt) => (
+                            <button
+                              key={quickAmt}
+                              type="button"
+                              onClick={() => {
+                                if (p.price) {
+                                  const calcQty = Math.round((quickAmt / p.price) * 100) / 100;
+                                  const minWeight = p.unit === 'kg' ? 0.25 : 1;
+                                  onSet(p.id, Math.max(minWeight, calcQty));
+                                }
+                              }}
+                              className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-emerald-900 border border-emerald-300 hover:bg-emerald-100 transition-colors shadow-2xs"
+                            >
+                              ₹{quickAmt}
+                            </button>
+                          ))}
                         </div>
                       </div>
                     )}

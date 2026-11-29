@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import {
   ArrowRight,
   ShoppingBasket,
@@ -21,6 +22,8 @@ import { JourneyConnect } from '@/components/JourneyConnect';
 import { RecipePortionCalculator } from '@/components/RecipePortionCalculator';
 import { EmojiFeedbackChart } from '@/components/EmojiFeedbackChart';
 import { CommunityStickers } from '@/components/CommunityStickers';
+import { RegionalCommunityRecipeBlog } from '@/components/RegionalCommunityRecipeBlog';
+import { fetchSystemDiscountConfig, type SystemDiscountConfig } from '@/lib/firestoreService';
 import { useAuth } from '@/lib/auth';
 
 const HERO_IMG =
@@ -32,6 +35,11 @@ const DAIRY_IMG =
 
 export function HomePage() {
   const { user, profile } = useAuth();
+  const [featureConfig, setFeatureConfig] = useState<SystemDiscountConfig | null>(null);
+
+  useEffect(() => {
+    fetchSystemDiscountConfig().then((cfg) => setFeatureConfig(cfg)).catch(() => {});
+  }, []);
 
   return (
     <div>
@@ -355,12 +363,23 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          {/* Regional Community Recipe Portion Calculator (Gujarati, Marathi, Punjabi, Sindhi) */}
-          <div className="mt-16 max-w-6xl mx-auto">
-            <Reveal delay={150}>
-              <RecipePortionCalculator />
-            </Reveal>
-          </div>
+          {/* Regional Community Recipe Portion Calculator: Controlled by Admin Toggle (Invisible when false) */}
+          {featureConfig?.recipe_portion_boxes_active && (
+            <div className="mt-16 max-w-6xl mx-auto">
+              <Reveal delay={150}>
+                <RecipePortionCalculator />
+              </Reveal>
+            </div>
+          )}
+
+          {/* Regional Community Recipe Video Blog: Controlled by Admin Toggle (Invisible when false) */}
+          {featureConfig?.regional_community_blog_active && (
+            <div className="mt-16 max-w-6xl mx-auto">
+              <Reveal delay={165}>
+                <RegionalCommunityRecipeBlog />
+              </Reveal>
+            </div>
+          )}
 
           {/* 1 to 10 Emoji Emotions & Kitchen Satisfaction Chart */}
           <div className="mt-16 max-w-5xl mx-auto">
