@@ -18,6 +18,8 @@ import { navigate, PATHS } from '@/lib/router';
 import { MascotDuoStanding, MascotLiveStanding } from '@/components/Logo';
 import { KitchenEmpathyBanner } from '@/components/KitchenEmpathyBanner';
 import { JourneyConnect } from '@/components/JourneyConnect';
+import { RecipePortionCalculator } from '@/components/RecipePortionCalculator';
+import { EmojiFeedbackChart } from '@/components/EmojiFeedbackChart';
 import { useAuth } from '@/lib/auth';
 
 const HERO_IMG =
@@ -352,9 +354,23 @@ export function HomePage() {
             </Reveal>
           </div>
 
+          {/* Regional Community Recipe Portion Calculator (Gujarati, Marathi, Punjabi, Sindhi) */}
+          <div className="mt-16 max-w-6xl mx-auto">
+            <Reveal delay={150}>
+              <RecipePortionCalculator />
+            </Reveal>
+          </div>
+
+          {/* 1 to 10 Emoji Emotions & Kitchen Satisfaction Chart */}
+          <div className="mt-16 max-w-5xl mx-auto">
+            <Reveal delay={180}>
+              <EmojiFeedbackChart />
+            </Reveal>
+          </div>
+
           {/* Journey Connect Section from reference */}
           <div className="mt-16 max-w-4xl mx-auto">
-            <Reveal delay={180}>
+            <Reveal delay={200}>
               <JourneyConnect />
             </Reveal>
           </div>
