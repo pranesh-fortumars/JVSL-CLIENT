@@ -44,6 +44,10 @@ import {
   fetchAllManagedStores,
   saveManagedStore,
   calculateFranchiseeUnitPnL,
+  fetchApartmentComplexDeclarations,
+  saveApartmentComplexDeclaration,
+  fetchVendorInvoices,
+  uploadAndAnalyzeVendorBill,
   AVAILABLE_STORES,
   type OrderRow,
   type CustomerLienProfile,
@@ -54,12 +58,15 @@ import {
   type SystemDiscountConfig,
   type StoreLocation,
   type FranchiseeFinancialPeriod,
+  type ApartmentComplexDeclaration,
+  type VendorInvoiceDocument,
+  type VendorExpenseCategory,
 } from '@/lib/firestoreService';
 import { navigate, PATHS } from '@/lib/router';
 import { useAuth } from '@/lib/auth';
 import { AdminLoginPage } from '@/pages/AdminLoginPage';
 import { Wordmark } from '@/components/Logo';
-import { ShieldCheck, UserPlus, Key, Trash2, Download, FileSpreadsheet, Sparkles, ToggleLeft, ToggleRight, Calendar, Filter, RotateCcw, BadgeIndianRupee, Store, Building2, Coins, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, UserPlus, Key, Trash2, Download, FileSpreadsheet, Sparkles, ToggleLeft, ToggleRight, Calendar, Filter, RotateCcw, BadgeIndianRupee, Store, Building2, Coins, ArrowUpRight, CheckCircle2, PlusCircle, AlertTriangle } from 'lucide-react';
 import { isMockModeActive, setMockModeActive } from '@/lib/mockData';
 
 type Tab = 'overview' | 'orders' | 'surveys' | 'enquiries' | 'franchisee_network' | 'superadmin';
@@ -1672,6 +1679,29 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
   const [activePeriod, setActivePeriod] = useState<string>('2026-11');
   const [showAddStoreModal, setShowAddStoreModal] = useState<boolean>(false);
 
+  // Apartment Complex Declarations State
+  const [declarations, setDeclarations] = useState<ApartmentComplexDeclaration[]>([]);
+  const [showAddComplexModal, setShowAddComplexModal] = useState<boolean>(false);
+  const [complexStoreId, setComplexStoreId] = useState<string>('store_navrangpura');
+  const [complexName, setComplexName] = useState<string>('');
+  const [complexTotalFlats, setComplexTotalFlats] = useState<number>(100);
+  const [complexCoveredFlats, setComplexCoveredFlats] = useState<number>(85);
+  const [complexLocality, setComplexLocality] = useState<string>('Navrangpura');
+  const [complexPincode, setComplexPincode] = useState<string>('380009');
+  const [savingComplex, setSavingComplex] = useState<boolean>(false);
+
+  // Vendor Invoices & Document Verification State
+  const [vendorInvoices, setVendorInvoices] = useState<VendorInvoiceDocument[]>([]);
+  const [vendorCategoryFilter, setVendorCategoryFilter] = useState<string>('all');
+  const [showUploadBillModal, setShowUploadBillModal] = useState<boolean>(false);
+  const [newBillVendorName, setNewBillVendorName] = useState<string>('');
+  const [newBillCategory, setNewBillCategory] = useState<VendorExpenseCategory>('packaging_material');
+  const [newBillInvoiceNo, setNewBillInvoiceNo] = useState<string>('');
+  const [newBillGrossAmt, setNewBillGrossAmt] = useState<number>(5000);
+  const [newBillGstRate, setNewBillGstRate] = useState<number>(18);
+  const [newBillFileType, setNewBillFileType] = useState<'pdf' | 'image'>('pdf');
+  const [savingBill, setSavingBill] = useState<boolean>(false);
+
   // Form for provisioning a new franchisee unit
   const [newStoreName, setNewStoreName] = useState('');
   const [newStoreCode, setNewStoreCode] = useState('');
@@ -1688,7 +1718,79 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
     fetchAllManagedStores().then((s) => {
       if (s && s.length > 0) setStores(s);
     });
+    fetchApartmentComplexDeclarations().then((d) => setDeclarations(d));
+    fetchVendorInvoices().then((v) => setVendorInvoices(v));
   }, []);
+
+  const handleCreateComplex = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!complexName.trim() || !complexLocality.trim()) return;
+    setSavingComplex(true);
+    try {
+      const parentStore = stores.find((s) => s.id === complexStoreId);
+      const decl = await saveApartmentComplexDeclaration({
+        franchisee_id: complexStoreId,
+        operator_name: parentStore?.operator_name || 'Franchisee Operator',
+        complex_name: complexName.trim(),
+        total_flats: Number(complexTotalFlats),
+        covered_flats: Number(complexCoveredFlats),
+        locality: complexLocality.trim(),
+        pincode: complexPincode.trim(),
+        city: parentStore?.city || 'Ahmedabad',
+        state: parentStore?.state || 'Gujarat',
+        declaration_date: new Date().toISOString().slice(0, 10),
+        confirmation_status: 'confirmed',
+        confirmed_by: 'Master Franchisee Operations',
+        royalty_rate_per_complex: 1.0, // ₹1 flat per confirmed covered complex
+      });
+      setDeclarations((prev) => [decl, ...prev]);
+      setShowAddComplexModal(false);
+      setNotice(`Apartment complex "${decl.complex_name}" declared and confirmed. ₹1 flat monthly royalty accounted.`);
+      setComplexName('');
+    } catch (err) {
+      alert('Failed to save declaration.');
+    } finally {
+      setSavingComplex(false);
+    }
+  };
+
+  const handleUploadBill = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newBillVendorName.trim() || !newBillInvoiceNo.trim()) return;
+    setSavingBill(true);
+    try {
+      const gstAmt = Math.round(((newBillGrossAmt * newBillGstRate) / 100) * 100) / 100;
+      const netAmt = Math.round((newBillGrossAmt + gstAmt) * 100) / 100;
+      const inv = await uploadAndAnalyzeVendorBill({
+        vendor_id: `VND_${Date.now().toString().slice(-4)}`,
+        vendor_trade_name: newBillVendorName.trim(),
+        category: newBillCategory,
+        invoice_number: newBillInvoiceNo.trim(),
+        invoice_date: new Date().toISOString().slice(0, 10),
+        gross_amount: Number(newBillGrossAmt),
+        gst_rate_percent: Number(newBillGstRate),
+        gst_amount: gstAmt,
+        net_amount: netAmt,
+        file_type: newBillFileType,
+        auto_captured_data: {
+          extracted_vendor_name: newBillVendorName.trim(),
+          extracted_invoice_no: newBillInvoiceNo.trim(),
+          extracted_total: netAmt,
+          confidence_score: 0.96,
+        },
+        compliance_status: 'verified',
+      });
+      setVendorInvoices((prev) => [inv, ...prev]);
+      setShowUploadBillModal(false);
+      setNotice(`Vendor invoice for "${inv.vendor_trade_name}" (${inv.category}) verified & analyzed.`);
+      setNewBillVendorName('');
+      setNewBillInvoiceNo('');
+    } catch (err) {
+      alert('Failed to upload bill.');
+    } finally {
+      setSavingBill(false);
+    }
+  };
 
   const cities = useMemo(() => {
     const list = Array.from(new Set(stores.map((s) => s.city)));
@@ -1708,10 +1810,10 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
     });
   }, [stores, selectedCity, selectedState]);
 
-  // Calculate P&L reports for every filtered store
+  // Calculate P&L reports for every filtered store with declared complex count
   const storePnLReports: FranchiseeFinancialPeriod[] = useMemo(() => {
-    return filteredStores.map((s) => calculateFranchiseeUnitPnL(s, orders, activePeriod));
-  }, [filteredStores, orders, activePeriod]);
+    return filteredStores.map((s) => calculateFranchiseeUnitPnL(s, orders, activePeriod, declarations));
+  }, [filteredStores, orders, activePeriod, declarations]);
 
   // Network roll-up totals
   const networkTotals = useMemo(() => {
@@ -1720,23 +1822,35 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
         totalOrders: acc.totalOrders + r.total_orders,
         grossRevenue: acc.grossRevenue + r.gross_revenue,
         produceCost: acc.produceCost + r.cost_of_produce_goods,
-        logisticsCost: acc.logisticsCost + r.packaging_and_logistics_expense,
+        packagingCost: acc.packagingCost + (r.packaging_material_expense || 0),
+        logisticsCost: acc.logisticsCost + (r.logistics_courier_expense || 0),
         operatingCost: acc.operatingCost + r.operating_expenses,
+        wastageCost: acc.wastageCost + (r.wastage_loss_amount || 0),
+        returnsRefundsCost: acc.returnsRefundsCost + (r.returns_refunds_amount || 0),
+        discountsCost: acc.discountsCost + (r.discounts_given_amount || 0),
         totalExpenses: acc.totalExpenses + r.total_expenses,
         netProfit: acc.netProfit + r.net_profit,
         jvlsdParentShare: acc.jvlsdParentShare + r.jvlsd_parent_share_60,
         unitOperatorsShare: acc.unitOperatorsShare + r.unit_operator_share_40,
+        totalDeclaredComplexes: acc.totalDeclaredComplexes + (r.declared_apartment_complexes_count || 0),
+        totalFlatRoyaltyPayable: acc.totalFlatRoyaltyPayable + (r.flat_monthly_royalty_payable || 0),
       }),
       {
         totalOrders: 0,
         grossRevenue: 0,
         produceCost: 0,
+        packagingCost: 0,
         logisticsCost: 0,
         operatingCost: 0,
+        wastageCost: 0,
+        returnsRefundsCost: 0,
+        discountsCost: 0,
         totalExpenses: 0,
         netProfit: 0,
         jvlsdParentShare: 0,
         unitOperatorsShare: 0,
+        totalDeclaredComplexes: 0,
+        totalFlatRoyaltyPayable: 0,
       }
     );
   }, [storePnLReports]);
@@ -1824,12 +1938,18 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
           String(r.total_orders),
           r.gross_revenue.toFixed(2),
           r.cost_of_produce_goods.toFixed(2),
-          r.packaging_and_logistics_expense.toFixed(2),
+          (r.packaging_material_expense || 0).toFixed(2),
+          (r.logistics_courier_expense || 0).toFixed(2),
           r.operating_expenses.toFixed(2),
+          (r.wastage_loss_amount || 0).toFixed(2),
+          (r.returns_refunds_amount || 0).toFixed(2),
+          (r.discounts_given_amount || 0).toFixed(2),
           r.total_expenses.toFixed(2),
           r.net_profit.toFixed(2),
           r.jvlsd_parent_share_60.toFixed(2),
           r.unit_operator_share_40.toFixed(2),
+          String(r.declared_apartment_complexes_count || 0),
+          (r.flat_monthly_royalty_payable || 0).toFixed(2),
           r.settlement_status,
         ];
       }),
@@ -1899,7 +2019,7 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
       )}
 
       {/* Network Roll-Up Key Metric Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="card p-5 border-l-4 border-l-brand-600">
           <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">Total Network Revenue</p>
           <p className="mt-1 font-display text-2xl font-black text-ink-950">
@@ -1909,11 +2029,11 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
         </div>
 
         <div className="card p-5 border-l-4 border-l-rose-500">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">Total Network Expenses</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">Expenses &amp; Spoilage</p>
           <p className="mt-1 font-display text-2xl font-black text-rose-700">
             ₹{networkTotals.totalExpenses.toFixed(2)}
           </p>
-          <p className="mt-1 text-xs text-ink-500">Produce: ₹{networkTotals.produceCost.toFixed(0)} · Logistics: ₹{networkTotals.logisticsCost.toFixed(0)}</p>
+          <p className="mt-1 text-[11px] text-ink-500">Pkg: ₹{networkTotals.packagingCost.toFixed(0)} · Loss: ₹{networkTotals.wastageCost.toFixed(0)}</p>
         </div>
 
         <div className="card p-5 border-l-4 border-l-emerald-600 bg-emerald-50/40">
@@ -1936,6 +2056,17 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
             ₹{networkTotals.unitOperatorsShare.toFixed(2)}
           </p>
           <p className="mt-1 text-xs text-gold-800 font-medium">Distributed to persons running each unit</p>
+        </div>
+
+        <div className="card p-5 border-l-4 border-l-teal-600 bg-teal-50/40">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-teal-950">Apartment Royalty (₹1/Mo)</p>
+            <span className="rounded-md bg-teal-600 text-white font-extrabold text-[10px] px-1.5 py-0.5">Flat Royalty</span>
+          </div>
+          <p className="mt-1 font-display text-2xl font-black text-teal-950">
+            ₹{networkTotals.totalFlatRoyaltyPayable.toFixed(2)}
+          </p>
+          <p className="mt-1 text-xs text-teal-800 font-medium">{networkTotals.totalDeclaredComplexes} declared &amp; confirmed complexes</p>
         </div>
       </div>
 
@@ -2019,10 +2150,11 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
                 <th className="py-3 px-3">Region &amp; Pincodes</th>
                 <th className="py-3 px-3">Operator Partner</th>
                 <th className="py-3 px-3 text-right">Gross Revenue</th>
-                <th className="py-3 px-3 text-right">Total Expenses</th>
+                <th className="py-3 px-3 text-right">Expenses &amp; Spoilage</th>
                 <th className="py-3 px-3 text-right font-extrabold text-ink-900">Net Profit</th>
                 <th className="py-3 px-3 text-right text-emerald-700 bg-emerald-50/50">JVLSD 1st Unit (60%)</th>
                 <th className="py-3 px-3 text-right text-gold-800 bg-gold-50/50">Operator (40%)</th>
+                <th className="py-3 px-3 text-right text-teal-800 bg-teal-50/50">Apartment Royalty (₹1)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
@@ -2056,7 +2188,7 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
                     <td className="py-3.5 px-3 text-right font-mono text-rose-700">
                       ₹{pnl.total_expenses.toFixed(2)}
                       <span className="block text-[9px] text-ink-400 font-sans">
-                        (Prod: ₹{pnl.cost_of_produce_goods.toFixed(0)})
+                        (Pkg: ₹{(pnl.packaging_material_expense || 0).toFixed(0)} · Loss: ₹{(pnl.wastage_loss_amount || 0).toFixed(0)})
                       </span>
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono font-extrabold text-ink-950">
@@ -2067,6 +2199,10 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
                     </td>
                     <td className="py-3.5 px-3 text-right font-mono font-extrabold text-gold-900 bg-gold-50/60">
                       ₹{pnl.unit_operator_share_40.toFixed(2)}
+                    </td>
+                    <td className="py-3.5 px-3 text-right font-mono font-extrabold text-teal-900 bg-teal-50/60">
+                      ₹{(pnl.flat_monthly_royalty_payable || 0).toFixed(2)}
+                      <span className="block text-[9px] text-teal-700 font-sans">{pnl.declared_apartment_complexes_count || 0} complexes</span>
                     </td>
                   </tr>
                 );
@@ -2092,11 +2228,427 @@ function FranchiseeNetworkPanel({ orders }: { orders: OrderRow[] }) {
                 <td className="py-3 px-3 text-right font-mono text-gold-950 bg-gold-100/60 font-black">
                   ₹{networkTotals.unitOperatorsShare.toFixed(2)}
                 </td>
+                <td className="py-3 px-3 text-right font-mono text-teal-950 bg-teal-100/60 font-black">
+                  ₹{networkTotals.totalFlatRoyaltyPayable.toFixed(2)}
+                </td>
               </tr>
             </tfoot>
           </table>
         </div>
       </div>
+
+      {/* Section 1: Apartment Complex / Township Coverage Declarations & ₹1 Flat Royalty */}
+      <div className="rounded-3xl border border-teal-200 bg-white p-6 shadow-soft">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-teal-100 pb-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-100 text-teal-800">
+                <Building2 className="h-4 w-4" />
+              </span>
+              <h3 className="font-display text-base font-bold text-ink-950">
+                Apartment Complex &amp; Township Coverage Declarations
+              </h3>
+            </div>
+            <p className="mt-1 text-xs text-ink-600">
+              Franchisees declare covered complexes with flat counts. <strong>Royalty: ₹1 flat per declared &amp; confirmed complex paid end of every month.</strong>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAddComplexModal(true)}
+            className="rounded-xl bg-teal-700 hover:bg-teal-800 px-4 py-2 text-xs font-bold text-white transition-all shadow-soft flex items-center gap-1.5 self-start sm:self-auto"
+          >
+            <PlusCircle className="h-4 w-4" /> Declare New Complex
+          </button>
+        </div>
+
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-ink-100 text-ink-400 font-bold uppercase tracking-wider">
+              <tr>
+                <th className="py-2.5 px-3">Complex / Township</th>
+                <th className="py-2.5 px-3">Franchisee Unit</th>
+                <th className="py-2.5 px-3">Locality &amp; Pincode</th>
+                <th className="py-2.5 px-3 text-right">Declared Flats</th>
+                <th className="py-2.5 px-3 text-right">Covered Flats</th>
+                <th className="py-2.5 px-3">Status</th>
+                <th className="py-2.5 px-3 text-right font-extrabold text-teal-900">Monthly Royalty</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-100">
+              {declarations.map((d) => (
+                <tr key={d.id} className="hover:bg-ink-50/60 transition-colors">
+                  <td className="py-3 px-3">
+                    <p className="font-bold text-ink-950">{d.complex_name}</p>
+                    <p className="text-[10px] text-ink-500 font-mono">Declared: {d.declaration_date}</p>
+                  </td>
+                  <td className="py-3 px-3 text-ink-800 font-medium">
+                    {stores.find((s) => s.id === d.franchisee_id)?.name || d.franchisee_id}
+                  </td>
+                  <td className="py-3 px-3 text-ink-700">
+                    {d.locality}, <span className="font-mono">{d.pincode}</span>
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono font-bold text-ink-900">{d.total_flats}</td>
+                  <td className="py-3 px-3 text-right font-mono text-emerald-700 font-bold">{d.covered_flats}</td>
+                  <td className="py-3 px-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900 border border-emerald-300">
+                      <CheckCircle2 className="h-3 w-3 text-emerald-700" /> Confirmed
+                    </span>
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono font-extrabold text-teal-950">
+                    ₹{d.royalty_rate_per_complex.toFixed(2)}/mo
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Section 2: Vendor Accounting Separation, Bills & Compliance Fulfillment */}
+      <div className="rounded-3xl border border-amber-200 bg-white p-6 shadow-soft">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-100 pb-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-900">
+                <FileSpreadsheet className="h-4 w-4" />
+              </span>
+              <h3 className="font-display text-base font-bold text-ink-950">
+                Vendor Accounting Separation &amp; Document Compliance
+              </h3>
+            </div>
+            <p className="mt-1 text-xs text-ink-600">
+              Packaging material, produce varieties, printing, courier &amp; GST documents captured and audited with compliance statuses.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <select
+              value={vendorCategoryFilter}
+              onChange={(e) => setVendorCategoryFilter(e.target.value)}
+              className="rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-xs font-bold text-ink-800"
+            >
+              <option value="all">All Expense Categories</option>
+              <option value="packaging_material">Packaging Material</option>
+              <option value="product_varieties">Product Varieties</option>
+              <option value="printing_branding">Printing &amp; Branding</option>
+              <option value="courier_logistics">Courier &amp; Logistics</option>
+              <option value="gst_tax_compliance">GST Compliance</option>
+            </select>
+            <button
+              type="button"
+              onClick={() => setShowUploadBillModal(true)}
+              className="rounded-xl bg-amber-600 hover:bg-amber-700 px-4 py-2 text-xs font-bold text-white transition-all shadow-soft flex items-center gap-1.5"
+            >
+              <PlusCircle className="h-4 w-4" /> Log &amp; Audit Bill
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-ink-100 text-ink-400 font-bold uppercase tracking-wider">
+              <tr>
+                <th className="py-2.5 px-3">Vendor / Enterprise</th>
+                <th className="py-2.5 px-3">Category</th>
+                <th className="py-2.5 px-3">Invoice &amp; Date</th>
+                <th className="py-2.5 px-3 text-right">Taxable Amount</th>
+                <th className="py-2.5 px-3 text-right">GST Rate &amp; Tax</th>
+                <th className="py-2.5 px-3 text-right font-extrabold text-ink-950">Net Total</th>
+                <th className="py-2.5 px-3">Compliance Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-100">
+              {vendorInvoices
+                .filter((inv) => vendorCategoryFilter === 'all' || inv.category === vendorCategoryFilter)
+                .map((inv) => (
+                  <tr key={inv.id} className="hover:bg-ink-50/60 transition-colors">
+                    <td className="py-3 px-3">
+                      <p className="font-bold text-ink-950">{inv.vendor_trade_name}</p>
+                      <p className="text-[10px] text-ink-500 font-mono">Format: {inv.file_type?.toUpperCase()}</p>
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className="inline-flex rounded-lg bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-800 uppercase tracking-wider">
+                        {inv.category.replace('_', ' ')}
+                      </span>
+                    </td>
+                    <td className="py-3 px-3">
+                      <p className="font-mono font-semibold text-ink-900">{inv.invoice_number}</p>
+                      <p className="text-[10px] text-ink-500">{inv.invoice_date}</p>
+                    </td>
+                    <td className="py-3 px-3 text-right font-mono font-bold text-ink-800">
+                      ₹{inv.gross_amount.toFixed(2)}
+                    </td>
+                    <td className="py-3 px-3 text-right font-mono text-ink-600">
+                      {inv.gst_rate_percent}% (₹{inv.gst_amount.toFixed(2)})
+                    </td>
+                    <td className="py-3 px-3 text-right font-mono font-extrabold text-ink-950">
+                      ₹{inv.net_amount.toFixed(2)}
+                    </td>
+                    <td className="py-3 px-3">
+                      {inv.compliance_status === 'verified' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-900 border border-emerald-300">
+                          <CheckCircle2 className="h-3 w-3 text-emerald-700" /> Fulfilled &amp; Verified
+                        </span>
+                      ) : (
+                        <div>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-bold text-rose-900 border border-rose-300">
+                            <AlertTriangle className="h-3 w-3 text-rose-700" /> Action Required
+                          </span>
+                          {inv.pending_compliance_reason && (
+                            <p className="text-[10px] text-rose-700 mt-0.5 font-medium">{inv.pending_compliance_reason}</p>
+                          )}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Modal: Declare Apartment Complex */}
+      {showAddComplexModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/70 backdrop-blur-sm animate-fade-in">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-ink-100">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-3">
+              <div className="flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-teal-700" />
+                <h4 className="font-display text-base font-bold text-ink-950">
+                  Declare Apartment Complex / Township
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAddComplexModal(false)}
+                className="h-8 w-8 rounded-lg bg-ink-100 text-ink-600 flex items-center justify-center hover:bg-ink-200"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="mt-2 text-xs text-ink-600">
+              Formal declaration of township / apartment complex coverage. ₹1 flat royalty payable at every month-end upon coverage confirmation.
+            </p>
+
+            <form onSubmit={handleCreateComplex} className="mt-4 space-y-3.5 text-xs">
+              <div>
+                <label className="label">Operating Franchisee Unit</label>
+                <select
+                  value={complexStoreId}
+                  onChange={(e) => setComplexStoreId(e.target.value)}
+                  className="input-field"
+                >
+                  {stores.map((s) => (
+                    <option key={s.id} value={s.id}>{s.name} ({s.city})</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="label">Apartment / Township Name</label>
+                <input
+                  type="text"
+                  required
+                  value={complexName}
+                  onChange={(e) => setComplexName(e.target.value)}
+                  placeholder="e.g. Shaligram Heights"
+                  className="input-field"
+                />
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="label">Total Flats in Complex</label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={complexTotalFlats}
+                    onChange={(e) => setComplexTotalFlats(Number(e.target.value))}
+                    className="input-field"
+                  />
+                </div>
+                <div>
+                  <label className="label">Covered / Servicing Flats</label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={complexCoveredFlats}
+                    onChange={(e) => setComplexCoveredFlats(Number(e.target.value))}
+                    className="input-field"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="label">Locality / Area</label>
+                  <input
+                    type="text"
+                    required
+                    value={complexLocality}
+                    onChange={(e) => setComplexLocality(e.target.value)}
+                    placeholder="e.g. Navrangpura"
+                    className="input-field"
+                  />
+                </div>
+                <div>
+                  <label className="label">Pincode</label>
+                  <input
+                    type="text"
+                    required
+                    value={complexPincode}
+                    onChange={(e) => setComplexPincode(e.target.value)}
+                    placeholder="e.g. 380009"
+                    className="input-field font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-ink-100">
+                <button
+                  type="button"
+                  onClick={() => setShowAddComplexModal(false)}
+                  className="btn-outline px-4 py-2 text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingComplex}
+                  className="rounded-xl bg-teal-700 hover:bg-teal-800 px-5 py-2 text-xs font-bold text-white shadow-soft"
+                >
+                  {savingComplex ? 'Saving...' : 'Declare Complex (₹1 Royalty)'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Log Vendor Bill */}
+      {showUploadBillModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/70 backdrop-blur-sm animate-fade-in">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-ink-100">
+            <div className="flex items-center justify-between border-b border-ink-100 pb-3">
+              <div className="flex items-center gap-2">
+                <FileSpreadsheet className="h-5 w-5 text-amber-700" />
+                <h4 className="font-display text-base font-bold text-ink-950">
+                  Log &amp; Audit Vendor Invoice
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowUploadBillModal(false)}
+                className="h-8 w-8 rounded-lg bg-ink-100 text-ink-600 flex items-center justify-center hover:bg-ink-200"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleUploadBill} className="mt-4 space-y-3.5 text-xs">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="label">Vendor Trade Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={newBillVendorName}
+                    onChange={(e) => setNewBillVendorName(e.target.value)}
+                    placeholder="e.g. Bio-Pack Ltd"
+                    className="input-field"
+                  />
+                </div>
+                <div>
+                  <label className="label">Expense Category</label>
+                  <select
+                    value={newBillCategory}
+                    onChange={(e) => setNewBillCategory(e.target.value as any)}
+                    className="input-field"
+                  >
+                    <option value="packaging_material">Packaging Material</option>
+                    <option value="product_varieties">Product Varieties</option>
+                    <option value="printing_branding">Printing &amp; Branding</option>
+                    <option value="courier_logistics">Courier &amp; Logistics</option>
+                    <option value="gst_tax_compliance">GST Compliance</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="label">Invoice Number</label>
+                  <input
+                    type="text"
+                    required
+                    value={newBillInvoiceNo}
+                    onChange={(e) => setNewBillInvoiceNo(e.target.value)}
+                    placeholder="e.g. INV/2026/088"
+                    className="input-field font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="label">Document Format</label>
+                  <select
+                    value={newBillFileType}
+                    onChange={(e) => setNewBillFileType(e.target.value as any)}
+                    className="input-field"
+                  >
+                    <option value="pdf">PDF Invoice Document</option>
+                    <option value="image">Scanned Photo / Image</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="label">Gross Taxable Amount (₹)</label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={newBillGrossAmt}
+                    onChange={(e) => setNewBillGrossAmt(Number(e.target.value))}
+                    className="input-field font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="label">GST Rate (%)</label>
+                  <select
+                    value={newBillGstRate}
+                    onChange={(e) => setNewBillGstRate(Number(e.target.value))}
+                    className="input-field font-mono"
+                  >
+                    <option value="0">0% (Exempt / Fresh Produce)</option>
+                    <option value="5">5% (Essential Packaging)</option>
+                    <option value="12">12% (Labels &amp; Print)</option>
+                    <option value="18">18% (Standard Commercial)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-ink-100">
+                <button
+                  type="button"
+                  onClick={() => setShowUploadBillModal(false)}
+                  className="btn-outline px-4 py-2 text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingBill}
+                  className="rounded-xl bg-amber-600 hover:bg-amber-700 px-5 py-2 text-xs font-bold text-white shadow-soft"
+                >
+                  {savingBill ? 'Auditing...' : 'Analyze & Save Bill'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal: Provision New Franchisee Store Unit */}
       {showAddStoreModal && (

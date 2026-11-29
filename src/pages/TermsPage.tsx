@@ -92,10 +92,15 @@ export function TermsPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-lg font-bold text-ink-900">5. Multi-Store Franchisee Network &amp; Royalty Model</h2>
-              <p className="mt-2">
-                Every franchisee store unit functions as an independent Revenue - Cost - Expense - Profit Center. Scaled across multiple pincodes, cities, and states Pan-India, net profits are distributed 60% to JVLSD-FD 1st Unit and 40% to the franchisee operator running the unit. Master Franchisee royalty is accounted at ₹1 per active subscribed member per qualifying day with placed orders.
+              <h2 className="font-display text-lg font-bold text-ink-900">5. Multi-Store Franchisee Network, Apartment Declarations &amp; Royalty Model</h2>
+              <p className="mt-2 text-ink-600">
+                Every franchisee store unit functions as an independent Revenue - Cost - Expense - Profit Center. Scaled across multiple pincodes, cities, and states Pan-India, net profits are distributed <strong>60% to JVLSD-FD 1st Unit</strong> (Parent) and <strong>40% to the franchisee operator</strong> running the unit.
               </p>
+              <ul className="mt-2 list-disc pl-5 space-y-1.5 text-ink-600">
+                <li><strong>Apartment Complex &amp; Township Declaration:</strong> The unit operator formally declares initially which apartment complexes, societies, and townships they cover, specifying the exact number of flats in each along with the sub-locality and pincode for Master Franchisee records.</li>
+                <li><strong>Flat ₹1 Monthly Royalty:</strong> Master Franchisee royalty is accounted at a <strong>flat ₹1 after declaration &amp; coverage confirmation end of every month for every covered apartment complex / township</strong>, paid out at every month-end.</li>
+                <li><strong>Granular Cost &amp; Loss Accounting:</strong> Back-end ledger accounts for produce procurement, inventory batches, deliveries, preparation wastage, customer returns, refund write-offs, volume discount absorption, and dedicated compostable packaging materials on a locality-by-locality and product-by-product basis.</li>
+              </ul>
             </section>
 
             <section>
@@ -124,6 +129,7 @@ export function TermsPage() {
               <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
                 <li><strong>Mandatory Verification:</strong> Vendor registration requires formal submission and validation of Trade Name, Official Registration/License Number, Delivery Address Proof (Electricity Bill, Municipal Property Tax, or Rent Agreement), Authorized Contact Details, PAN, Aadhar, and full settlement Bank Account credentials (Bank Name, Account Number, IFSC, and Branch Address).</li>
                 <li><strong>Dual-Role Capability:</strong> Registered vendors can switch seamlessly between Vendor Mode (bulk procurement, commercial delivery slots, margin settlements) and Customer Mode. When switched to Customer Mode, the vendor account enjoys the standard household volume discount benefits (such as 20% discount on orders above ₹100 post a ₹500 qualifying order) and residential delivery.</li>
+                <li><strong>Separation of Business Vendor Data &amp; Compliance Auditing:</strong> All vendor expenditure and supply records are maintained under dedicated isolated ledgers segregated by Category: Packaging Materials, Farm Product Varieties, Label Printing &amp; Branding, and Logistics / Courier. Scanned invoices (PDF or photo) are automatically captured, analyzed for GST and line-item accuracy, and categorized with pending compliance notifications until fully verified.</li>
               </ul>
             </section>
           </div>

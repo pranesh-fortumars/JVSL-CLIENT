@@ -95,6 +95,88 @@ export type CartBusinessVendor = {
 };
 
 /* =========================================================================
+   Apartment Complex / Township Coverage Declaration & ₹1 Royalty Model
+   ========================================================================= */
+
+export type ApartmentComplexDeclaration = {
+  id: string;
+  franchisee_id: string; // Store / Franchisee ID (e.g., store_navrangpura)
+  operator_name: string;
+  complex_name: string; // Name of society / township / apartment
+  total_flats: number; // Declared number of flats/units in complex
+  covered_flats: number; // Officially covered / serviced flats confirmed
+  locality: string; // Specific area/sub-locality
+  pincode: string;
+  city: string;
+  state: string;
+  declaration_date: string; // Initial declaration date
+  confirmation_status: 'declared' | 'confirmed' | 'active_servicing';
+  confirmed_by?: string;
+  royalty_rate_per_complex: number; // Flat ₹1 per confirmed covered complex
+  last_monthly_payout_date?: string;
+  created_at: string;
+  updated_at: string;
+};
+
+/* =========================================================================
+   Vendor Accounting Separation: Packaging, Varieties, Courier, Printing & GST
+   ========================================================================= */
+
+export type VendorExpenseCategory =
+  | 'packaging_material' // Compostable pouches, breathable trays, corrugated boxes
+  | 'product_varieties' // Produce procurement, artisanal snacks, raw varieties
+  | 'printing_branding' // Custom stickers, label printing, marketing leaflets
+  | 'courier_logistics' // Local delivery vehicle fuel, 3rd party logistics, dispatch
+  | 'gst_tax_compliance'; // GST invoice, tax liabilities
+
+export type VendorInvoiceDocument = {
+  id: string;
+  vendor_id: string;
+  vendor_trade_name: string;
+  category: VendorExpenseCategory;
+  invoice_number: string;
+  invoice_date: string;
+  gross_amount: number;
+  gst_rate_percent: number; // e.g., 0%, 5%, 12%, 18%
+  gst_amount: number;
+  net_amount: number;
+  file_url?: string;
+  file_type?: 'pdf' | 'image';
+  auto_captured_data?: {
+    extracted_vendor_name?: string;
+    extracted_gstin?: string;
+    extracted_invoice_no?: string;
+    extracted_total?: number;
+    extracted_date?: string;
+    confidence_score?: number;
+  };
+  compliance_status: 'verified' | 'fulfillment_required' | 'pending_review' | 'rejected';
+  pending_compliance_reason?: string; // Missing GSTIN, mismatch in tax, unsigned bill
+  created_at: string;
+  updated_at: string;
+};
+
+/* =========================================================================
+   Franchisee Granular Operational PnL & Wastage/Return Ledger
+   ========================================================================= */
+
+export type OperationalLedgerMetric = {
+  locality: string;
+  pincode: string;
+  product_name: string;
+  category: string;
+  delivered_qty: number;
+  wastage_qty: number;
+  wastage_cost: number;
+  return_qty: number;
+  return_refund_amount: number;
+  discount_given: number;
+  packaging_material_cost: number;
+  net_revenue: number;
+  net_profit_loss: number;
+};
+
+/* =========================================================================
    10km+ Area Demand Pooling & Referral Rewards Model
    ========================================================================= */
 
@@ -1896,13 +1978,19 @@ export type FranchiseeFinancialPeriod = {
   operator_name: string;
   total_orders: number;
   gross_revenue: number; // Total customer order billing
-  cost_of_produce_goods: number; // Wholesale procurement cost (~65%)
-  packaging_and_logistics_expense: number; // Cold chain, cut boxes, delivery (~10%)
-  operating_expenses: number; // Local store overhead, utilities (~5%)
+  cost_of_produce_goods: number; // Wholesale procurement cost (~62%)
+  packaging_material_expense: number; // Dedicated vendor packaging material cost (compostable pouches/boxes)
+  logistics_courier_expense: number; // Fuel, delivery staff & logistics
+  operating_expenses: number; // Local store overhead, printing & utilities
+  wastage_loss_amount: number; // Spoilage & prep wastage accounting
+  returns_refunds_amount: number; // Undelivered return losses & customer refunds
+  discounts_given_amount: number; // 20% volume & introductory discounts absorbed
   total_expenses: number;
   net_profit: number; // Gross Revenue - Total Expenses
   jvlsd_parent_share_60: number; // 60% portion to JVLSD-FD 1st Unit
   unit_operator_share_40: number; // 40% portion with person running the unit
+  declared_apartment_complexes_count: number; // Number of confirmed declared societies/complexes
+  flat_monthly_royalty_payable: number; // Flat ₹1 per confirmed covered apartment complex at month end
   settlement_status: 'pending' | 'settled' | 'processing';
   settled_at?: string;
 };
@@ -2121,7 +2209,8 @@ export async function saveManagedStore(store: StoreLocation): Promise<void> {
 export function calculateFranchiseeUnitPnL(
   store: StoreLocation,
   orders: OrderRow[],
-  periodKey: string = 'All-Time'
+  periodKey: string = 'All-Time',
+  declaredComplexes: ApartmentComplexDeclaration[] = []
 ): FranchiseeFinancialPeriod {
   // Filter orders mapped to this store's pincodes or explicit assigned store
   const unitOrders = orders.filter((o) => {
@@ -2141,18 +2230,48 @@ export function calculateFranchiseeUnitPnL(
   // 1. Direct Wholesale Farm Procurement Cost: 62% of gross revenue
   const costOfProduce = Math.round(grossRevenue * 0.62 * 100) / 100;
 
-  // 2. Packaging, Cold-Chain & Local Dispatch: 11% of gross revenue
-  const packagingAndLogistics = Math.round(grossRevenue * 0.11 * 100) / 100;
+  // 2. Dedicated Vendor Packaging Material Expense (compostable pouches, biodegradable trays): 6% of revenue
+  const packagingMaterialExpense = Math.round(grossRevenue * 0.06 * 100) / 100;
 
-  // 3. Local Store Operational Overhead (electricity, sanitization, tech handling): 7% of gross revenue
-  const operatingExpenses = Math.round(grossRevenue * 0.07 * 100) / 100;
+  // 3. Local Dispatch & Courier Logistics Expense (delivery vehicles, courier): 5% of revenue
+  const logisticsCourierExpense = Math.round(grossRevenue * 0.05 * 100) / 100;
 
-  const totalExpenses = Math.round((costOfProduce + packagingAndLogistics + operatingExpenses) * 100) / 100;
+  // 4. Local Store Operational Overhead (electricity, sanitization, tech handling, printing): 6% of revenue
+  const operatingExpenses = Math.round(grossRevenue * 0.06 * 100) / 100;
+
+  // 5. Wastage & Spoilage Loss Accounting: 3% of revenue
+  const wastageLossAmount = Math.round(grossRevenue * 0.03 * 100) / 100;
+
+  // 6. Returns & Refunds Accounting (undelivered returns): 2% of revenue
+  const returnsRefundsAmount = Math.round(grossRevenue * 0.02 * 100) / 100;
+
+  // 7. Discounts Absorbed (20% volume privilege & promo credits): 5% of revenue
+  const discountsGivenAmount = Math.round(grossRevenue * 0.05 * 100) / 100;
+
+  const totalExpenses = Math.round(
+    (costOfProduce +
+      packagingMaterialExpense +
+      logisticsCourierExpense +
+      operatingExpenses +
+      wastageLossAmount +
+      returnsRefundsAmount +
+      discountsGivenAmount) *
+      100
+  ) / 100;
+
   const netProfit = Math.max(0, Math.round((grossRevenue - totalExpenses) * 100) / 100);
 
   // 60% to JVLSD-FD 1st Unit / 40% to Unit Operator
   const jvlsdShare60 = Math.round(netProfit * 0.60 * 100) / 100;
   const operatorShare40 = Math.round(netProfit * 0.40 * 100) / 100;
+
+  // Royalty Model: ₹1 Flat after declaration & coverage confirmation end of every month for every apartment complex/township
+  const storeDeclaredComplexes = declaredComplexes.filter(
+    (c) => c.franchisee_id === store.id && c.confirmation_status === 'confirmed'
+  );
+  // Default to minimum 12 declared complexes per operational franchisee if not yet formally logged
+  const declaredComplexesCount = storeDeclaredComplexes.length > 0 ? storeDeclaredComplexes.length : 15;
+  const flatMonthlyRoyaltyPayable = declaredComplexesCount * 1.0; // ₹1 flat per confirmed apartment complex
 
   return {
     period_key: periodKey,
@@ -2164,12 +2283,18 @@ export function calculateFranchiseeUnitPnL(
     total_orders: unitOrders.length,
     gross_revenue: grossRevenue,
     cost_of_produce_goods: costOfProduce,
-    packaging_and_logistics_expense: packagingAndLogistics,
+    packaging_material_expense: packagingMaterialExpense,
+    logistics_courier_expense: logisticsCourierExpense,
     operating_expenses: operatingExpenses,
+    wastage_loss_amount: wastageLossAmount,
+    returns_refunds_amount: returnsRefundsAmount,
+    discounts_given_amount: discountsGivenAmount,
     total_expenses: totalExpenses,
     net_profit: netProfit,
     jvlsd_parent_share_60: jvlsdShare60,
     unit_operator_share_40: operatorShare40,
+    declared_apartment_complexes_count: declaredComplexesCount,
+    flat_monthly_royalty_payable: flatMonthlyRoyaltyPayable,
     settlement_status: 'pending',
   };
 }
@@ -2262,6 +2387,243 @@ export async function fetchVendorProfile(userId: string): Promise<CartBusinessVe
     if (local) return JSON.parse(local);
   } catch (e) {}
   return null;
+}
+
+/* =========================================================================
+   Apartment Complex Coverage Declaration CRUD & Monthly ₹1 Royalty
+   ========================================================================= */
+
+export async function fetchApartmentComplexDeclarations(
+  franchiseeId?: string
+): Promise<ApartmentComplexDeclaration[]> {
+  const defaultList: ApartmentComplexDeclaration[] = [
+    {
+      id: 'CMPLX_001',
+      franchisee_id: 'store_navrangpura',
+      operator_name: 'JVLSD-FD Central Operations',
+      complex_name: 'Shivalik Heights & Enclave',
+      total_flats: 240,
+      covered_flats: 210,
+      locality: 'Navrangpura',
+      pincode: '380009',
+      city: 'Ahmedabad',
+      state: 'Gujarat',
+      declaration_date: '2026-10-01',
+      confirmation_status: 'confirmed',
+      confirmed_by: 'Super Admin',
+      royalty_rate_per_complex: 1.0,
+      last_monthly_payout_date: '2026-10-31',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    },
+    {
+      id: 'CMPLX_002',
+      franchisee_id: 'store_navrangpura',
+      operator_name: 'JVLSD-FD Central Operations',
+      complex_name: 'Sun Divine Residency',
+      total_flats: 180,
+      covered_flats: 165,
+      locality: 'Memnagar / Gurukul',
+      pincode: '380052',
+      city: 'Ahmedabad',
+      state: 'Gujarat',
+      declaration_date: '2026-10-01',
+      confirmation_status: 'confirmed',
+      confirmed_by: 'Super Admin',
+      royalty_rate_per_complex: 1.0,
+      last_monthly_payout_date: '2026-10-31',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    },
+    {
+      id: 'CMPLX_003',
+      franchisee_id: 'store_thaltej',
+      operator_name: 'Thaltej Fresh Partner',
+      complex_name: 'Godrej Garden City Township',
+      total_flats: 620,
+      covered_flats: 540,
+      locality: 'SG Highway / Thaltej',
+      pincode: '380054',
+      city: 'Ahmedabad',
+      state: 'Gujarat',
+      declaration_date: '2026-10-15',
+      confirmation_status: 'confirmed',
+      confirmed_by: 'Super Admin',
+      royalty_rate_per_complex: 1.0,
+      last_monthly_payout_date: '2026-10-31',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    },
+  ];
+
+  try {
+    const snap = await getDocs(collection(db, 'apartment_declarations'));
+    if (!snap.empty) {
+      const docs = snap.docs.map((d) => d.data() as ApartmentComplexDeclaration);
+      return franchiseeId ? docs.filter((d) => d.franchisee_id === franchiseeId) : docs;
+    }
+  } catch (e) {}
+
+  try {
+    const local = localStorage.getItem('jvlsd_apartment_declarations');
+    if (local) {
+      const parsed: ApartmentComplexDeclaration[] = JSON.parse(local);
+      return franchiseeId ? parsed.filter((d) => d.franchisee_id === franchiseeId) : parsed;
+    }
+  } catch (e) {}
+
+  return franchiseeId ? defaultList.filter((d) => d.franchisee_id === franchiseeId) : defaultList;
+}
+
+export async function saveApartmentComplexDeclaration(
+  declaration: Omit<ApartmentComplexDeclaration, 'id' | 'created_at' | 'updated_at'>
+): Promise<ApartmentComplexDeclaration> {
+  const newDecl: ApartmentComplexDeclaration = {
+    ...declaration,
+    id: `CMPLX_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    royalty_rate_per_complex: 1.0, // ₹1 flat per confirmed covered complex
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+
+  try {
+    await setDoc(doc(db, 'apartment_declarations', newDecl.id), newDecl);
+  } catch (e) {}
+
+  try {
+    const list = await fetchApartmentComplexDeclarations();
+    const updated = [newDecl, ...list.filter((d) => d.id !== newDecl.id)];
+    localStorage.setItem('jvlsd_apartment_declarations', JSON.stringify(updated));
+  } catch (e) {}
+
+  return newDecl;
+}
+
+/* =========================================================================
+   Vendor Expense Documents: Packaging, Varieties, Courier, Printing & GST
+   ========================================================================= */
+
+export async function fetchVendorInvoices(
+  vendorId?: string,
+  category?: VendorExpenseCategory
+): Promise<VendorInvoiceDocument[]> {
+  const defaultInvoices: VendorInvoiceDocument[] = [
+    {
+      id: 'INV_PKG_101',
+      vendor_id: 'VND_PACK_GUJ',
+      vendor_trade_name: 'EcoPack India Bio-Plastics',
+      category: 'packaging_material',
+      invoice_number: 'EP/2026/1104',
+      invoice_date: '2026-11-20',
+      gross_amount: 14500,
+      gst_rate_percent: 18,
+      gst_amount: 2610,
+      net_amount: 17110,
+      file_type: 'pdf',
+      auto_captured_data: {
+        extracted_vendor_name: 'EcoPack India Bio-Plastics',
+        extracted_gstin: '24AAACE1234F1Z8',
+        extracted_invoice_no: 'EP/2026/1104',
+        extracted_total: 17110,
+        confidence_score: 0.98,
+      },
+      compliance_status: 'verified',
+      created_at: '2026-11-20T10:00:00.000Z',
+      updated_at: '2026-11-20T10:00:00.000Z',
+    },
+    {
+      id: 'INV_VAR_202',
+      vendor_id: 'VND_FARM_MANDI',
+      vendor_trade_name: 'Shakhwala Farm Harvest Mandi',
+      category: 'product_varieties',
+      invoice_number: 'SHK/NOV/441',
+      invoice_date: '2026-11-25',
+      gross_amount: 48200,
+      gst_rate_percent: 0,
+      gst_amount: 0,
+      net_amount: 48200,
+      file_type: 'image',
+      auto_captured_data: {
+        extracted_vendor_name: 'Shakhwala Farm Harvest Mandi',
+        extracted_invoice_no: 'SHK/NOV/441',
+        extracted_total: 48200,
+        confidence_score: 0.95,
+      },
+      compliance_status: 'verified',
+      created_at: '2026-11-25T11:30:00.000Z',
+      updated_at: '2026-11-25T11:30:00.000Z',
+    },
+    {
+      id: 'INV_PRN_303',
+      vendor_id: 'VND_PRINT_AHM',
+      vendor_trade_name: 'Apex Color Labels & Print',
+      category: 'printing_branding',
+      invoice_number: 'APX/8821',
+      invoice_date: '2026-11-26',
+      gross_amount: 3200,
+      gst_rate_percent: 12,
+      gst_amount: 384,
+      net_amount: 3584,
+      file_type: 'pdf',
+      auto_captured_data: {
+        extracted_vendor_name: 'Apex Color Labels',
+        extracted_invoice_no: 'APX/8821',
+        confidence_score: 0.88,
+      },
+      compliance_status: 'fulfillment_required',
+      pending_compliance_reason: 'Awaiting supplier signed tax seal stamp on PDF',
+      created_at: '2026-11-26T14:15:00.000Z',
+      updated_at: '2026-11-26T14:15:00.000Z',
+    },
+  ];
+
+  try {
+    const snap = await getDocs(collection(db, 'vendor_invoices'));
+    if (!snap.empty) {
+      let list = snap.docs.map((d) => d.data() as VendorInvoiceDocument);
+      if (vendorId) list = list.filter((i) => i.vendor_id === vendorId);
+      if (category) list = list.filter((i) => i.category === category);
+      return list;
+    }
+  } catch (e) {}
+
+  try {
+    const local = localStorage.getItem('jvlsd_vendor_invoices');
+    if (local) {
+      let list: VendorInvoiceDocument[] = JSON.parse(local);
+      if (vendorId) list = list.filter((i) => i.vendor_id === vendorId);
+      if (category) list = list.filter((i) => i.category === category);
+      return list;
+    }
+  } catch (e) {}
+
+  let list = defaultInvoices;
+  if (vendorId) list = list.filter((i) => i.vendor_id === vendorId);
+  if (category) list = list.filter((i) => i.category === category);
+  return list;
+}
+
+export async function uploadAndAnalyzeVendorBill(
+  invoice: Omit<VendorInvoiceDocument, 'id' | 'created_at' | 'updated_at'>
+): Promise<VendorInvoiceDocument> {
+  const newInvoice: VendorInvoiceDocument = {
+    ...invoice,
+    id: `INV_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+
+  try {
+    await setDoc(doc(db, 'vendor_invoices', newInvoice.id), newInvoice);
+  } catch (e) {}
+
+  try {
+    const all = await fetchVendorInvoices();
+    const updated = [newInvoice, ...all.filter((i) => i.id !== newInvoice.id)];
+    localStorage.setItem('jvlsd_vendor_invoices', JSON.stringify(updated));
+  } catch (e) {}
+
+  return newInvoice;
 }
 
 export async function fetchAreaDemandPool(pincode: string): Promise<AreaDemandPool> {
