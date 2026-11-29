@@ -54,26 +54,26 @@ export const JVLSD_STICKER_PACK: CreativeSticker[] = [
     tagline: 'Zero Single-Use Plastic Today & Always',
     vernacular: 'પ્લાસ્ટિક મુક્ત રસોડું • હસતી પૃથ્વી',
     category: 'earth',
-    imageUrl: '/jvlsd-benefits-health-wallet-earth.jpg',
+    imageUrl: '/sticker-smiling-earth.jpg',
     bgGradient: 'from-teal-100 to-emerald-200',
   },
   {
     id: 'happy-kitchen-tomato',
     name: 'Happy Desi Tameta',
-    tagline: 'Farm-Fresh Harvest With Honest Weights',
+    tagline: 'Farm-Fresh Harvest With Fresh Coriander',
     vernacular: 'આજ રસોઈ સૉર્ટેડ છે!',
     category: 'veggies',
-    imageUrl: '/jvlsd-celestial-square.jpg',
+    imageUrl: '/sticker-happy-tomato.jpg',
     bgGradient: 'from-rose-100 to-red-200',
   },
   {
-    id: 'verified-purity-seal',
-    name: 'JVLSD Seal of Authenticity',
-    tagline: 'Zero Adulteration • Honest Daily Weighing',
-    vernacular: '100% પ્રમાણિત શુદ્ધતા',
-    category: 'wellness',
-    imageUrl: '/jvlsd-verified-seal-master.jpg',
-    bgGradient: 'from-gold-100 to-amber-200',
+    id: 'happy-chef-carrot',
+    name: 'Happy Chef Gajar',
+    tagline: 'Crisp, Sweet & Sorted for Everyday Cooking',
+    vernacular: 'મીઠા ગાજર • આનંદી રસોઈ',
+    category: 'veggies',
+    imageUrl: '/sticker-happy-carrot.jpg',
+    bgGradient: 'from-amber-100 to-orange-200',
   },
 ];
 
@@ -161,9 +161,8 @@ INSTRUCTIONS TO ADD TO WHATSAPP:
         {[
           { id: 'all', label: 'All Stickers' },
           { id: 'mascot', label: '🐮 Gau Mata & Milk Can' },
-          { id: 'veggies', label: '🍅 Farm Veggies' },
-          { id: 'earth', label: '🌍 Mother Earth & Zero Plastic' },
-          { id: 'wellness', label: '✨ Trust & Purity Seals' },
+          { id: 'veggies', label: '🍅 Farm Veggie Characters' },
+          { id: 'earth', label: '🌍 Smiling Earth & Green Kitchen' },
         ].map((tab) => (
           <button
             key={tab.id}
