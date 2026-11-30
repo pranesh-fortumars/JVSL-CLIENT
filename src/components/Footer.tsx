@@ -59,6 +59,7 @@ export function Footer() {
                 { label: 'About JVLSD', path: PATHS.about },
                 { label: 'Shakhwala', path: PATHS.shakhwala },
                 { label: 'Fresh Daily', path: PATHS.freshDaily },
+                { label: '✨ Scan & Save 20%', path: PATHS.scan },
                 { label: 'Bites & Beyond', path: PATHS.bites },
                 { label: 'Survey', path: PATHS.survey },
                 { label: 'Order Now', path: PATHS.order },

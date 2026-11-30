@@ -14,7 +14,6 @@ import {
   Truck,
   AlertCircle,
   Download,
-  Printer,
   ChevronRight,
 } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
@@ -612,17 +611,11 @@ export function QrOnboardingPage() {
           )}
         </div>
 
-        {/* Standee Print Preview Link for Field Team */}
+        {/* Offline Onboarding Privacy Notice */}
         <div className="mt-6 text-center">
-          <p className="text-xs text-ink-500">
-            For ground operations, traffic circle cutouts, and 4-crossroad flex printing:
+          <p className="text-[11px] text-ink-400">
+            🔒 Direct Onboarding Pass: This page is accessible strictly via physical traffic circle standee / flex QR scan or direct manual URL access.
           </p>
-          <a
-            href="/standee-preview"
-            className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 hover:text-emerald-950 underline"
-          >
-            <Printer className="h-3.5 w-3.5" /> Open Printable Mascot Cutout Standee &amp; Flex Specification
-          </a>
         </div>
       </div>
     </div>

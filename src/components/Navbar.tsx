@@ -4,11 +4,12 @@ import { Wordmark } from './Logo';
 import { navigate, useRoute, PATHS, type Route } from '@/lib/router';
 import { useAuth } from '@/lib/auth';
 
-const NAV: { label: string; route: Route['name']; path: string }[] = [
+const NAV: { label: string; route: Route['name']; path: string; highlight?: boolean }[] = [
   { label: 'Home', route: 'home', path: PATHS.home },
   { label: 'About JVLSD', route: 'about', path: PATHS.about },
   { label: 'Shakhwala', route: 'shakhwala', path: PATHS.shakhwala },
   { label: 'Fresh Daily', route: 'fresh-daily', path: PATHS.freshDaily },
+  { label: 'Scan & Save 20%', route: 'scan', path: PATHS.scan, highlight: true },
   { label: 'Bites', route: 'bites', path: PATHS.bites },
   { label: 'Survey', route: 'survey', path: PATHS.survey },
   { label: 'Order Now', route: 'order', path: PATHS.order },
@@ -77,21 +78,25 @@ export function Navbar() {
           {NAV.map((item) => {
             const active = route.name === item.route;
             const isOrder = item.route === 'order';
+            const isHighlight = item.highlight;
             return (
               <li key={item.route}>
                 <button
                   onClick={() => go(item.path)}
-                  className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`relative rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${
                     active
-                      ? 'text-brand-800'
-                      : isOrder
-                        ? 'text-ink-900'
-                        : 'text-ink-700 hover:text-brand-700'
+                      ? 'text-brand-800 font-bold'
+                      : isHighlight
+                        ? 'bg-amber-100 text-emerald-900 border border-amber-300 shadow-2xs hover:bg-amber-200'
+                        : isOrder
+                          ? 'text-ink-900'
+                          : 'text-ink-700 hover:text-brand-700'
                   }`}
                   aria-current={active ? 'page' : undefined}
                 >
+                  {isHighlight && <span className="mr-1">✨</span>}
                   {item.label}
-                  {active && !isOrder && (
+                  {active && !isOrder && !isHighlight && (
                     <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-600" />
                   )}
                 </button>
