@@ -162,7 +162,7 @@ export function QrOnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-emerald-50/20 to-white py-8 sm:py-12">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-emerald-50/20 to-white pt-[calc(var(--header-h)+5.5rem)] pb-12 sm:pb-16">
       <div className="container-page max-w-6xl">
         {/* Main Grid: Onboarding Card on Left + Free-Standing Mascot Cutout in Empty Side Space on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

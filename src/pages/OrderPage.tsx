@@ -258,7 +258,7 @@ export function OrderPage() {
   }
 
   return (
-    <div className="pt-[calc(var(--header-h)+2rem)]">
+    <div className="pt-[calc(var(--header-h)+5rem)]">
       {/* Header */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0c2e1f] via-[#123d29] to-[#071d13] text-white">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold-400/20 blur-3xl pointer-events-none" aria-hidden />

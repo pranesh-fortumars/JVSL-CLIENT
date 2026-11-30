@@ -3,7 +3,7 @@ import { navigate, PATHS } from '@/lib/router';
 
 export function TermsPage() {
   return (
-    <div className="pt-[calc(var(--header-h)+2rem)] pb-20">
+    <div className="pt-[calc(var(--header-h)+5rem)] pb-20">
       <div className="container-page max-w-4xl">
         <button
           type="button"

@@ -223,7 +223,7 @@ export function AccountPage() {
 
   if (!user) {
     return (
-      <section className="pt-[calc(var(--header-h)+3rem)] pb-24">
+      <section className="pt-[calc(var(--header-h)+5rem)] pb-24">
         <div className="container-page mx-auto max-w-md text-center">
           <h1 className="section-title">Sign in to see your account</h1>
           <p className="mt-3 text-ink-600">Your orders and details appear here once you are signed in.</p>
@@ -238,7 +238,7 @@ export function AccountPage() {
   const displayName = profile?.full_name || user.email || 'there';
 
   return (
-    <section className="bg-brand-50/50 pb-24 pt-[calc(var(--header-h)+3rem)]">
+    <section className="bg-brand-50/50 pb-24 pt-[calc(var(--header-h)+5rem)]">
       <div className="container-page">
         {/* Header with User Info & Sign Out */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

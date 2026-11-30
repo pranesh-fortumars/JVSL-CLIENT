@@ -20,7 +20,7 @@ const FRUIT_IMG =
 
 export function ShakhwalaPage() {
   return (
-    <div className="pt-[calc(var(--header-h)+2rem)]">
+    <div className="pt-[calc(var(--header-h)+5rem)]">
       {/* Hero */}
       <section className="relative overflow-hidden pb-16">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 to-white" />

@@ -84,7 +84,7 @@ export function ContactPage() {
   };
 
   return (
-    <div className="pt-[calc(var(--header-h)+2rem)]">
+    <div className="pt-[calc(var(--header-h)+5rem)]">
       <section className="relative overflow-hidden pb-10">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 to-white" />
         <div className="container-page">

@@ -44,7 +44,7 @@ export function HomePage() {
   return (
     <div>
       {/* Top Moving Empathy Banner: Shown prominently when user is logged in (also viewable by visitors) */}
-      <div className="pt-[calc(var(--header-h)+0.75rem)] pb-2 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+      <div className="pt-[calc(var(--header-h)+5rem)] pb-2 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         {user ? (
           <KitchenEmpathyBanner userName={profile?.full_name || user.displayName} />
         ) : (

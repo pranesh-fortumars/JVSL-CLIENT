@@ -186,7 +186,7 @@ export function LoginPage() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-brand-50/50 pb-20 pt-[calc(var(--header-h)+3rem)] sm:pb-28">
+    <section className="relative overflow-hidden bg-brand-50/50 pb-20 pt-[calc(var(--header-h)+5rem)] sm:pb-28">
       <div className="container-page max-w-5xl">
         {/* Responsive Grid: Left Column (Form) + Right Column (Standing Mascot Standee & Quick Pass) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

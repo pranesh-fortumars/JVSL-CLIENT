@@ -3,6 +3,7 @@ import { Menu, X, ShoppingBasket, Phone, UserRound, Shield } from 'lucide-react'
 import { Wordmark } from './Logo';
 import { navigate, useRoute, PATHS, type Route } from '@/lib/router';
 import { useAuth } from '@/lib/auth';
+import { OnboardingTimelineBanner } from './OnboardingTimelineBanner';
 
 const NAV: { label: string; route: Route['name']; path: string; highlight?: boolean }[] = [
   { label: 'Home', route: 'home', path: PATHS.home },
@@ -64,6 +65,9 @@ export function Navbar() {
           </div>
         </div>
       </div>
+
+      {/* Onboarding & Monthly 20% Timeline Banner */}
+      <OnboardingTimelineBanner />
 
       <nav className="container-page flex items-center justify-between" style={{ height: 'var(--header-h)' }} aria-label="Primary">
         <button

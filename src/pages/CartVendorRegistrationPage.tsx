@@ -142,7 +142,7 @@ export function CartVendorRegistrationPage() {
   };
 
   return (
-    <div className="pt-[calc(var(--header-h)+2rem)] pb-24">
+    <div className="pt-[calc(var(--header-h)+5rem)] pb-24">
       <div className="container-page max-w-4xl">
         {/* Header */}
         <div className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-10 shadow-card">
