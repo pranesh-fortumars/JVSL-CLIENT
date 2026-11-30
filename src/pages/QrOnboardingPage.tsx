@@ -137,24 +137,24 @@ export function QrOnboardingPage() {
       <div className="container-page max-w-6xl">
         {/* Main Grid: Onboarding Card on Left + Free-Standing Mascot Cutout in Empty Side Space on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column (8 cols): Onboarding Card & 3-Step Flow */}
           <div className="lg:col-span-8 overflow-hidden rounded-3xl border border-emerald-400 bg-white shadow-lift">
             {/* Header Banner without internal cramming */}
             <div className="relative bg-gradient-to-br from-[#062616] via-[#0b3d24] to-[#041a0f] p-6 sm:p-10 text-white overflow-hidden">
               <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none" />
-              
+
               <div className="relative z-10 space-y-4">
                 <span className="inline-flex items-center gap-2 rounded-full bg-gold-400/20 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-gold-300 border border-gold-400/50 shadow-soft">
                   <Sparkles className="h-4 w-4 text-gold-400 animate-pulse" /> Welcome Standee &amp; Crossroad QR Scan
                 </span>
 
-                <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] !text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug !text-white drop-shadow-md">
                   SCAN. ORDER.{' '}
                   <span className="bg-gradient-to-r from-gold-300 via-amber-200 to-gold-400 bg-clip-text text-transparent">
                     SAVE 20%
                   </span>{' '}
-                  <span className="block mt-1 sm:inline text-white">EVERY MONTH!</span>
+                  <span className="text-white">EVERY MONTH!</span>
                 </h1>
 
                 <p className="text-sm sm:text-base !text-emerald-100 font-medium max-w-xl leading-relaxed drop-shadow-sm">
@@ -215,22 +215,20 @@ export function QrOnboardingPage() {
                 ].map((item) => (
                   <div
                     key={item.s}
-                    className={`flex items-center gap-2 text-xs font-bold ${
-                      step === item.s
-                        ? 'text-emerald-800'
-                        : step > item.s
+                    className={`flex items-center gap-2 text-xs font-bold ${step === item.s
+                      ? 'text-emerald-800'
+                      : step > item.s
                         ? 'text-ink-900'
                         : 'text-stone-400'
-                    }`}
+                      }`}
                   >
                     <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ${
-                        step === item.s
-                          ? 'bg-emerald-700 text-white'
-                          : step > item.s
+                      className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ${step === item.s
+                        ? 'bg-emerald-700 text-white'
+                        : step > item.s
                           ? 'bg-emerald-100 text-emerald-800'
                           : 'bg-stone-200 text-stone-500'
-                      }`}
+                        }`}
                     >
                       {step > item.s ? '✓' : item.s}
                     </span>
@@ -442,36 +440,55 @@ export function QrOnboardingPage() {
             </div>
           </div>
 
-          {/* Right Column (4 cols): Standing Lively Mascot Cutout Proudly Positioned in Side Space */}
-          <div className="lg:col-span-4 sticky top-24 flex flex-col items-center">
+          {/* Right Column (4 cols): Standing Lively Mascot Cutout Synchronized with Left Card */}
+          <div className="lg:col-span-4 flex flex-col items-center pt-2">
             {/* Dynamic Bouncing Speech Bubble */}
             <div className="relative mb-2 z-20 animate-bounce">
-              <div className="rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-900 text-white px-4 py-2 text-xs font-black shadow-xl border-2 border-gold-400 flex items-center gap-1.5 text-center">
+              <div className="rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-950 text-white px-4 py-1.5 text-xs font-black shadow-lg border-2 border-gold-400 flex items-center gap-1.5 text-center">
                 <span>💬</span>
                 <span>"Scan my QR &amp; Save 20%!"</span>
               </div>
-              <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-emerald-700 mx-auto" />
+              <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-emerald-800 mx-auto" />
             </div>
 
-            {/* Die-Cut Cutout Standee with Integrated Scannable QR in the Stand Box */}
+            {/* Standee Cutout: Clear Mascot Graphic on Top + Clean Brand & QR Box below (No Overlap) */}
             <div className="relative group w-full max-w-[280px]">
-              <div className="relative bg-white rounded-3xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.18)] border-4 border-gold-400/90 hover:scale-105 transition-transform duration-300">
-                <div className="relative flex flex-col items-center bg-white rounded-2xl overflow-hidden">
-                  {/* Standee Mascot Artwork */}
+              <div className="relative bg-white rounded-3xl p-5 shadow-[0_20px_45px_rgba(0,0,0,0.15)] border-4 border-gold-400/90 hover:scale-105 transition-transform duration-300 flex flex-col items-center">
+                
+                {/* 1. Crisp Standing Mascot Cutout Graphic */}
+                <div className="w-full flex items-center justify-center p-2">
                   <img
-                    src="/jvlsd-mascot-cutout.jpg"
-                    alt="JVLSD Mascot Standee Cutout"
-                    className="w-full h-auto object-contain filter drop-shadow-md"
+                    src="/jvlsd-mascot-live-duo.jpg"
+                    alt="JVLSD Mascot Duo Standing"
+                    className="h-44 sm:h-48 w-auto object-contain filter drop-shadow-md rounded-xl"
                   />
+                </div>
 
-                  {/* High-Resolution SVG Scannable QR fitted into the SCAN ME Box */}
-                  <div className="absolute bottom-[28px] left-1/2 -translate-x-1/2 w-[110px] h-[110px] bg-white rounded-md p-1.5 shadow-md border-2 border-emerald-700 flex items-center justify-center">
+                {/* 2. Official Brand & Franchisee Title */}
+                <div className="mt-3 text-center border-t border-stone-200 pt-3 w-full">
+                  <h4 className="font-display text-base font-extrabold text-emerald-950 tracking-tight">
+                    JVLSD-FD FRESH DAILY
+                  </h4>
+                  <p className="text-[11px] font-serif italic text-emerald-800 font-semibold">
+                    Franchisee of Shakhwala
+                  </p>
+                </div>
+
+                {/* 3. Designated 'SCAN ME' Live QR Box */}
+                <div className="mt-3 w-full bg-gradient-to-b from-stone-50 to-emerald-50/50 rounded-2xl p-3 border-2 border-dashed border-emerald-500 flex flex-col items-center shadow-inner">
+                  <div className="h-28 w-28 bg-white p-2 rounded-xl shadow-soft border border-stone-200 flex items-center justify-center">
                     <img
                       src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&format=svg&data=https://jvlsd.in/%23/scan"
                       alt="Live Scannable QR Code"
                       className="h-full w-full object-contain"
                     />
                   </div>
+                  <span className="mt-2 text-[10px] font-black uppercase tracking-wider text-emerald-950 bg-gold-300 px-3 py-0.5 rounded-full border border-gold-500 shadow-2xs">
+                    SCAN ME
+                  </span>
+                  <p className="text-[9px] font-mono text-ink-500 mt-1 font-semibold">
+                    Instant 20% Off Access
+                  </p>
                 </div>
               </div>
 
@@ -483,7 +500,7 @@ export function QrOnboardingPage() {
               <span className="inline-block text-[10px] font-mono font-extrabold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300 shadow-2xs">
                 4-Crossroads Traffic Standee
               </span>
-              <p className="text-[11px] text-ink-500 max-w-[220px]">
+              <p className="text-[11px] text-ink-500 max-w-[240px]">
                 Placed at society gates &amp; Ahmedabad 4-crossroads circles.
               </p>
             </div>

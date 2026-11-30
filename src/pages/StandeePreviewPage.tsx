@@ -65,8 +65,8 @@ export function StandeePreviewPage() {
               {/* High-Resolution Standee Cutout */}
               <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-stone-50 to-emerald-50/30 border border-stone-200 p-4">
                 <img
-                  src="/jvlsd-mascot-cutout.jpg"
-                  alt="JVLSD Mascot Cutout Standee"
+                  src="/jvlsd-standee-realistic-hq.jpg"
+                  alt="JVLSD Mascot Cutout Standee Realistic"
                   className="w-full h-auto max-h-[480px] object-contain mx-auto filter drop-shadow-xl"
                 />
               </div>
