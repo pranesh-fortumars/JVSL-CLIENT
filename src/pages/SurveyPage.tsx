@@ -47,6 +47,9 @@ type CustomerInfo = {
   digipin: string;
   family_members: string;
   delivery_preference: string;
+  no_disturbance_time: string;
+  cut_veg_option: string;
+  recipe_pack_option: string;
   notes: string;
 };
 
@@ -61,6 +64,9 @@ const EMPTY: CustomerInfo = {
   digipin: '',
   family_members: '1',
   delivery_preference: 'Morning (8–9 AM)',
+  no_disturbance_time: 'None',
+  cut_veg_option: 'No preference',
+  recipe_pack_option: 'No preference',
   notes: '',
 };
 
@@ -135,7 +141,14 @@ export function SurveyPage() {
   };
 
   const updateInfo = (field: keyof CustomerInfo, value: string) => {
-    const sanitized = field === 'delivery_preference' || field === 'notes' ? value : value.toUpperCase();
+    const sanitized =
+      field === 'delivery_preference' ||
+      field === 'no_disturbance_time' ||
+      field === 'cut_veg_option' ||
+      field === 'recipe_pack_option' ||
+      field === 'notes'
+        ? value
+        : value.toUpperCase();
     setInfo((f) => ({ ...f, [field]: sanitized }));
     if (errors[field]) setErrors((e) => ({ ...e, [field]: '' }));
   };
@@ -185,8 +198,13 @@ export function SurveyPage() {
         customer_name: info.customer_name.trim(),
         mobile: info.mobile.trim(),
         address: fullStructuredAddress,
+        pincode: info.postal_code.trim() || undefined,
+        digipin: info.digipin.trim() || undefined,
         family_members: Number(info.family_members),
         delivery_preference: info.delivery_preference,
+        no_disturbance_time: info.no_disturbance_time !== 'None' ? info.no_disturbance_time : undefined,
+        cut_veg_preference: info.cut_veg_option !== 'No preference' ? info.cut_veg_option : undefined,
+        recipe_pack_preference: info.recipe_pack_option !== 'No preference' ? info.recipe_pack_option : undefined,
         selections: items,
         notes: info.notes.trim() || undefined,
       });
@@ -226,7 +244,7 @@ export function SurveyPage() {
               <Truck className="h-4 w-4 text-gold-300" /> Scheduled morning delivery
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-medium text-white shadow-soft backdrop-blur-sm">
-              <Leaf className="h-4 w-4 text-gold-300" /> Natural quality &amp; fair pricing
+              <Leaf className="h-4 w-4 text-gold-300" /> Trust, quality &amp; fair price
             </span>
           </div>
         </div>
@@ -370,6 +388,60 @@ export function SurveyPage() {
                       <option>Any time (Immediate Delivery)</option>
                     </select>
                   </Field>
+
+                  {/* No Delivery / No Disturbance Time Range */}
+                  <Field label="No Delivery / No Disturbance Time Window">
+                    <select
+                      className="input-field"
+                      value={info.no_disturbance_time}
+                      onChange={(e) => updateInfo('no_disturbance_time', e.target.value)}
+                    >
+                      <option value="None">None (Deliver anytime within slot)</option>
+                      <option value="Morning 6:00 AM – 7:30 AM">Morning: Do not disturb 6:00 AM – 7:30 AM</option>
+                      <option value="Morning 7:30 AM – 8:30 AM">Morning: Do not disturb 7:30 AM – 8:30 AM</option>
+                      <option value="Morning 9:00 AM – 10:30 AM">Morning: Do not disturb 9:00 AM – 10:30 AM</option>
+                      <option value="Afternoon 1:00 PM – 3:00 PM">Afternoon: Do not disturb 1:00 PM – 3:00 PM (Nap/Rest)</option>
+                      <option value="Afternoon 3:00 PM – 5:00 PM">Afternoon: Do not disturb 3:00 PM – 5:00 PM</option>
+                    </select>
+                  </Field>
+
+                  {/* Cut Vegetables & Recipe Packs Preferences (Clean community privacy) */}
+                  <div className="sm:col-span-2 grid gap-4 sm:grid-cols-2 rounded-2xl bg-stone-50 p-4 border border-stone-200">
+                    <div>
+                      <label className="label text-xs font-bold text-ink-900">
+                        Cut Vegetables (Individual Variety)
+                      </label>
+                      <select
+                        className="input-field mt-1"
+                        value={info.cut_veg_option}
+                        onChange={(e) => updateInfo('cut_veg_option', e.target.value)}
+                      >
+                        <option value="No preference">Whole vegetables preferred</option>
+                        <option value="Fine Chopped (Leaves & Herbs)">Fine Chopped (Leafy greens &amp; herbs)</option>
+                        <option value="Diced / Cubed (Gourds, Potatoes, Carrots)">Diced / Cubed (Staples &amp; gourds)</option>
+                        <option value="Sliced / Rings (Salads & Onions)">Sliced / Rings (Salads &amp; onions)</option>
+                        <option value="Peeled & Cleaned (Garlic, Peas, Beans)">Peeled &amp; Cleaned (Garlic, peas &amp; beans)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="label text-xs font-bold text-ink-900">
+                        Ready-to-Cook Recipe Pack Preferences
+                      </label>
+                      <select
+                        className="input-field mt-1"
+                        value={info.recipe_pack_option}
+                        onChange={(e) => updateInfo('recipe_pack_option', e.target.value)}
+                      >
+                        <option value="No preference">Regular kitchen preparation</option>
+                        <option value="Daily Dal & Curry Prep Pack">Daily Dal &amp; Curry Prep Pack (Clean washed)</option>
+                        <option value="Stir-fry & Sauté Vegetable Pack">Stir-fry &amp; Sauté Vegetable Pack</option>
+                        <option value="Wholesome Soup & Broth Cut Kit">Wholesome Soup &amp; Broth Cut Kit</option>
+                        <option value="Pure Saatvik / No Onion-Garlic Prep Pack">Saatvik Meal Prep Pack (No Root Veggies)</option>
+                        <option value="Traditional Slow-Cook Stew & Sambhar Kit">Traditional Stew &amp; Stew Pack</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
               </Section>
 

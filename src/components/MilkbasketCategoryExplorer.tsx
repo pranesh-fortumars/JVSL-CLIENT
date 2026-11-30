@@ -66,7 +66,7 @@ export function MilkbasketCategoryExplorer({
             <span>JVLSD Fresh Daily · Visual Category Explorer</span>
           </div>
           <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold text-ink-950">
-            Daily Kitchen Pantry &amp; Morning Milk Taxonomy
+            Your Kitchen &amp; Morning Milk Taxonomy
           </h3>
           <p className="mt-1 text-xs sm:text-sm text-ink-600">
             Organized hierarchy: Pure morning dairy pouches, fresh farm harvests, and healthy bites delivered to your doorstep.
@@ -117,7 +117,7 @@ export function MilkbasketCategoryExplorer({
                 </p>
               )}
               <p className="mt-2 text-[10px] text-ink-400 font-semibold uppercase tracking-wider">
-                {cluster.subcategories.length} Aisles
+                {cluster.subcategories.length} Curated Categories
               </p>
             </button>
           );
@@ -129,7 +129,7 @@ export function MilkbasketCategoryExplorer({
         <div className="flex items-center gap-2 mb-4">
           <IconComp className="h-4 w-4 text-brand-700" />
           <span className="font-bold text-xs uppercase tracking-wider text-ink-700">
-            {activeCluster.name} · Curated Aisles
+            {activeCluster.name} · Curated Categories
           </span>
           <span className="text-xs text-ink-400">({activeCluster.description})</span>
         </div>

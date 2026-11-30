@@ -26,6 +26,7 @@ import {
   Save,
   RotateCcw,
   LogIn,
+  ClipboardList,
 } from 'lucide-react';
 import {
   fetchProducts,
@@ -1511,6 +1512,15 @@ function Checkout({
     city: 'AHMEDABAD',
     street_address: '',
     pincode: '',
+    // Hierarchical multi-tier address model
+    address_structure: 'apartment' as 'apartment' | 'bungalow',
+    township: '',
+    society_enclave: '',
+    tier1_block_sector: '',
+    tier2_tower_street: '',
+    tier3_wing: '',
+    tier4_floor: '',
+    unit_flat_bungalow: '',
     house_flat: '',
     building_society: '',
     landmark: '',
@@ -1519,6 +1529,11 @@ function Checkout({
     address: '',
     notes: '',
     billing_same_as_shipping: true,
+  });
+  const [addressCounterRequested, setAddressCounterRequested] = useState<boolean>(false);
+  const [addressRequestCount, setAddressRequestCount] = useState<number>(47); // Mock starting count towards 100+ required
+  const [hasCompletedSurvey, setHasCompletedSurvey] = useState<boolean>(() => {
+    return localStorage.getItem('jvlsd_user_survey_completed') === 'true';
   });
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
@@ -2044,7 +2059,7 @@ function Checkout({
     const isReturningCustomer = previousOrdersCount > 0 || monthlyOrdersCount > 0;
     const isProfileIncomplete = !user || !profile || !profile.full_name || !profile.mobile || !(profile.addresses && profile.addresses.length > 0);
 
-    if (isReturningCustomer && isProfileIncomplete) {
+    if (isReturningCustomer && (!hasCompletedSurvey || isProfileIncomplete)) {
       setShowSecondTimerGateModal(true);
       return;
     }
@@ -2739,28 +2754,225 @@ function Checkout({
             {errors.email && <p className="field-error" role="alert">{errors.email}</p>}
           </div>
 
-          {/* 4. Address (Textarea style - only letters, numbers, spaces, commas and hyphens allowed) */}
-          <div className="sm:col-span-2">
-            <div className="flex items-center justify-between">
-              <label className="label" htmlFor="co-address">Address <span className="text-red-600" aria-hidden>*</span></label>
-              <span className="text-[10px] text-ink-500 font-mono">Only commas (,) &amp; hyphens (-) allowed</span>
+          {/* 4. Multi-Tier Hierarchical Address Block with NA Support */}
+          <div className="sm:col-span-2 rounded-2xl bg-amber-50/40 p-5 border border-amber-200/90 shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/70 pb-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black uppercase text-emerald-900 border border-emerald-300">
+                  <MapPin className="h-3 w-3 text-emerald-700" /> Multi-Tier Doorstep Hierarchy
+                </span>
+                <h3 className="mt-1 font-display text-sm font-bold text-ink-950">
+                  Hierarchical Address Block
+                </h3>
+                <p className="text-[11px] text-ink-500">
+                  Move seamlessly with tab key. If any field does not apply to your residence, select <strong>NA</strong>.
+                </p>
+              </div>
+
+              {/* Type Switcher: Apartment vs Bungalow/Row House */}
+              <div className="flex items-center gap-1.5 rounded-xl bg-white p-1 border border-amber-200 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setInfo((prev) => ({ ...prev, address_structure: 'apartment' }))}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${
+                    info.address_structure === 'apartment'
+                      ? 'bg-brand-700 text-white shadow-2xs'
+                      : 'text-ink-600 hover:text-ink-900'
+                  }`}
+                >
+                  Apartment Complex
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInfo((prev) => ({ ...prev, address_structure: 'bungalow' }))}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${
+                    info.address_structure === 'bungalow'
+                      ? 'bg-brand-700 text-white shadow-2xs'
+                      : 'text-ink-600 hover:text-ink-900'
+                  }`}
+                >
+                  Bungalow / Plot / Row House
+                </button>
+              </div>
             </div>
-            <textarea
-              id="co-address"
-              rows={3}
-              className="input-field resize-y font-medium uppercase"
-              value={info.street_address}
-              onChange={(e) => {
-                const val = e.target.value.replace(/[^A-Za-z0-9, \-]/g, '').toUpperCase();
-                setInfo((prev) => {
-                  const combined = `${val ? val + ', ' : ''}${prev.landmark ? 'NEAR ' + prev.landmark + ', ' : ''}${prev.area ? prev.area + ', ' : ''}${prev.city}, ${prev.state} - ${prev.pincode}`;
-                  return { ...prev, street_address: val, address: combined.toUpperCase() };
-                });
-                if (errors.street_address) setErrors((err) => ({ ...err, street_address: '' }));
-              }}
-              placeholder="e.g. FLAT B-402, SHIVALIK GREENS APARTMENT, NEAR SARDAR PATEL STADIUM"
-            />
-            {errors.street_address && <p className="field-error" role="alert">{errors.street_address}</p>}
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {/* Township */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="label text-xs">Township / Mega Township</label>
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => setInfo((p) => ({ ...p, township: p.township === 'NA' ? '' : 'NA' }))}
+                    className="text-[10px] font-bold text-brand-700 hover:underline"
+                  >
+                    {info.township === 'NA' ? 'Clear NA' : 'Mark NA'}
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  className="input-field text-xs uppercase"
+                  placeholder="e.g. Shantigram, Godrej Garden City, or NA"
+                  value={info.township}
+                  onChange={(e) => setInfo((p) => ({ ...p, township: e.target.value.toUpperCase() }))}
+                />
+              </div>
+
+              {/* Society / Enclave */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="label text-xs">
+                    Society / Enclave / Residency <span className="text-red-600">*</span>
+                  </label>
+                </div>
+                <input
+                  type="text"
+                  className="input-field text-xs uppercase font-medium"
+                  placeholder="e.g. Shivalik Greens, Goyal Intercity"
+                  value={info.society_enclave}
+                  onChange={(e) => setInfo((p) => ({ ...p, society_enclave: e.target.value.toUpperCase() }))}
+                />
+              </div>
+
+              {/* Tier 1: Block / Sector / Phase / Zone */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="label text-xs">Tier 1: Block / Sector / Phase / Zone</label>
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => setInfo((p) => ({ ...p, tier1_block_sector: p.tier1_block_sector === 'NA' ? '' : 'NA' }))}
+                    className="text-[10px] font-bold text-brand-700 hover:underline"
+                  >
+                    {info.tier1_block_sector === 'NA' ? 'Clear NA' : 'Mark NA'}
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  className="input-field text-xs uppercase"
+                  placeholder="e.g. Block B, Sector 4, Phase 2, or NA"
+                  value={info.tier1_block_sector}
+                  onChange={(e) => setInfo((p) => ({ ...p, tier1_block_sector: e.target.value.toUpperCase() }))}
+                />
+              </div>
+
+              {/* Tier 2: Tower / Street / Row / Lane */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="label text-xs">Tier 2: Tower / Street / Row / Lane</label>
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => setInfo((p) => ({ ...p, tier2_tower_street: p.tier2_tower_street === 'NA' ? '' : 'NA' }))}
+                    className="text-[10px] font-bold text-brand-700 hover:underline"
+                  >
+                    {info.tier2_tower_street === 'NA' ? 'Clear NA' : 'Mark NA'}
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  className="input-field text-xs uppercase"
+                  placeholder="e.g. Tower 3, Rose Lane, Road No. 2, or NA"
+                  value={info.tier2_tower_street}
+                  onChange={(e) => setInfo((p) => ({ ...p, tier2_tower_street: e.target.value.toUpperCase() }))}
+                />
+              </div>
+
+              {/* Tier 3: Wing (Apartments only) */}
+              {info.address_structure === 'apartment' && (
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="label text-xs">Tier 3: Wing (Apartments only)</label>
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      onClick={() => setInfo((p) => ({ ...p, tier3_wing: p.tier3_wing === 'NA' ? '' : 'NA' }))}
+                      className="text-[10px] font-bold text-brand-700 hover:underline"
+                    >
+                      {info.tier3_wing === 'NA' ? 'Clear NA' : 'Mark NA'}
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    className="input-field text-xs uppercase"
+                    placeholder="e.g. A-Wing, West Wing, or NA"
+                    value={info.tier3_wing}
+                    onChange={(e) => setInfo((p) => ({ ...p, tier3_wing: e.target.value.toUpperCase() }))}
+                  />
+                </div>
+              )}
+
+              {/* Tier 4: Floor (Apartments only) */}
+              {info.address_structure === 'apartment' && (
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label className="label text-xs">Tier 4: Floor (Apartments only)</label>
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      onClick={() => setInfo((p) => ({ ...p, tier4_floor: p.tier4_floor === 'NA' ? '' : 'NA' }))}
+                      className="text-[10px] font-bold text-brand-700 hover:underline"
+                    >
+                      {info.tier4_floor === 'NA' ? 'Clear NA' : 'Mark NA'}
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    className="input-field text-xs uppercase"
+                    placeholder="e.g. 4th Floor, Ground Floor, or NA"
+                    value={info.tier4_floor}
+                    onChange={(e) => setInfo((p) => ({ ...p, tier4_floor: e.target.value.toUpperCase() }))}
+                  />
+                </div>
+              )}
+
+              {/* Unit: Flat / Bungalow / Row House / Villa / Plot No. */}
+              <div className="sm:col-span-2">
+                <label className="label text-xs">
+                  Unit: {info.address_structure === 'apartment' ? 'Flat / Unit No.' : 'Bungalow / Villa / Plot / House No.'}{' '}
+                  <span className="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  className="input-field text-xs uppercase font-bold"
+                  placeholder="e.g. 402, Bungalow No. 12, Plot 8-A"
+                  value={info.unit_flat_bungalow}
+                  onChange={(e) => {
+                    const u = e.target.value.toUpperCase();
+                    setInfo((p) => {
+                      const fullStreet = [
+                        u ? `UNIT: ${u}` : '',
+                        p.tier4_floor && p.tier4_floor !== 'NA' ? p.tier4_floor : '',
+                        p.tier3_wing && p.tier3_wing !== 'NA' ? p.tier3_wing : '',
+                        p.tier2_tower_street && p.tier2_tower_street !== 'NA' ? p.tier2_tower_street : '',
+                        p.tier1_block_sector && p.tier1_block_sector !== 'NA' ? p.tier1_block_sector : '',
+                        p.society_enclave,
+                        p.township && p.township !== 'NA' ? p.township : '',
+                      ]
+                        .filter(Boolean)
+                        .join(', ');
+                      return {
+                        ...p,
+                        unit_flat_bungalow: u,
+                        street_address: fullStreet,
+                        address: `${fullStreet}, ${p.city}, ${p.state} - ${p.pincode}`.toUpperCase(),
+                      };
+                    });
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Generated Hierarchical Summary Preview */}
+            <div className="mt-3.5 rounded-xl bg-white p-2.5 border border-amber-200 text-[11px] text-ink-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="font-mono truncate">
+                <strong>Structured:</strong> {info.street_address || 'Enter details above to assemble full hierarchy'}
+              </span>
+              <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
+                Tab Navigation Enabled
+              </span>
+            </div>
           </div>
 
           {/* 5. City */}
@@ -2902,6 +3114,49 @@ function Checkout({
                 </a>
               )}
             </div>
+            {/* Service Availability / 100+ Request Counter for DIGIPIN & Pincode */}
+            <div className="mt-3 rounded-xl bg-white/90 p-3 border border-emerald-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span className="text-xs font-bold text-ink-950">
+                    DIGIPIN Coverage Status: {info.digipin ? 'Active in Serviceable Zone' : 'Unmapped / 10+ km Zone'}
+                  </span>
+                  <p className="text-[11px] text-ink-600">
+                    {info.digipin
+                      ? '✓ Next day 8:00–9:00 AM delivery is fully available for this society.'
+                      : 'Delivery requires 100+ pooling requests from this pincode & apartment-complex.'}
+                  </p>
+                </div>
+
+                {!info.digipin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddressCounterRequested(true);
+                      setAddressRequestCount((c) => c + 1);
+                    }}
+                    disabled={addressCounterRequested}
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
+                      addressCounterRequested
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        : 'bg-brand-700 text-white hover:bg-brand-800 shadow-2xs'
+                    }`}
+                  >
+                    {addressCounterRequested
+                      ? `✓ Request Logged (${addressRequestCount}/100)`
+                      : `Place Request (${addressRequestCount}/100)`}
+                  </button>
+                )}
+              </div>
+              {!info.digipin && (
+                <div className="mt-2 w-full bg-stone-100 rounded-full h-2 overflow-hidden border border-stone-200">
+                  <div
+                    className="bg-emerald-600 h-2 rounded-full transition-all duration-500"
+                    style={{ width: `${Math.min(100, (addressRequestCount / 100) * 100)}%` }}
+                  />
+                </div>
+              )}
+            </div>
             <p className="mt-2 text-[10px] text-ink-500 italic">
               * Delivery policy: DIGIPIN is always used as 1st preference for routing &amp; dispatch. Google Maps navigation coordinates are accessed only as a secondary fallback if DIGIPIN is unavailable.
             </p>
@@ -2968,22 +3223,35 @@ function Checkout({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 animate-fade-in">
           <div className="w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl animate-scale-in border border-gold-300">
             <div className="flex items-center gap-3 text-brand-900">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
-                <UserCheck className="h-6 w-6" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-100 text-gold-800 animate-pulse">
+                <ClipboardList className="h-6 w-6 text-gold-700" />
               </div>
               <div>
-                <h3 className="font-display text-lg font-bold text-ink-950">Registration Required</h3>
-                <p className="text-xs text-ink-500">2nd-time purchase policy for verified households.</p>
+                <h3 className="font-display text-lg font-bold text-ink-950">Mandatory Survey &amp; Account Profiling</h3>
+                <p className="text-xs text-ink-500">Required before placing your 2nd order with JVLSD.</p>
               </div>
             </div>
 
-            <div className="mt-4 rounded-2xl bg-amber-50 p-4 border border-amber-200 text-xs text-amber-950 space-y-2">
-              <p className="font-bold text-amber-900">
-                You have previously placed an order with JVLSD Fresh Daily.
-              </p>
+            <div className="mt-4 rounded-2xl bg-amber-50 p-4 border border-amber-200 text-xs text-amber-950 space-y-2.5">
+              <div className="flex items-center gap-2">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-200 text-amber-900 font-bold text-[11px]">
+                  ✓
+                </span>
+                <p className="font-bold text-amber-900 text-sm">
+                  Welcome back! Your 1st order was successfully served.
+                </p>
+              </div>
               <p className="leading-relaxed">
-                While first-time customers can checkout as guests to explore easily, returning 2nd-time customers must register an account and complete customer profiling (Name, Mobile, Family details &amp; Delivery address) before final checkout and payment settlement.
+                As per our <strong>zero-food-waste direct farm policy</strong>, you can freely browse all products, seasonal guides, and nutritional information anytime. However, <strong>placing your 2nd order requires completing the quick Household Kitchen Survey</strong>.
               </p>
+              <div className="rounded-xl bg-white/80 p-3 border border-amber-200/80">
+                <p className="font-bold text-ink-900 text-[11px]">Why is survey completion essential for you?</p>
+                <ul className="mt-1 list-disc list-inside space-y-0.5 text-[11px] text-ink-600">
+                  <li>Direct farm procurement tailored specifically to your family's daily &amp; weekly diet.</li>
+                  <li>Ensures zero disturbance during your designated morning/afternoon rest hours.</li>
+                  <li>Secures automated 20% savings on qualifying purchases and prevents kitchen wastage.</li>
+                </ul>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-end gap-3 pt-3 border-t border-ink-100">
@@ -2992,13 +3260,13 @@ function Checkout({
                 onClick={() => setShowSecondTimerGateModal(false)}
                 className="w-full sm:w-auto rounded-xl border border-ink-200 px-4 py-2.5 text-xs font-bold text-ink-700 hover:bg-ink-50"
               >
-                Back to Review
+                Continue Browsing
               </button>
               <a
-                href="/login"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-800 shadow-soft"
+                href="/survey"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 shadow-soft"
               >
-                <LogIn className="h-4 w-4" /> Sign In / Complete Registration
+                <ClipboardList className="h-4 w-4 text-gold-300" /> Complete Household Survey (2 Mins)
               </a>
             </div>
           </div>

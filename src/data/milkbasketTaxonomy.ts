@@ -18,16 +18,15 @@ export type CategoryCluster = {
 export const MILKBASKET_TAXONOMY: CategoryCluster[] = [
   {
     id: 'dairy-breakfast',
-    name: 'Dairy, Bread & Morning Essentials',
-    vernacularName: 'ડેરી, દૂધ અને સવારનો નાસ્તો',
+    name: 'Dairy & Morning Essentials',
+    vernacularName: 'ડેરી, દૂધ અને સવારની જરૂરીયાતો',
     iconName: 'Milk',
-    description: 'Chilled pure milk, curd, cultured buttermilk, whole grain bread and fresh morning kitchen starters.',
+    description: 'Chilled pure milk, cultured curd, spiced buttermilk, and fresh morning kitchen starters.',
     subcategories: [
-      { id: 'cow-milk', name: 'Desi A2 Gir Cow Milk (500ml Pouch)', vernacularName: 'A2 ગાયનું દૂધ', itemCount: 4 },
+      { id: 'cow-milk', name: 'Desi A2 Gir Cow Milk (Available in Amul for now as per survey analysis)', vernacularName: 'A2 ગાયનું દૂધ (અમૂલ ઉપલબ્ધ)', itemCount: 4 },
       { id: 'buffalo-milk', name: 'Pure Farm Buffalo Milk (500ml Pouch)', vernacularName: 'ભેંસનું દૂધ', itemCount: 3 },
       { id: 'curd-chaas', name: 'Cultured Curd (Dahi) & Spiced Chaas', vernacularName: 'દહીં અને છાશ', itemCount: 5 },
       { id: 'paneer-ghee', name: 'Fresh Malai Paneer & Desi Cow Ghee', vernacularName: 'પનીર અને ઘી', itemCount: 4 },
-      { id: 'bread-toast', name: 'Artisanal Khakhra & Bakery Toasts', vernacularName: 'ખાખરા અને ટોસ્ટ', itemCount: 6 },
     ],
   },
   {

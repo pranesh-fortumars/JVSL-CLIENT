@@ -405,6 +405,9 @@ export type SurveySubmission = {
   digipin?: string;
   family_members: number;
   delivery_preference: string;
+  no_disturbance_time?: string;
+  cut_veg_preference?: string;
+  recipe_pack_preference?: string;
   selections: SelectionItem[];
   notes?: string;
 };
