@@ -16,6 +16,9 @@ import { AccountPage } from '@/pages/AccountPage';
 import { CartVendorRegistrationPage } from '@/pages/CartVendorRegistrationPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import { TermsPage } from '@/pages/TermsPage';
+import { QrOnboardingPage } from '@/pages/QrOnboardingPage';
+import { StandeePreviewPage } from '@/pages/StandeePreviewPage';
+import { OnboardingTimelineBanner } from '@/components/OnboardingTimelineBanner';
 import { AuthProvider } from '@/lib/auth';
 
 function App() {
@@ -46,6 +49,7 @@ function AppRoutes() {
         Skip to content
       </a>
       <Navbar />
+      <OnboardingTimelineBanner />
       <main id="main" className="flex-1">
         {route.name === 'home' && <HomePage />}
         {route.name === 'about' && <AboutPage />}
@@ -60,6 +64,8 @@ function AppRoutes() {
         {route.name === 'vendor-register' && <CartVendorRegistrationPage />}
         {route.name === 'privacy' && <PrivacyPage />}
         {route.name === 'terms' && <TermsPage />}
+        {route.name === 'scan' && <QrOnboardingPage />}
+        {route.name === 'standee-preview' && <StandeePreviewPage />}
       </main>
       <Footer />
     </div>

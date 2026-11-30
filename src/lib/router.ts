@@ -14,6 +14,8 @@ export type Route =
   | { name: 'vendor-register' }
   | { name: 'privacy' }
   | { name: 'terms' }
+  | { name: 'scan' }
+  | { name: 'standee-preview' }
   | { name: 'admin-login' }
   | { name: 'admin' };
 
@@ -31,6 +33,9 @@ const ROUTES: Record<string, Route> = {
   '/vendor-register': { name: 'vendor-register' },
   '/privacy': { name: 'privacy' },
   '/terms': { name: 'terms' },
+  '/scan': { name: 'scan' },
+  '/welcome': { name: 'scan' },
+  '/standee-preview': { name: 'standee-preview' },
   '/admin/login': { name: 'admin-login' },
   '/admin': { name: 'admin' },
 };
@@ -74,6 +79,8 @@ export const PATHS = {
   vendorRegister: '/vendor-register',
   privacy: '/privacy',
   terms: '/terms',
+  scan: '/scan',
+  standeePreview: '/standee-preview',
   adminLogin: '/admin/login',
   admin: '/admin',
 } as const;
