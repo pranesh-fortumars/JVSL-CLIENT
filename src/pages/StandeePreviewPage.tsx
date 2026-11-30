@@ -57,35 +57,37 @@ export function StandeePreviewPage() {
         {/* Display Container */}
         <div className="mt-8 flex flex-col items-center justify-center">
           {selectedFormat === 'standee' ? (
-            <div className="relative max-w-sm rounded-3xl bg-white p-4 shadow-2xl border-4 border-emerald-700 text-center">
-              <span className="text-[10px] font-mono font-bold text-ink-400 uppercase tracking-widest block mb-2">
-                Life-Size Cutout Standee Prototype (6 ft Height Spec)
+            <div className="relative max-w-md w-full rounded-3xl bg-white p-6 shadow-2xl border-4 border-emerald-800 text-center animate-fade-in">
+              <span className="text-xs font-mono font-bold text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3">
+                Life-Size Cutout Standee (5.5–6 ft Height Spec)
               </span>
 
               {/* High-Resolution Standee Cutout */}
-              <div className="overflow-hidden rounded-2xl bg-stone-50 border border-stone-200 p-2">
+              <div className="overflow-hidden rounded-2xl bg-gradient-to-b from-stone-50 to-emerald-50/30 border border-stone-200 p-4">
                 <img
                   src="/jvlsd-mascot-cutout.jpg"
                   alt="JVLSD Mascot Cutout Standee"
-                  className="w-full h-auto object-contain mx-auto"
+                  className="w-full h-auto max-h-[480px] object-contain mx-auto filter drop-shadow-xl"
                 />
               </div>
 
-              {/* QR Area Overlay */}
-              <div className="mt-4 rounded-2xl bg-emerald-50 p-4 border border-emerald-300">
-                <div className="mx-auto h-32 w-32 rounded-xl bg-white p-2 border-2 border-dashed border-emerald-500 flex flex-col items-center justify-center shadow-inner">
+              {/* High-Contrast Scannable QR Overlay Container */}
+              <div className="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-amber-50/50 p-5 border-2 border-emerald-400 shadow-soft">
+                <div className="mx-auto h-40 w-40 rounded-2xl bg-white p-2.5 border-2 border-emerald-600 flex flex-col items-center justify-center shadow-lift">
                   <img
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://jvlsd.in/%23/scan"
-                    alt="Live Scannable QR to /scan"
-                    className="h-24 w-24 object-contain"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&format=svg&data=https://jvlsd.in/%23/scan"
+                    alt="High Resolution Scannable QR Code"
+                    className="h-28 w-28 object-contain"
                   />
-                  <span className="text-[9px] font-mono font-bold text-emerald-900 mt-1">SCAN ME</span>
+                  <span className="text-[10px] font-black text-emerald-950 uppercase tracking-widest mt-1">
+                    SCAN TO ORDER
+                  </span>
                 </div>
-                <p className="mt-2 text-xs font-bold text-ink-950">
+                <h3 className="mt-3 text-base font-extrabold text-ink-950 font-display">
                   SCAN. ORDER. SAVE 20% EVERY MONTH!
-                </p>
-                <p className="text-[10px] text-ink-600">
-                  Operated as a proud Shakhwala franchisee under the brand JVLSD-FD Fresh Daily
+                </h3>
+                <p className="mt-1 text-xs text-ink-600">
+                  Operated as a proud <strong>Shakhwala franchisee</strong> under brand <u><em>JVLSD-FD Fresh Daily</em></u>
                 </p>
               </div>
             </div>

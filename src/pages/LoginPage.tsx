@@ -189,6 +189,28 @@ export function LoginPage() {
     <section className="relative overflow-hidden bg-brand-50/50 pb-20 pt-[calc(var(--header-h)+3rem)] sm:pb-28">
       <div className="container-page">
         <div className={`mx-auto transition-all duration-300 ${mode === 'signup' ? 'max-w-2xl' : 'max-w-md'}`}>
+          {/* Mascot Brand Header Badge */}
+          <div className="mb-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-emerald-900 to-brand-950 p-4 text-white shadow-soft border border-emerald-700/50">
+            <div className="space-y-1">
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-400/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300 border border-gold-400/30">
+                <Sparkles className="h-3 w-3" /> Save 20% Every Month
+              </span>
+              <p className="font-display text-sm sm:text-base font-extrabold text-white">
+                JVLSD Fresh Daily Customer Portal
+              </p>
+              <p className="text-[11px] text-emerald-200">
+                Quick Pincode Access · Doorstep Delivery · 20% Off
+              </p>
+            </div>
+            <div className="h-16 w-14 shrink-0 rounded-xl bg-white p-1 border border-gold-400/60 shadow-md">
+              <img
+                src="/jvlsd-mascot-cutout.jpg"
+                alt="JVLSD Mascot"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </div>
+
           <p className="eyebrow">JVLSD Customer Portal</p>
           <h1 className="section-title mt-3">
             {mode === 'signin' ? 'Welcome Back' : 'Customer Registration'}
