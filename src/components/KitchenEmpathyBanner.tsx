@@ -29,56 +29,56 @@ export type StoryCard = {
 
 export const KITCHEN_HARDSHIP_STORIES: StoryCard[] = [
   {
-    id: 'morning-routine',
-    tag: 'Daily Kitchen Reality',
-    tagTone: 'amber',
-    icon: Coffee,
-    hardshipHeadline: 'The Silent Morning Clock as a Woman & Household Chef',
-    hardshipText:
-      'Waking up before sunrise to anxious kitchen thoughts: Is milk fresh for morning tea? Will kids get pure milk before school bus arrives? Will tiffin vegetables be ready before office rush and elderly breakfast?',
-    jvlsdSolution:
-      'Doorstep Delivery between 8:00 AM – 9:00 AM. Pure A2 Cow & Buffalo milk arrives chilled with farm-harvested crisp veggies, making morning tea and family breakfast peaceful.',
-    benefitTime: 'Sunrise & Morning Tea (6:30 AM – 8:30 AM)',
-    quote: '“No more wondering if the milk or veggies will arrive in time. The kitchen runs with grace.”',
-  },
-  {
     id: 'market-struggle',
-    tag: 'Market Hardship & Filth',
+    tag: 'Skip Exhaustive Market Runs & Daily Haggling',
     tagTone: 'amber',
     icon: CloudRain,
-    hardshipHeadline: 'Dirty Pavements, Rain & The Exhausting Market Scouting',
+    hardshipHeadline: 'Skip Exhaustive Market Runs & Daily Haggling',
     hardshipText:
-      'Stepping out in scorching heat or sudden rain, navigating muddy unhygienic roads, scouting stalls for basic coriander, and having to haggle on quality, doubtful weights, and unfair prices.',
+      'Step out of scorching heat, street traffic, stray dogs, heavy rain, and muddy roads—no more scouting stalls for basic coriander or arguing over doubtful weights, unfair prices, and daily kitchen blow-ups. Everyone will earn a better, improved experience at their doorstep with less hustle.',
     jvlsdSolution:
-      'Zero Market Hustle. 100% advance cold-chain procurement direct from growers. Transparent digital gram/piece weighing with pre-cut recipe kits delivered clean and sanitized.',
-    benefitTime: 'Afternoon & Evening Peace',
-    quote: '“No more dirty streets or haggling on price. You get pure farm goodness right at home.”',
+      'Planned pre-ordering and honest weighing bring clean, farm-fresh essentials straight to your home. Enjoy a better, improved experience at your doorstep with zero market hustle.',
+    benefitTime: 'Doorstep Peace & Less Hustle',
+    quote: '“No more dirty streets or haggling on price. You earn a better, improved experience at your doorstep with far less hustle.”',
+  },
+  {
+    id: 'morning-routine',
+    tag: 'Calm the Silent Morning Clock',
+    tagTone: 'amber',
+    icon: Coffee,
+    hardshipHeadline: 'Calm the Silent Morning Clock',
+    hardshipText:
+      'Ease the early-morning rush for women, homemakers, and household chefs juggling multiple roles—fresh milk for morning tea and school buses, plus planned vegetables, fruits, and snacks for breakfast, lunch, dinner, tiffins, and elders before the day speeds up.',
+    jvlsdSolution:
+      'Doorstep Delivery between 8:00 AM – 9:00 AM. Pure A2 Cow & Buffalo milk arrives fresh with planned farm-harvested crisp veggies, making morning tea and family breakfast peaceful.',
+    benefitTime: 'Sunrise & Morning Tea (8:00 AM – 9:00 AM)',
+    quote: '“No more wondering if the milk or veggies will arrive in time. The kitchen runs with grace and far less morning hustle.”',
   },
   {
     id: 'office-elderly',
-    tag: 'Tiffin & Elderly Nourishment',
+    tag: 'Balanced Lunchboxes & Elder Care',
     tagTone: 'emerald',
     icon: Heart,
-    hardshipHeadline: 'Balanced Office Lunchboxes & Tender Elder Care',
+    hardshipHeadline: 'Balanced Lunchboxes & Healthy, Tasty Elder Care',
     hardshipText:
-      'Balancing low-oil digestive dietary needs for aged parents while packing vibrant, nutritious lunchboxes for working spouses and energetic children — all within minutes.',
+      'Support working spouses, energetic kids, and aged parents in minutes—combining vibrant, nutritious lunchboxes with healthy, tasty, low-oil digestive meals that care for elders & loved ones without sacrificing flavor.',
     jvlsdSolution:
-      'Ayurvedic & seasonal produce curation. Customized cutting styles (fine, thin, cubes) and recipe prep kits tailored for satvik, diabetic, and heart-healthy home cooking.',
-    benefitTime: 'Lunch Prep & Office Tiffin',
-    quote: '“Healthy nourishment for every generation under one roof, prepared effortlessly.”',
+      'Ayurvedic & seasonal produce curation. Tailored recipe preparation that cares for elders, kids, and office goers effortlessly at your doorstep.',
+    benefitTime: 'Lunch Prep, Tiffins & Elder Care',
+    quote: '“Healthy nourishment for every generation under one roof, prepared effortlessly with improved taste and care.”',
   },
   {
     id: 'beyond-delivery',
-    tag: 'Beyond Quick Commerce',
+    tag: 'A Mindful Solution — Not Rushed Retail',
     tagTone: 'sky',
     icon: Compass,
-    hardshipHeadline: 'Ours Is No "Next Essential Delivery Option"',
+    hardshipHeadline: 'A Mindful Solution — Not Rushed Retail',
     hardshipText:
-      'We are not a hasty 10-minute instant delivery app that pushes stale warehouse stock. We refused the wasteful, chaotic retail model.',
+      'We are not another rushed delivery app pushing stale stock—we are a mindful solution platform for your home and society, and we refuse wasteful, chaotic retail habits in favor of planned ordering, zero-plastic care, and almost zero kitchen waste. Everyone earns a better, improved experience right at their doorstep with less hustle.',
     jvlsdSolution:
-      'A holistic solution platform for individuals, families, and society with zero food wastage, farmer welfare, domestic help inclusion, and unlimited community possibilities.',
-    benefitTime: 'Sustainable Living Platform',
-    quote: '“A platform built with empathy for the home chef, dignity for growers, and health for society.”',
+      'A holistic mindful solution platform for your home and society: planned advance ordering, zero-plastic care, and almost zero kitchen waste with complete peace of mind.',
+    benefitTime: 'Mindful Solution Platform',
+    quote: '“A platform built with empathy for the home chef, dignity for growers, and a better improved doorstep experience with less hustle.”',
   },
 ];
 

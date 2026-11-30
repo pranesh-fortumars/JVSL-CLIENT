@@ -33,7 +33,7 @@ export function ShakhwalaPage() {
               Shakhwala — freshness, delivered.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-ink-600">
-              Operated as a proud Shakhwala franchisee under the brand <strong className="font-semibold text-ink-900">JVLSD-FD Fresh Daily Direct Delivery</strong> — JVLSD's first consumer-facing venture connects with every household as a reliable, trusted family member. Through planned advance procurement, we bring unadulterated vegetables, fruits, and pure farm milk directly to kitchen doorsteps with zero waste.
+              <strong>Operated as a proud Shakhwala franchisee</strong> under the brand <u><em>JVLSD-FD Fresh Daily Direct Delivery</em></u> — JVLSD's first consumer-facing venture connects with every household as a reliable, trusted family member. Through planned advance procurement, we bring unadulterated vegetables, fruits, and pure farm milk directly to kitchen doorsteps with zero waste. Everyone will earn a better, improved experience at their doorstep with less hustle.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button onClick={() => navigate(PATHS.order)} className="btn-primary px-6 py-3 text-base">
@@ -63,7 +63,7 @@ export function ShakhwalaPage() {
             <span className="eyebrow">What Shakhwala offers</span>
             <h2 className="section-title mt-4">Three fresh categories, one reliable service.</h2>
             <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-300 px-3.5 py-1 text-xs font-bold text-emerald-900 shadow-2xs">
-              <span>🌿 100% Farm-Fresh Harvest Guarantee · <strong>NO FROZEN VEGETABLES SOLD</strong></span>
+              <span>🌿 100% Farm-Fresh Harvest Guarantee · <strong>NO FROZEN VEGETABLES- fruits SOLD</strong></span>
             </div>
           </Reveal>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -129,7 +129,7 @@ export function ShakhwalaPage() {
                 tag: 'Next-day pre-order',
                 title: 'Tomorrow morning, planned today.',
                 desc: 'Every product in the catalogue is selectable — even items that are unavailable today. Pre-orders help us procure against real demand and reduce waste.',
-                delivery: 'Tomorrow 8:00–9:00 AM only',
+                delivery: '8:00–9:00 AM',
                 tone: 'gold' as const,
               },
               {

@@ -275,10 +275,10 @@ export function OrderPage() {
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs sm:text-sm font-semibold text-gold-300">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-400/20 px-3 py-1 border border-gold-400/40">
-                📅 Next-Day Pre-Order: Delivered 8:00–9:00 AM only · Free cancellation up to 10:00 PM tonight
+                📅 Pre-Order: Delivered 8:00–9:00 AM · Free cancellation up to 10:00 PM sameday
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 border border-emerald-400/40 text-emerald-200">
-                ⚡ Same-Day Emergency Dispatch: Strictly within 3 km of Navrangpura Hub, with extra delivery charges ₹125 for value below ₹500 &amp; above that ₹75 in 10 km radius as per DIGIPIN
+                ⚡ Same-Day Emergency Dispatch: Strictly within 3 km of Navrangpura Hub, with extra delivery charges ₹125 for value below ₹500 &amp; above that ₹75 in 10 km as per DIGIPIN radius coverage
               </span>
             </div>
           </div>
@@ -364,7 +364,7 @@ export function OrderPage() {
                           </p>
                         </div>
                         <span className="shrink-0 rounded-full bg-emerald-800 text-white px-3 py-0.5 text-[10px] font-bold tracking-wider uppercase">
-                          ❄️ NO FROZEN VEGETABLES SOLD
+                          ❄️ NO FROZEN VEGETABLES- fruits SOLD
                         </span>
                       </div>
 
@@ -1114,15 +1114,15 @@ function ModeToggle({ mode, onChange }: { mode: OrderMode; onChange: (m: OrderMo
           active={mode === 'next_day'}
           onClick={() => onChange('next_day')}
           icon={CalendarClock}
-          title="Next-day pre-order"
-          sub="Tomorrow 8:00–9:00 AM only · all items selectable"
+          title="Pre-order"
+          sub="8:00–9:00 AM · all items selectable"
         />
         <ModeButton
           active={mode === 'same_day'}
           onClick={() => onChange('same_day')}
           icon={Truck}
           title="Same-day order"
-          sub="Same-Day Emergency Dispatch: Strictly within 3 km of Navrangpura Hub, with extra delivery charges ₹125 for value below ₹500 & above that ₹75 in 10 km radius as per DIGIPIN"
+          sub="Same-Day Emergency Dispatch: Strictly within 3 km of Navrangpura Hub, with extra delivery charges ₹125 for value below ₹500 & above that ₹75 in 10 km as per DIGIPIN"
         />
       </div>
     </div>

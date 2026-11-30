@@ -73,8 +73,8 @@ export function HomePage() {
               <span className="block text-brand-700">&amp; holistic wellness.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600">
-              Jagatpati Vigneshwara LSD LLP (JVLSD) is the parent organisation established to support sustainable, health-first business ecosystems. Through our specialised consumer vertical{' '}
-              <strong className="font-semibold text-ink-900">JVLSD-FD Fresh Daily</strong>, as the franchisee partner of <strong className="font-semibold text-ink-900">Shakhwala.com</strong>, our first venture is proudly launched across Gurukul Road, Memnagar, and Thaltej in Ahmedabad. We deliver farm-fresh vegetables, fruits, and pure milk with a mission to eliminate food waste through planned advance procurement.
+              Jagatpati Vigneshwara LSD LLP (JVLSD) is a growing business house, built on Trust, Quality &amp; Fairness, established to support sustainable, health-first business ecosystems. Through our specialised consumer vertical{' '}
+              <strong className="font-semibold text-ink-900">JVLSD-FD Fresh Daily</strong>, as the proud franchisee partner of <strong className="font-semibold text-ink-900">Shakhwala.com</strong>, we deliver farm-fresh vegetables &amp; fruits, and pure milk across Gurukul Road, Memnagar, Vastrapur and Thaltej. Pre-order only = Next day 0–3 km Same-day delivery; perishable only 3–10 km Same-day delivery; 10+ km activated subject to 100+ requests for that pincode &amp; apartment-complex. Everyone will earn a better, improved experience at their doorstep with less hustle.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button onClick={() => navigate(PATHS.about)} className="btn-primary px-6 py-3 text-base">
