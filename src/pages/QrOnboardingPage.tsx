@@ -51,6 +51,36 @@ export function QrOnboardingPage() {
   const [enteredOtp, setEnteredOtp] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [showExitTerms, setShowExitTerms] = useState(false);
+  const [activeMascotIndex, setActiveMascotIndex] = useState(0);
+
+  const MASCOT_OPTIONS = [
+    {
+      id: 'pure_can',
+      name: 'Pure Can Mascot',
+      subtitle: 'Cruelty-Free Dairy & Fresh Harvest Friend',
+      image: '/jvlsd-mascot-pure-can-hero.jpg',
+      catchphrase: 'Scan me to get fresh milk & veggies delivered at 20% off!',
+      bubbleColor: 'from-amber-600 to-amber-700',
+    },
+    {
+      id: 'captain_fresh',
+      name: 'Captain Fresh Hero',
+      subtitle: 'Doorstep Morning 8–9 AM Delivery Hero',
+      image: '/jvlsd-mascot-captain-hero.jpg',
+      catchphrase: 'Speeding fresh farm harvest to your doorstep in eco-bags!',
+      bubbleColor: 'from-emerald-700 to-teal-800',
+    },
+    {
+      id: 'gau_mata_leaf',
+      name: 'Gau-Mata & Vegreenman',
+      subtitle: 'Pure A2 Milk & Fresh Produce Guardians',
+      image: '/jvlsd-mascot-cow-fresh.jpg',
+      catchphrase: 'Pre-order tonight, harvested fresh by dawn at 20% off!',
+      bubbleColor: 'from-emerald-800 to-emerald-950',
+    },
+  ];
+
+  const currentMascot = MASCOT_OPTIONS[activeMascotIndex];
 
   const matchedPin = useMemo(() => {
     if (pincode.length === 6 && SERVICEABLE_PINS[pincode]) {
@@ -442,11 +472,11 @@ export function QrOnboardingPage() {
 
           {/* Right Column (4 cols): Standing Lively Mascot Cutout Synchronized with Left Card */}
           <div className="lg:col-span-4 flex flex-col items-center pt-2">
-            {/* Dynamic Bouncing Speech Bubble */}
-            <div className="relative mb-2 z-20 animate-bounce">
-              <div className="rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-950 text-white px-4 py-1.5 text-xs font-black shadow-lg border-2 border-gold-400 flex items-center gap-1.5 text-center">
-                <span>💬</span>
-                <span>"Scan my QR &amp; Save 20%!"</span>
+            {/* Dynamic Bouncing Speech Bubble with Mascot Catchphrase */}
+            <div className="relative mb-2 z-20 animate-bounce max-w-[280px]">
+              <div className={`rounded-2xl bg-gradient-to-r ${currentMascot.bubbleColor} text-white px-4 py-2 text-xs font-black shadow-xl border-2 border-gold-400 flex items-center gap-1.5 text-center transition-colors duration-300`}>
+                <span className="text-sm">💬</span>
+                <span>"{currentMascot.catchphrase}"</span>
               </div>
               <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-emerald-800 mx-auto" />
             </div>
@@ -456,11 +486,12 @@ export function QrOnboardingPage() {
               <div className="relative bg-white rounded-3xl p-5 shadow-[0_20px_45px_rgba(0,0,0,0.15)] border-4 border-gold-400/90 hover:scale-105 transition-transform duration-300 flex flex-col items-center">
                 
                 {/* 1. Crisp Standing Mascot Cutout Graphic */}
-                <div className="w-full flex items-center justify-center p-2">
+                <div className="w-full flex items-center justify-center p-1 min-h-[190px]">
                   <img
-                    src="/jvlsd-mascot-live-duo.jpg"
-                    alt="JVLSD Mascot Duo Standing"
-                    className="h-44 sm:h-48 w-auto object-contain filter drop-shadow-md rounded-xl"
+                    key={currentMascot.id}
+                    src={currentMascot.image}
+                    alt={currentMascot.name}
+                    className="h-44 sm:h-52 w-auto object-contain filter drop-shadow-md rounded-2xl animate-fade-in"
                   />
                 </div>
 
@@ -496,7 +527,25 @@ export function QrOnboardingPage() {
               <div className="w-52 h-4 bg-stone-900/40 blur-md rounded-full mx-auto mt-2" />
             </div>
 
-            <div className="mt-3 text-center space-y-1">
+            {/* Interactive Mascot Selector Pills */}
+            <div className="mt-3 flex items-center gap-1.5 bg-stone-100 p-1 rounded-full border border-stone-200 shadow-2xs">
+              {MASCOT_OPTIONS.map((m, idx) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setActiveMascotIndex(idx)}
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold transition-all ${
+                    activeMascotIndex === idx
+                      ? 'bg-emerald-700 text-white shadow-xs'
+                      : 'text-ink-600 hover:text-ink-900'
+                  }`}
+                >
+                  {m.name.split(' ')[0]}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-2 text-center space-y-1">
               <span className="inline-block text-[10px] font-mono font-extrabold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300 shadow-2xs">
                 4-Crossroads Traffic Standee
               </span>
