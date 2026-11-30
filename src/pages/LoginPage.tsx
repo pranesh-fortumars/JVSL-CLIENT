@@ -187,72 +187,54 @@ export function LoginPage() {
 
   return (
     <section className="relative overflow-hidden bg-brand-50/50 pb-20 pt-[calc(var(--header-h)+3rem)] sm:pb-28">
-      <div className="container-page">
-        <div className={`mx-auto transition-all duration-300 ${mode === 'signup' ? 'max-w-2xl' : 'max-w-md'}`}>
-          {/* Mascot Brand Header Badge */}
-          <div className="mb-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-emerald-900 to-brand-950 p-4 text-white shadow-soft border border-emerald-700/50">
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1 rounded-full bg-gold-400/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300 border border-gold-400/30">
-                <Sparkles className="h-3 w-3" /> Save 20% Every Month
-              </span>
-              <p className="font-display text-sm sm:text-base font-extrabold text-white">
-                JVLSD Fresh Daily Customer Portal
-              </p>
-              <p className="text-[11px] text-emerald-200">
-                Quick Pincode Access · Doorstep Delivery · 20% Off
-              </p>
-            </div>
-            <div className="h-16 w-14 shrink-0 rounded-xl bg-white p-1 border border-gold-400/60 shadow-md">
-              <img
-                src="/jvlsd-mascot-cutout.jpg"
-                alt="JVLSD Mascot"
-                className="h-full w-full object-contain"
-              />
-            </div>
-          </div>
+      <div className="container-page max-w-5xl">
+        {/* Responsive Grid: Left Column (Form) + Right Column (Standing Mascot Standee & Quick Pass) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Column: Form & Steps */}
+          <div className={`transition-all duration-300 ${mode === 'signup' ? 'lg:col-span-8' : 'lg:col-span-7'}`}>
+            <p className="eyebrow">JVLSD Customer Portal</p>
+            <h1 className="section-title mt-3">
+              {mode === 'signin' ? 'Welcome Back' : 'Customer Registration'}
+            </h1>
+            <p className="mt-3 text-ink-600">
+              {mode === 'signin'
+                ? 'Sign in to access your orders, household deliveries, and family hub.'
+                : 'Register your household to unlock daily fresh farm deliveries and shared family ordering.'}
+            </p>
 
-          <p className="eyebrow">JVLSD Customer Portal</p>
-          <h1 className="section-title mt-3">
-            {mode === 'signin' ? 'Welcome Back' : 'Customer Registration'}
-          </h1>
-          <p className="mt-3 text-ink-600">
-            {mode === 'signin'
-              ? 'Sign in to access your orders, household deliveries, and family hub.'
-              : 'Register your household to unlock daily fresh farm deliveries and shared family ordering.'}
-          </p>
+            <div className="card mt-6 p-6 sm:p-8">
+              <div
+                role="group"
+                aria-label="Choose sign in or create account"
+                className="grid grid-cols-2 gap-1 rounded-xl bg-ink-100 p-1"
+              >
+                {(['signin', 'signup'] as const).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => switchMode(value)}
+                    aria-pressed={mode === value}
+                    className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                      mode === value
+                        ? 'bg-white text-brand-800 shadow-soft'
+                        : 'text-ink-600 hover:text-ink-900'
+                    }`}
+                  >
+                    {value === 'signin' ? 'Sign In' : 'New Customer Registration'}
+                  </button>
+                ))}
+              </div>
 
-          <div className="card mt-8 p-6 sm:p-8">
-            <div
-              role="group"
-              aria-label="Choose sign in or create account"
-              className="grid grid-cols-2 gap-1 rounded-xl bg-ink-100 p-1"
-            >
-              {(['signin', 'signup'] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => switchMode(value)}
-                  aria-pressed={mode === value}
-                  className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${
-                    mode === value
-                      ? 'bg-white text-brand-800 shadow-soft'
-                      : 'text-ink-600 hover:text-ink-900'
-                  }`}
-                >
-                  {value === 'signin' ? 'Sign In' : 'New Customer Registration'}
-                </button>
-              ))}
-            </div>
+              {notice && (
+                <p className="mt-5 flex items-start gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800" role="status">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> {notice}
+                </p>
+              )}
 
-            {notice && (
-              <p className="mt-5 flex items-start gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800" role="status">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> {notice}
-              </p>
-            )}
-
-            {/* SIGN IN FORM */}
-            {mode === 'signin' && (
-              <form onSubmit={submitSignIn} className="mt-6 space-y-5" noValidate>
+              {/* SIGN IN FORM */}
+              {mode === 'signin' && (
+                <form onSubmit={submitSignIn} className="mt-6 space-y-5" noValidate>
                 <div>
                   <label htmlFor="login-email" className="label">Registered Email</label>
                   <input
@@ -720,7 +702,74 @@ export function LoginPage() {
             </button>
           </p>
         </div>
+
+        {/* Right Column: Standing Gau Mata & Leaf Mascot with Live QR */}
+        <div className={`flex flex-col items-center ${mode === 'signup' ? 'lg:col-span-4' : 'lg:col-span-5'}`}>
+          {/* Dynamic Bouncing Speech Bubble */}
+          <div className="relative mb-2 z-20 animate-bounce">
+            <div className="rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-950 text-white px-4 py-2 text-xs font-black shadow-xl border-2 border-gold-400 flex items-center gap-1.5 text-center">
+              <span>💬</span>
+              <span>"Scan to Save 20% on App!"</span>
+            </div>
+            <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-emerald-800 mx-auto" />
+          </div>
+
+          {/* Standee Card with High-Res Cow Mascot & Live QR Code */}
+          <div className="w-full max-w-[300px] bg-white rounded-3xl p-5 shadow-[0_20px_45px_rgba(0,0,0,0.12)] border-4 border-gold-400/90 flex flex-col items-center transition-transform hover:scale-105 duration-300">
+            {/* 1. Large High-Res Gau Mata & Leaf Mascot Standing */}
+            <div className="w-full flex items-center justify-center p-1">
+              <img
+                src="/jvlsd-mascot-cow-fresh.jpg"
+                alt="Gau Mata & Leaf Mascot"
+                className="h-48 sm:h-56 w-auto object-contain filter drop-shadow-md rounded-2xl"
+              />
+            </div>
+
+            {/* 2. Official Brand & Slogan */}
+            <div className="mt-3 text-center border-t border-stone-200 pt-3 w-full">
+              <span className="inline-block rounded-full bg-gold-100 px-2.5 py-0.5 text-[10px] font-black uppercase text-gold-950 border border-gold-300">
+                Save 20% Every Month
+              </span>
+              <h4 className="mt-1 font-display text-sm font-extrabold text-emerald-950">
+                JVLSD-FD FRESH DAILY
+              </h4>
+              <p className="text-[11px] font-serif italic text-emerald-800 font-semibold">
+                Franchisee of Shakhwala
+              </p>
+            </div>
+
+            {/* 3. Scannable QR Quick Pass */}
+            <div className="mt-3 w-full bg-gradient-to-b from-stone-50 to-emerald-50/60 rounded-2xl p-3 border-2 border-dashed border-emerald-500 flex flex-col items-center shadow-inner">
+              <div className="h-28 w-28 bg-white p-2 rounded-xl shadow-soft border border-stone-200 flex items-center justify-center">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&format=svg&data=https://jvlsd.in/%23/scan"
+                  alt="Quick Mobile Scan"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <span className="mt-2 text-[10px] font-black uppercase tracking-wider text-emerald-950 bg-gold-300 px-3 py-0.5 rounded-full border border-gold-500 shadow-2xs">
+                SCAN ME
+              </span>
+              <p className="text-[9px] font-mono text-ink-500 mt-1 font-semibold">
+                Mobile QR Onboarding
+              </p>
+            </div>
+          </div>
+
+          {/* Stand Ground Contact Shadow */}
+          <div className="w-52 h-4 bg-stone-900/40 blur-md rounded-full mx-auto mt-2" />
+
+          <div className="mt-3 text-center space-y-1">
+            <span className="inline-block text-[10px] font-mono font-extrabold uppercase tracking-widest text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300 shadow-2xs">
+              Doorstep Delivery Partner
+            </span>
+            <p className="text-[11px] text-ink-500 max-w-[240px]">
+              Scan to instantly access the 3-step quick registration flow on your mobile phone.
+            </p>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
   );
 }
