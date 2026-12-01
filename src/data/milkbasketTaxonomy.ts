@@ -11,6 +11,7 @@ export type CategoryCluster = {
   name: string;
   vernacularName?: string;
   iconName: string;
+  image: string;
   description: string;
   subcategories: SubCategory[];
 };
@@ -21,6 +22,7 @@ export const MILKBASKET_TAXONOMY: CategoryCluster[] = [
     name: 'Dairy & Morning Essentials',
     vernacularName: 'ડેરી, દૂધ અને સવારની જરૂરીયાતો',
     iconName: 'Milk',
+    image: '/categories/dairy-breakfast.jpg',
     description: 'Chilled pure milk, cultured curd, spiced buttermilk, and fresh morning kitchen starters.',
     subcategories: [
       { id: 'cow-milk', name: 'Desi A2 Gir Cow Milk (Available in Amul for now as per survey analysis)', vernacularName: 'A2 ગાયનું દૂધ (અમૂલ ઉપલબ્ધ)', itemCount: 4 },
@@ -34,6 +36,7 @@ export const MILKBASKET_TAXONOMY: CategoryCluster[] = [
     name: 'Farm Fresh Daily Vegetables',
     vernacularName: 'તાજા શાકભાજી (ખેતરમાંથી સીધા)',
     iconName: 'Leaf',
+    image: '/categories/fresh-vegetables.jpg',
     description: 'Hand-picked daily harvest vegetables in custom gram & kg packs. Never frozen, no warehouse hoarding.',
     subcategories: [
       { id: 'daily-veggies', name: 'Daily Cooking Staples (Potato, Onion, Tomato)', vernacularName: 'બટાકા, ડુંગળી, ટામેટા', itemCount: 6 },
@@ -48,6 +51,7 @@ export const MILKBASKET_TAXONOMY: CategoryCluster[] = [
     name: 'Seasonal Harvest Fruits',
     vernacularName: 'ઋતુ અનુસાર તાજા ફળો',
     iconName: 'Apple',
+    image: '/categories/fresh-fruits.jpg',
     description: 'Naturally ripened, nutrient-dense whole fruits and mixed family wellness harvest baskets.',
     subcategories: [
       { id: 'bananas', name: 'Bananas (Robusta, Kerala Nendran, Elaichi)', vernacularName: 'કેળાની વિવિધ જાત', itemCount: 4 },
@@ -62,6 +66,7 @@ export const MILKBASKET_TAXONOMY: CategoryCluster[] = [
     name: 'JVLSD Bites & Mindful Snacking',
     vernacularName: 'હેલ્ધી નાસ્તો અને ડ્રાયફ્રૂટ્સ',
     iconName: 'Cookie',
+    image: '/categories/snacks-bites.jpg',
     description: 'Clean roasted nuts, 5-seed omega power mixes, whole grain biscuits and traditional Gujarati snacks.',
     subcategories: [
       { id: 'roasted-nuts', name: 'California Jumbo Almonds & Cashews', vernacularName: 'બદામ અને કાજુ', itemCount: 5 },

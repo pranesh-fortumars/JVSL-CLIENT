@@ -99,15 +99,25 @@ export function MilkbasketCategoryExplorer({
                   : 'border-ink-100 bg-white text-ink-800 hover:border-brand-200 hover:bg-ink-50/60'
               }`}
             >
-              <span
-                className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
-                  isSelected
-                    ? 'bg-brand-600 text-white'
-                    : 'bg-ink-100 text-ink-600'
-                }`}
-              >
-                <ClusterIcon className="h-5 w-5" />
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-[#f8faf9] border border-ink-100/80 overflow-hidden p-1.5 flex items-center justify-center shadow-2xs">
+                  <img
+                    src={cluster.image}
+                    alt={cluster.name}
+                    className="h-full w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                    isSelected
+                      ? 'bg-brand-600 text-white'
+                      : 'bg-ink-100 text-ink-600'
+                  }`}
+                >
+                  <ClusterIcon className="h-4 w-4" />
+                </span>
+              </div>
               <h4 className="mt-3 font-display text-xs sm:text-sm font-bold leading-snug">
                 {cluster.name}
               </h4>
@@ -139,22 +149,32 @@ export function MilkbasketCategoryExplorer({
             <div
               key={sub.id}
               onClick={() => handleSubClick(activeCluster.id, sub.id)}
-              className="group flex cursor-pointer items-center justify-between rounded-xl bg-white p-3.5 border border-ink-100 shadow-2xs transition-all hover:border-brand-300 hover:shadow-soft"
+              className="group flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-white p-3.5 border border-ink-100 shadow-2xs transition-all hover:border-brand-300 hover:shadow-soft"
             >
-              <div>
-                <p className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-800 transition-colors">
-                  {sub.name}
-                </p>
-                {sub.vernacularName && (
-                  <p className="text-[11px] text-ink-500 font-medium mt-0.5">
-                    {sub.vernacularName}
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-xl bg-[#f8faf9] border border-ink-100 overflow-hidden p-1 flex items-center justify-center">
+                  <img
+                    src={activeCluster.image}
+                    alt={sub.name}
+                    className="h-full w-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-200"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-800 transition-colors">
+                    {sub.name}
                   </p>
-                )}
-                <span className="mt-1 inline-block text-[10px] text-brand-700 font-bold bg-brand-50 px-2 py-0.5 rounded">
-                  {sub.itemCount} Fresh Options Available
-                </span>
+                  {sub.vernacularName && (
+                    <p className="text-[11px] text-ink-500 font-medium mt-0.5">
+                      {sub.vernacularName}
+                    </p>
+                  )}
+                  <span className="mt-1 inline-block text-[10px] text-brand-700 font-bold bg-brand-50 px-2 py-0.5 rounded">
+                    {sub.itemCount} Fresh Options Available
+                  </span>
+                </div>
               </div>
-              <ChevronRight className="h-4 w-4 text-ink-400 group-hover:text-brand-700 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+              <ChevronRight className="h-4 w-4 text-ink-400 group-hover:text-brand-700 group-hover:translate-x-0.5 transition-all shrink-0" />
             </div>
           ))}
         </div>
