@@ -563,6 +563,7 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
   { name: 'Pure Farm Buffalo Milk (ભેંસનું દૂધ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 38, available_today: true, display_order: 29 },
   { name: 'Fresh Cultured Curd Dahi (તાજું મોળું દહીં - 400g Seal Pack)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=600&q=80', unit: 'pack', price: 40, available_today: true, display_order: 30 },
   { name: 'Traditional Spiced Chaas (મસાલા છાશ - 500ml Pouch)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80', unit: '500ml pouch', price: 18, available_today: true, display_order: 31 },
+  { name: 'Fresh Malai Paneer & Desi Cow Ghee (પનીર અને ઘી - 200g)', category: 'milk', image_url: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80', unit: 'pack', price: 95, available_today: true, display_order: 32 },
 ];
 
 /**
