@@ -18,6 +18,7 @@ import { PrivacyPage } from '@/pages/PrivacyPage';
 import { TermsPage } from '@/pages/TermsPage';
 import { QrOnboardingPage } from '@/pages/QrOnboardingPage';
 import { StandeePreviewPage } from '@/pages/StandeePreviewPage';
+import { SuperAppHubPage } from '@/pages/SuperAppHubPage';
 import { AuthProvider } from '@/lib/auth';
 
 function App() {
@@ -64,6 +65,7 @@ function AppRoutes() {
         {route.name === 'terms' && <TermsPage />}
         {route.name === 'scan' && <QrOnboardingPage />}
         {route.name === 'standee-preview' && <StandeePreviewPage />}
+        {route.name === 'super-app' && <SuperAppHubPage />}
       </main>
       <Footer />
     </div>

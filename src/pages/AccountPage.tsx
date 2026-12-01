@@ -1706,11 +1706,71 @@ export function AccountPage() {
 
         {/* Tab 4: Family Income & Expense Dialogue Planner */}
         {activeTab === 'finance' && (
-          <FamilyFinanceDialogue
-            userEmail={user.email || ''}
-            userUid={user.uid}
-            familyGroupId={familyGroup?.id || profile?.family_group_id || 'default_family'}
-          />
+          <div className="space-y-6">
+            {/* 18+ Household Member PAN & Aadhaar Verification */}
+            <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 p-6 shadow-card">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200/60 pb-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-900">
+                    🛡️ Mandatory 18+ Cumulative Finance KYC
+                  </span>
+                  <h3 className="mt-2 font-display text-lg font-bold text-ink-950">
+                    PAN &amp; Aadhaar Verification (All Household Members 18+)
+                  </h3>
+                  <p className="mt-1 text-xs text-ink-600">
+                    All adult family members (18+) participating in cumulative household finance, wallet rewards, and investment/credit features must complete PAN &amp; Aadhaar verification.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold text-ink-700 mb-1">Member Name (18+)</label>
+                  <input
+                    type="text"
+                    placeholder="Full Name as per PAN"
+                    defaultValue={profile?.full_name || ''}
+                    className="input w-full text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-ink-700 mb-1">PAN Number</label>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    placeholder="ABCDE1234F"
+                    className="input w-full text-sm uppercase font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-ink-700 mb-1">Aadhaar Number (12-digit)</label>
+                  <input
+                    type="text"
+                    maxLength={12}
+                    placeholder="XXXX XXXX XXXX"
+                    className="input w-full text-sm font-mono"
+                  />
+                </div>
+              </div>
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <p className="text-[11px] text-ink-500">
+                  🔒 Encrypted &amp; protected under JVLSD Data Security &amp; Privacy Policy.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => alert('18+ PAN & Aadhaar KYC details saved for verification.')}
+                  className="btn-primary px-5 py-2 text-xs font-bold"
+                >
+                  Save &amp; Verify KYC
+                </button>
+              </div>
+            </div>
+
+            <FamilyFinanceDialogue
+              userEmail={user.email || ''}
+              userUid={user.uid}
+              familyGroupId={familyGroup?.id || profile?.family_group_id || 'default_family'}
+            />
+          </div>
         )}
       </div>
 

@@ -16,6 +16,7 @@ export type Route =
   | { name: 'terms' }
   | { name: 'scan' }
   | { name: 'standee-preview' }
+  | { name: 'super-app' }
   | { name: 'admin-login' }
   | { name: 'admin' };
 
@@ -36,6 +37,7 @@ const ROUTES: Record<string, Route> = {
   '/scan': { name: 'scan' },
   '/welcome': { name: 'scan' },
   '/standee-preview': { name: 'standee-preview' },
+  '/super-app': { name: 'super-app' },
   '/admin/login': { name: 'admin-login' },
   '/admin': { name: 'admin' },
 };
@@ -81,6 +83,7 @@ export const PATHS = {
   terms: '/terms',
   scan: '/scan',
   standeePreview: '/standee-preview',
+  superApp: '/super-app',
   adminLogin: '/admin/login',
   admin: '/admin',
 } as const;

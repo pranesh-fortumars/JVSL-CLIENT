@@ -11,6 +11,7 @@ const NAV: { label: string; route: Route['name']; path: string; highlight?: bool
   { label: 'Shakhwala', route: 'shakhwala', path: PATHS.shakhwala },
   { label: 'Fresh Daily', route: 'fresh-daily', path: PATHS.freshDaily },
   { label: 'Scan & Save 20%', route: 'scan', path: PATHS.scan, highlight: true },
+  { label: 'Super-App', route: 'super-app', path: PATHS.superApp },
   { label: 'Bites', route: 'bites', path: PATHS.bites },
   { label: 'Survey', route: 'survey', path: PATHS.survey },
   { label: 'Order Now', route: 'order', path: PATHS.order },

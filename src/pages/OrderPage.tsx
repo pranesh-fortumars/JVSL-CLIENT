@@ -548,6 +548,18 @@ export function OrderPage() {
                           <p><strong className="text-forest-900 font-sans">Strictly Non-Cancellable Cut Vegetables:</strong> Tomato, Potato, Onion, Brinjal, Cucumber, Mushroom, Zucchini, Leafy Greens (Palak, Methi, Arbi Leaves), Avocado.</p>
                           <p><strong className="text-forest-900 font-sans">Strictly Non-Cancellable Cut Fruits:</strong> Papaya, Watermelon, Muskmelon, Pomegranate, Apple, Custard Apple, Pineapple, Strawberry, Banana.</p>
                         </div>
+
+                        {/* 20-Minute Unboxing Video/Photo & Refund Protocol */}
+                        <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-1.5">
+                          <p className="font-bold flex items-center gap-1.5 text-amber-900">
+                            <span>🎥</span> Strict 20-Minute Unboxing &amp; Refund Verification Policy
+                          </p>
+                          <p className="text-[11px] leading-relaxed">
+                            If a seal is broken upon delivery acceptance or goods are damaged/spoiled, you must report it <strong>within 20 minutes</strong> with:
+                            (1) a <strong>photo with the delivery person</strong>, and (2) a <strong>clear, continuous unboxing video</strong> showing the outer parcel bag first, then opening and removing each inner packet/item one by one.
+                            All refund claims must specify <strong>Order ID, Bag No., and Product</strong> and are subject to <strong>AI + Human expert validation</strong> before initiation.
+                          </p>
+                        </div>
                       </div>
                     </div>
 
