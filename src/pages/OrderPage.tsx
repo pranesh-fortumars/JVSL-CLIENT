@@ -410,11 +410,14 @@ export function OrderPage() {
                         onSelectCategory={(clusterId: string, subId?: string) => {
                           if (subId) {
                             setSearchQuery(subId.replace(/-/g, ' '));
-                          } else if (clusterId === 'dairy-morning') {
+                          } else {
+                            setSearchQuery('');
+                          }
+                          if (clusterId === 'dairy-breakfast') {
                             setCategoryFilter('milk');
-                          } else if (clusterId === 'farm-veggies') {
+                          } else if (clusterId === 'fresh-vegetables') {
                             setCategoryFilter('vegetable');
-                          } else if (clusterId === 'seasonal-fruits') {
+                          } else if (clusterId === 'fresh-fruits') {
                             setCategoryFilter('fruit');
                           } else {
                             setCategoryFilter('all');
