@@ -405,6 +405,48 @@ export function OrderPage() {
                       </div>
                     </div>
 
+                    {/* Franchisee Order & Delivery Walkthrough Video + Interlinked Flow */}
+                    <div className="mt-5 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-950 via-[#0b3521] to-[#051a0f] p-5 sm:p-6 text-white shadow-lift">
+                      <div className="grid gap-6 md:grid-cols-12 items-center">
+                        <div className="md:col-span-5 flex justify-center">
+                          <div className="w-full max-w-[240px] overflow-hidden rounded-2xl border-2 border-gold-400/60 bg-black shadow-2xl">
+                            <video
+                              src="/videos/shakhwala-franchisee-promo.mp4"
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-auto max-h-[360px] object-cover"
+                            />
+                          </div>
+                        </div>
+                        <div className="md:col-span-7 space-y-3">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-300 border border-gold-400/30">
+                            Shakhwala.com × JVLSD-FD Franchisee Store
+                          </span>
+                          <h3 className="font-display text-lg sm:text-xl font-extrabold text-white">
+                            Farm-to-Doorstep Freshness &amp; Interlinked Order Engine
+                          </h3>
+                          <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                            Every order placed here is directly connected to our live hub inventory, morning pre-order &amp; same-day dispatch, verified payment checkout, and automated financial ledger.
+                          </p>
+                          <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-semibold">
+                            <div className="rounded-xl bg-white/10 px-3 py-2 border border-white/15">
+                              ✓ Live Inventory &amp; Daily Order Sync
+                            </div>
+                            <div className="rounded-xl bg-white/10 px-3 py-2 border border-white/15">
+                              ✓ Pre-Order (8–9 AM) + Same-Day
+                            </div>
+                            <div className="rounded-xl bg-white/10 px-3 py-2 border border-white/15">
+                              ✓ Checkout, Payment &amp; Confirmation
+                            </div>
+                            <div className="rounded-xl bg-white/10 px-3 py-2 border border-white/15">
+                              ✓ Deliveries, Returns &amp; Financials
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
                     {/* Offer banner */}
                     <div className="mt-5 flex items-start gap-3 rounded-2xl bg-gold-50 p-4 text-gold-900">
                       <Tag className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
