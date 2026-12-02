@@ -57,6 +57,7 @@ import { SEASONAL_CATALOGUE, type SeasonalProduce } from '@/data/seasonalProduce
 import { RECIPE_PREP_KITS, type RecipePrepKit } from '@/data/recipePacks';
 import { HeartPulse, BookOpen, AlertTriangle, Star, ThumbsUp, Send, ChefHat, Scissors, AlertOctagon, Award, ShieldCheck } from 'lucide-react';
 import { MilkbasketCategoryExplorer } from '@/components/MilkbasketCategoryExplorer';
+import { RecipeBasketBuilder } from '@/components/RecipeBasketBuilder';
 import { JvlsdAuthenticitySeal } from '@/components/Logo';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
 import { CommunityStickers } from '@/components/CommunityStickers';
@@ -505,6 +506,9 @@ export function OrderPage() {
                         }}
                       />
                     </div>
+
+                    {/* Zonal Cuisine Cut-Veg + Recipe-Based Common Basket Builder */}
+                    <RecipeBasketBuilder />
 
                     {/* Fresh & Cut Produce Sourcing, Breathable Packaging & Non-Cancellable Policy Notice */}
                     <div className="mt-6 rounded-3xl border border-emerald-300 bg-gradient-to-br from-emerald-50 via-white to-amber-50/70 p-5 sm:p-6 shadow-soft space-y-3.5">
