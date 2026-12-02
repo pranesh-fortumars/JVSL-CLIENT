@@ -21,6 +21,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
+import { FinanceInvestmentHub } from '@/components/FinanceInvestmentHub';
 
 const MSME_CATEGORIES = [
   { id: 'textile', name: 'Textile & Apparel (Men & Women)', icon: Shirt, tag: 'MSME Direct' },
@@ -215,6 +216,9 @@ export function SuperAppHubPage() {
             </p>
           </div>
         </section>
+
+        {/* Family Finance, All-Bank Investment Tracker & Paper Trading Simulator */}
+        <FinanceInvestmentHub />
       </div>
     </div>
   );
