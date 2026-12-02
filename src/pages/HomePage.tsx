@@ -423,6 +423,30 @@ export function HomePage() {
               </button>
             </div>
           </Reveal>
+
+          {/* Clean White Pure Can Mascot Banner at Bottom of HomePage */}
+          <div className="mt-12 max-w-3xl mx-auto rounded-3xl border border-emerald-200 bg-white p-6 sm:p-8 shadow-card">
+            <div className="grid sm:grid-cols-12 gap-6 items-center">
+              <div className="sm:col-span-7 space-y-2 text-left">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800 border border-emerald-200">
+                  JVLSD-FD FRESH DAILY
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 leading-tight">
+                  FRESH MILK &amp; VEGETABLES <span className="text-brand-700">EVERYDAY!</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-ink-600">
+                  Pure farm milk &amp; direct-harvest vegetables delivered to your doorstep every morning.
+                </p>
+              </div>
+              <div className="sm:col-span-5 flex justify-center">
+                <img
+                  src="/jvlsd-mascot-pure-can-hero.jpg"
+                  alt="JVLSD Pure Can Mascot"
+                  className="h-40 w-auto object-contain rounded-2xl"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
