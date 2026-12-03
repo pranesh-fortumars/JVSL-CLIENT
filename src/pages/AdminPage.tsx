@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AdminOpsSuite } from '@/components/AdminOpsSuite';
 import {
   LayoutDashboard,
   ShoppingBasket,
@@ -667,6 +668,8 @@ function Overview({
             ))}
           </ul>
         )}
+
+        <AdminOpsSuite />
       </div>
     </div>
   );
@@ -1649,6 +1652,8 @@ function InfoRow({ icon: Icon, label, value, href }: { icon: React.ElementType; 
         ) : (
           <p className="font-semibold text-ink-900 break-words">{value}</p>
         )}
+
+        <AdminOpsSuite />
       </div>
     </div>
   );
@@ -3392,6 +3397,8 @@ function SuperAdminAccessPanel() {
             </table>
           </div>
         )}
+
+        <AdminOpsSuite />
       </div>
     </div>
   );
