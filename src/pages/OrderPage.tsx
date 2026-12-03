@@ -564,6 +564,16 @@ export function OrderPage() {
                             All refund claims must specify <strong>Order ID, Bag No., and Product</strong> and are subject to <strong>AI + Human expert validation</strong> before initiation.
                           </p>
                         </div>
+
+                        {/* Subscription ₹0 Delivery & Discount Restriction Notice */}
+                        <div className="mt-3 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-3.5 text-xs text-emerald-950 space-y-1">
+                          <p className="font-bold flex items-center gap-1.5 text-emerald-900">
+                            <span>✓</span> ₹0 Delivery on Subscriptions &amp; Wallet Discount Rules
+                          </p>
+                          <p className="text-[11px] leading-relaxed">
+                            All active <strong>Subscription Orders</strong> enjoy <strong>₹0 delivery charges</strong>. Promotional discount amounts in your wallet are restricted at checkout per qualifying order rules (₹500+ threshold / ₹100+ eligible orders) and cannot be clubbed with restricted items. Keep your wallet balance above <strong>₹500</strong> to avoid SMS/WhatsApp low-balance alerts.
+                          </p>
+                        </div>
                       </div>
                     </div>
 

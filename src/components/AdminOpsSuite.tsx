@@ -116,7 +116,7 @@ export function AdminOpsSuite() {
             Last-Day Wallet Discount Expiry Alerts
           </h3>
           <p className="text-xs text-ink-600">
-            Automatically push reminders via <strong>SMS, WhatsApp, Email &amp; Instagram</strong> on the last day before customers lose their wallet discount.
+            Automatically push reminders via <strong>SMS, WhatsApp, Email &amp; Instagram</strong> on the last day before customers lose their wallet discount, or when <strong>wallet balance nears / falls below ₹500</strong> to prevent service interruption.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {['SMS', 'WhatsApp', 'Email', 'Instagram'].map((ch) => (
@@ -132,6 +132,16 @@ export function AdminOpsSuite() {
                 <Send className="h-3 w-3" /> Push {ch}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setAlertSent('Low-balance (< ₹500) SMS & WhatsApp alert sent to customers!');
+                setTimeout(() => setAlertSent(null), 3000);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700"
+            >
+              <Bell className="h-3 w-3" /> Low Balance (&lt; ₹500) SMS/WA
+            </button>
           </div>
           {alertSent && <p className="text-xs font-bold text-emerald-800">{alertSent}</p>}
         </section>
