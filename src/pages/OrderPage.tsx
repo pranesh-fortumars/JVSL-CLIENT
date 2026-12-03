@@ -507,8 +507,8 @@ export function OrderPage() {
                       />
                     </div>
 
-                    {/* Zonal Cuisine Cut-Veg + Recipe-Based Common Basket Builder */}
-                    <RecipeBasketBuilder />
+                    {/* Zonal Cuisine Cut-Veg + Recipe-Based Common Basket Builder (Deferred until Admin toggle) */}
+                    {false && <RecipeBasketBuilder />}
 
                     {/* Fresh & Cut Produce Sourcing, Breathable Packaging & Non-Cancellable Policy Notice */}
                     <div className="mt-6 rounded-3xl border border-emerald-300 bg-gradient-to-br from-emerald-50 via-white to-amber-50/70 p-5 sm:p-6 shadow-soft space-y-3.5">
