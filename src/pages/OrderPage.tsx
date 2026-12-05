@@ -452,9 +452,7 @@ export function OrderPage() {
                     <div className="mt-5 flex items-start gap-3 rounded-2xl bg-gold-50 p-4 text-gold-900">
                       <Tag className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
                       <p className="text-sm">
-                        <span className="font-semibold">Introductory offer:</span> 20% off your
-                        first Fresh Daily order. Final promotional rules will be confirmed
-                        before going live.
+                        <span className="font-semibold">Launch Offer:</span> <strong>15% Wallet Cashback</strong> on your 1st order of <strong>₹500 &amp; above</strong> (capped up to ₹100), plus <strong>2% additional cashback</strong> on active subscriptions &amp; complimentary launch-month delivery.
                       </p>
                     </div>
 

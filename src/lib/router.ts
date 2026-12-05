@@ -40,6 +40,7 @@ const ROUTES: Record<string, Route> = {
   '/super-app': { name: 'super-app' },
   '/admin/login': { name: 'admin-login' },
   '/admin': { name: 'admin' },
+  '/admin-erp': { name: 'admin' },
 };
 
 export function parseHash(): Route {

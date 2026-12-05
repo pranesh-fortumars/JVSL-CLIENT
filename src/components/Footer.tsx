@@ -112,11 +112,12 @@ export function Footer() {
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-gold-300 shrink-0" />
                 <div className="flex flex-col text-xs text-ink-300 font-mono">
-                  {COMPANY_CONFIG.phones.allFormatted.map((ph, idx) => (
-                    <a key={idx} href={`tel:${ph.replace(/\D/g, '')}`} className="hover:text-white transition-colors">
-                      {ph}
-                    </a>
-                  ))}
+                  <a
+                    href={`tel:${COMPANY_CONFIG.phones.allFormatted[0].replace(/\D/g, '')}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {COMPANY_CONFIG.phones.allFormatted[0]} (Customer Support &amp; WhatsApp)
+                  </a>
                 </div>
               </li>
               <li className="flex items-center gap-3">
