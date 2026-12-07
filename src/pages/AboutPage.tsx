@@ -39,7 +39,7 @@ const VALUES = [
 
 export function AboutPage() {
   return (
-    <div className="pt-[calc(var(--header-h)+5rem)]">
+    <div className="pt-4">
       {/* Hero */}
       <section className="relative overflow-hidden pb-16 sm:pb-24">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-sage-100/60 via-mint-50/30 to-transparent" />

@@ -111,7 +111,7 @@ export function BitesPage() {
     : BITES_CATALOGUE.filter((it) => it.category === activeCategory);
 
   return (
-    <div className="pt-[calc(var(--header-h)+5rem)] pb-24">
+    <div className="pt-4 pb-24">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#1a140b] via-[#2a1e0f] to-[#140e06] text-white">
         <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-gold-400/20 blur-3xl pointer-events-none" aria-hidden />
