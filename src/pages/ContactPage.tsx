@@ -132,7 +132,7 @@ export function ContactPage() {
                         <a
                           key={idx}
                           href={`tel:${ph.replace(/\D/g, '')}`}
-                          className="block font-semibold text-ink-900 hover:text-brand-700 text-sm font-mono"
+                          className="block font-semibold text-ink-900 hover:text-brand-700 text-sm font-sans"
                         >
                           {ph}
                         </a>
@@ -150,7 +150,7 @@ export function ContactPage() {
                     <div className="mt-0.5 space-y-1">
                       <a
                         href={`mailto:${COMPANY_CONFIG.emails.official}`}
-                        className="block font-semibold text-ink-900 hover:text-brand-700 text-sm font-mono"
+                        className="block font-semibold text-ink-900 hover:text-brand-700 text-sm font-sans"
                       >
                         {COMPANY_CONFIG.emails.official}
                       </a>
@@ -158,7 +158,7 @@ export function ContactPage() {
                         <a
                           key={idx}
                           href={`mailto:${em}`}
-                          className="block text-xs text-ink-600 hover:text-brand-700 font-mono"
+                          className="block text-xs text-ink-600 hover:text-brand-700 font-sans"
                         >
                           {em}
                         </a>

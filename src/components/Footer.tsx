@@ -92,9 +92,9 @@ export function Footer() {
               <p className="font-bold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
                 <Award className="h-3.5 w-3.5" /> Compliance &amp; Certifications
               </p>
-              <p className="text-[11px] text-ink-300 font-mono">{COMPANY_CONFIG.certifications.cinLlp}</p>
-              <p className="text-[11px] text-ink-300 font-mono">{COMPANY_CONFIG.certifications.fssaiLicense}</p>
-              <p className="text-[11px] text-ink-300 font-mono">{COMPANY_CONFIG.certifications.gstin}</p>
+              <p className="text-[11px] text-ink-300 font-sans">{COMPANY_CONFIG.certifications.cinLlp}</p>
+              <p className="text-[11px] text-ink-300 font-sans">{COMPANY_CONFIG.certifications.fssaiLicense}</p>
+              <p className="text-[11px] text-ink-300 font-sans">{COMPANY_CONFIG.certifications.gstin}</p>
               <p className="text-[11px] text-emerald-400 text-[10px]">{COMPANY_CONFIG.certifications.organicTrustNote}</p>
             </div>
           </div>

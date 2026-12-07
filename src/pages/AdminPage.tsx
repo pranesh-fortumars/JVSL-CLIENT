@@ -217,7 +217,7 @@ function Dashboard({ onSignOut, isSuperAdmin }: { onSignOut: () => void; isSuper
     <div className="min-h-screen bg-ink-50">
       {/* Top bar */}
       <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-[4rem] w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-0 lg:px-8">
           <div className="flex items-center gap-3">
             <button onClick={() => navigate(PATHS.home)} className="flex items-center gap-2.5" aria-label="Back to website">
               <Wordmark />
@@ -310,14 +310,17 @@ function Dashboard({ onSignOut, isSuperAdmin }: { onSignOut: () => void; isSuper
         ) : (
           <>
             {tab === 'overview' && (
-              <Overview
-                stats={stats}
-                orders={orders}
-                surveys={surveys}
-                enquiries={enquiries}
-                onJump={setTab}
-                onSelectOrder={(order) => setActiveDetail({ type: 'order', data: order })}
-              />
+              <>
+                <Overview
+                  stats={stats}
+                  orders={orders}
+                  surveys={surveys}
+                  enquiries={enquiries}
+                  onJump={setTab}
+                  onSelectOrder={(order) => setActiveDetail({ type: 'order', data: order })}
+                />
+                <AdminOpsSuite />
+              </>
             )}
             {tab === 'orders' && (
               <OrdersPanel
@@ -668,8 +671,6 @@ function Overview({
             ))}
           </ul>
         )}
-
-        <AdminOpsSuite />
       </div>
     </div>
   );
@@ -1652,8 +1653,6 @@ function InfoRow({ icon: Icon, label, value, href }: { icon: React.ElementType; 
         ) : (
           <p className="font-semibold text-ink-900 break-words">{value}</p>
         )}
-
-        <AdminOpsSuite />
       </div>
     </div>
   );
@@ -3397,8 +3396,6 @@ function SuperAdminAccessPanel() {
             </table>
           </div>
         )}
-
-        <AdminOpsSuite />
       </div>
     </div>
   );

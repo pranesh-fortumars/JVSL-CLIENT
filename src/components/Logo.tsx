@@ -418,17 +418,17 @@ export function JvlsdAuthenticitySeal({
       </div>
       <div className="flex flex-col text-left">
         <div className="flex items-center gap-1.5">
-          <span className="font-display font-black text-[11px] sm:text-xs uppercase tracking-widest text-gold-300">
+          <span className="font-sans font-bold text-xs uppercase tracking-wider text-gold-400">
             JVLSD Authenticity Seal
           </span>
-          <span className="rounded bg-gold-400/20 px-1.5 py-0.2 text-[9px] font-black uppercase text-gold-300 border border-gold-400/40">
+          <span className="rounded bg-gold-400/20 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase text-gold-300 border border-gold-400/40">
             100% Genuine
           </span>
         </div>
-        <p className="text-[10px] text-ink-300 leading-tight mt-0.5">
+        <p className="font-sans text-[11px] text-ink-300 leading-snug mt-1">
           Jagatpati Vigneshwara LSD LLP · FSSAI No. 10724999000452
         </p>
-        <p className="text-[9px] text-emerald-400 font-medium">
+        <p className="font-sans text-[10px] text-emerald-400 font-medium mt-0.5">
           Zero-Plastic Eco Packaging · Minimal Kitchen Wastage
         </p>
       </div>

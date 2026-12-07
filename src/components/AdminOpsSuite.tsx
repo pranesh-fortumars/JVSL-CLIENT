@@ -58,7 +58,7 @@ export function AdminOpsSuite() {
   };
 
   return (
-    <div className="mt-10 space-y-8">
+    <div className="mt-8 space-y-6 overflow-x-hidden">
       {/* 1. Collections vs Supplies P&L + Customer Frequency */}
       <section className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-card space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink-100 pb-4">

@@ -43,17 +43,8 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Top Moving Empathy Banner: Shown prominently when user is logged in (also viewable by visitors) */}
-      <div className="pt-[calc(var(--header-h)+5rem)] pb-2 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        {user ? (
-          <KitchenEmpathyBanner userName={profile?.full_name || user.displayName} />
-        ) : (
-          <KitchenEmpathyBanner />
-        )}
-      </div>
-
       {/* Hero */}
-      <section className="relative overflow-hidden pt-6 pb-20 sm:pt-10 sm:pb-28">
+      <section className="relative overflow-hidden pt-[calc(var(--header-h)+5rem)] pb-20 sm:pb-28">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/80 via-white to-white" />
         <div
           className="absolute -right-32 -top-24 -z-10 h-[32rem] w-[32rem] rounded-full bg-gradient-to-br from-brand-300/30 to-brand-100/10 blur-3xl animate-float"

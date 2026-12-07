@@ -1332,7 +1332,7 @@ function CategoryGroup({
                   <img
                     src={p.image_url}
                     alt={p.name}
-                    className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                    className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 ${
                       selectable ? '' : 'grayscale'
                     }`}
                     loading="lazy"
@@ -1368,6 +1368,9 @@ function CategoryGroup({
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="font-display text-sm font-bold text-ink-900">{p.name}</h3>
+                    <p className="mt-0.5 text-[10px] text-ink-500">
+                      🌱 Zero-plastic breathable pack · {p.category === 'milk' ? 'Keep chilled (2–4°C)' : 'Store cool & dry'}
+                    </p>
                     {p.min_order_qty && (
                       <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase text-amber-900 border border-amber-300">
                         Min Delivery: {p.min_order_qty} {p.unit}
