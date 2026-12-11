@@ -108,14 +108,6 @@ export function FreshDailyPage() {
                 </div>
               </div>
 
-              {/* JVLSD Authenticity Seal & License Summary */}
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <JvlsdAuthenticitySeal compact />
-                <div className="text-[11px] text-emerald-200/90 font-mono">
-                  <span>{COMPANY_CONFIG.certifications.fssaiLicense}</span><br />
-                  <span>{COMPANY_CONFIG.certifications.gstin}</span>
-                </div>
-              </div>
             </div>
 
             {/* Lively Rotating Mascot Carousel */}

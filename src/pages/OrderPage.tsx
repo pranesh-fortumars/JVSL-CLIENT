@@ -508,21 +508,30 @@ export function OrderPage() {
                     {/* Zonal Cuisine Cut-Veg + Recipe-Based Common Basket Builder (Deferred until Admin toggle) */}
                     {false && <RecipeBasketBuilder />}
 
-                    {/* Fresh & Cut Produce Sourcing, Breathable Packaging & Non-Cancellable Policy Notice */}
-                    <div className="mt-6 rounded-3xl border border-emerald-300 bg-gradient-to-br from-emerald-50 via-white to-amber-50/70 p-5 sm:p-6 shadow-soft space-y-3.5">
-                      <div className="flex items-start gap-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 mt-0.5">
-                          🌱
+                    {/* Compact Collapsible Policy & Packaging Accordion (Non-intrusive) */}
+                    <details className="mt-5 rounded-2xl border border-emerald-200 bg-white/90 p-3.5 shadow-2xs group">
+                      <summary className="flex cursor-pointer items-center justify-between text-xs sm:text-sm font-bold text-emerald-950 select-none">
+                        <span className="flex items-center gap-2">
+                          <span>🌱</span>
+                          <span>Zero-Plastic Packing, 20-Min Unboxing Refund &amp; Subscription Rules</span>
                         </span>
-                        <div>
-                          <h4 className="font-display text-sm sm:text-base font-bold text-ink-950">
-                            Farm-Sourced, Hygienically Prepared &amp; Packed in Breathable Eco Bags
-                          </h4>
-                          <p className="mt-1 text-xs text-ink-600 leading-relaxed">
-                            All fresh vegetables, fruits &amp; cut produce are sourced directly from verified farmers and local morning markets, thoroughly cleaned, and sorted per individual customer order. Delivered in <strong>eco-friendly breathable bags</strong> and <strong>biodegradable compostable containers</strong>.
-                          </p>
+                        <span className="text-[11px] font-semibold text-emerald-700 group-open:hidden">View details ▾</span>
+                        <span className="hidden text-[11px] font-semibold text-emerald-700 group-open:inline">Hide ▴</span>
+                      </summary>
+                      <div className="mt-4 space-y-3.5 border-t border-emerald-100 pt-4">
+                        <div className="flex items-start gap-3">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0 mt-0.5">
+                            🌱
+                          </span>
+                          <div>
+                            <h4 className="font-display text-sm sm:text-base font-bold text-ink-950">
+                              Farm-Sourced, Hygienically Prepared &amp; Packed in Breathable Eco Bags
+                            </h4>
+                            <p className="mt-1 text-xs text-ink-600 leading-relaxed">
+                              All fresh vegetables, fruits &amp; cut produce are sourced directly from verified farmers and local morning markets, thoroughly cleaned, and sorted per individual customer order. Delivered in <strong>eco-friendly breathable bags</strong> and <strong>biodegradable compostable containers</strong>.
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
                       {/* Plastic-Free Composite Explanation */}
                       <div className="rounded-2xl bg-white/90 p-4 border border-emerald-200 text-xs text-ink-700 space-y-1.5">
@@ -573,7 +582,8 @@ export function OrderPage() {
                           </p>
                         </div>
                       </div>
-                    </div>
+                      </div>
+                    </details>
 
                     {/* Products */}
                     <div id="order-catalog-section" className="mt-8 scroll-mt-36 space-y-10">
