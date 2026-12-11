@@ -406,9 +406,14 @@ export function OrderPage() {
                       </div>
                     </div>
 
-                    {/* Franchisee Order & Delivery Walkthrough Video + Interlinked Flow */}
-                    <div className="mt-5 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-950 via-[#0b3521] to-[#051a0f] p-5 sm:p-6 text-white shadow-lift">
-                      <div className="grid gap-6 md:grid-cols-12 items-center">
+                    {/* Compact Collapsible Franchisee Video Walkthrough */}
+                    <details className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-950/95 p-3.5 text-white shadow-2xs group">
+                      <summary className="flex cursor-pointer items-center justify-between text-xs font-bold text-gold-300 select-none">
+                        <span>▶ Watch Shakhwala.com × JVLSD-FD Store &amp; Delivery Walkthrough</span>
+                        <span className="text-[11px] text-emerald-200 group-open:hidden">Watch ▾</span>
+                        <span className="hidden text-[11px] text-emerald-200 group-open:inline">Hide ▴</span>
+                      </summary>
+                      <div className="mt-4 grid gap-6 md:grid-cols-12 items-center border-t border-white/10 pt-4">
                         <div className="md:col-span-5 flex justify-center">
                           <div className="w-full max-w-[240px] overflow-hidden rounded-2xl border-2 border-gold-400/60 bg-black shadow-2xl">
                             <video
@@ -446,7 +451,7 @@ export function OrderPage() {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </details>
 
                     {/* Offer banner */}
                     <div className="mt-5 flex items-start gap-3 rounded-2xl bg-gold-50 p-4 text-gold-900">
