@@ -62,8 +62,8 @@ export function HomePage() {
               <Sprout className="h-3.5 w-3.5" /> Jagatpati Vigneshwara LSD LLP
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink-950 sm:text-5xl lg:text-6xl">
-              Nurturing trust, freshness
-              <span className="block text-brand-700">&amp; holistic wellness.</span>
+              Wake up to a Planned Kitchen,
+              <span className="block text-brand-700">Not a Grocery List.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-600">
               Jagatpati Vigneshwara LSD LLP (JVLSD) is a growing business house, built on Trust, Quality &amp; Fairness, established to support sustainable, health-first business ecosystems. Through our specialised consumer vertical{' '}
