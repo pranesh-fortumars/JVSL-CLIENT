@@ -90,6 +90,34 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
+      <section className="py-12 bg-white border-y border-ink-100">
+        <div className="container-page space-y-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="eyebrow">Why We Are Here</span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              More Than Groceries, A Healthier, Happier Tomorrow
+            </h2>
+            <p className="mt-2 text-sm text-ink-600">
+              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Story */}
       <section className="py-16 sm:py-20">
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -130,6 +158,34 @@ export function AboutPage() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
+      <section className="py-12 bg-white border-y border-ink-100">
+        <div className="container-page space-y-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="eyebrow">Why We Are Here</span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              More Than Groceries, A Healthier, Happier Tomorrow
+            </h2>
+            <p className="mt-2 text-sm text-ink-600">
+              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -177,6 +233,34 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
+      <section className="py-12 bg-white border-y border-ink-100">
+        <div className="container-page space-y-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="eyebrow">Why We Are Here</span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              More Than Groceries, A Healthier, Happier Tomorrow
+            </h2>
+            <p className="mt-2 text-sm text-ink-600">
+              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Values */}
       <section className="py-20 sm:py-28">
         <div className="container-page">
@@ -214,6 +298,34 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
+      <section className="py-12 bg-white border-y border-ink-100">
+        <div className="container-page space-y-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="eyebrow">Why We Are Here</span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              More Than Groceries, A Healthier, Happier Tomorrow
+            </h2>
+            <p className="mt-2 text-sm text-ink-600">
+              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Future-ready */}
       <section className="pb-24">
         <div className="container-page">
@@ -241,6 +353,34 @@ export function AboutPage() {
               </div>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
+      <section className="py-12 bg-white border-y border-ink-100">
+        <div className="container-page space-y-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="eyebrow">Why We Are Here</span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              More Than Groceries, A Healthier, Happier Tomorrow
+            </h2>
+            <p className="mt-2 text-sm text-ink-600">
+              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
+                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

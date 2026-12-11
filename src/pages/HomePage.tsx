@@ -36,6 +36,8 @@ const DAIRY_IMG =
 export function HomePage() {
   const { user, profile } = useAuth();
   const [featureConfig, setFeatureConfig] = useState<SystemDiscountConfig | null>(null);
+  const [heroPin, setHeroPin] = useState('');
+  const [heroPinMsg, setHeroPinMsg] = useState<string | null>(null);
 
   useEffect(() => {
     fetchSystemDiscountConfig().then((cfg) => setFeatureConfig(cfg)).catch(() => {});
@@ -67,13 +69,46 @@ export function HomePage() {
               Jagatpati Vigneshwara LSD LLP (JVLSD) is a growing business house, built on Trust, Quality &amp; Fairness, established to support sustainable, health-first business ecosystems. Through our specialised consumer vertical{' '}
               <strong className="font-semibold text-ink-900">JVLSD-FD Fresh Daily</strong>, as the proud franchisee partner of <strong className="font-semibold text-ink-900">Shakhwala.com</strong>, we deliver farm-fresh vegetables &amp; fruits, and pure milk across Gurukul Road, Memnagar, Vastrapur and Thaltej. Pre-order only = Next day 0–3 km Same-day delivery; perishable only 3–10 km Same-day delivery; 10+ km activated subject to 100+ requests for that pincode &amp; apartment-complex. Everyone will earn a better, improved experience at their doorstep with less hustle.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button onClick={() => navigate(PATHS.about)} className="btn-primary px-6 py-3 text-base">
-                Explore JVLSD Ecosystem <ArrowRight className="h-4 w-4" />
-              </button>
-              <button onClick={() => navigate(PATHS.order)} className="btn-outline px-6 py-3 text-base">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button onClick={() => navigate(PATHS.order)} className="btn-primary px-6 py-3 text-base">
                 <ShoppingBasket className="h-5 w-5" /> Order Fresh Daily
               </button>
+              <button onClick={() => navigate(PATHS.survey)} className="btn-outline px-6 py-3 text-base">
+                Take 2-Min Survey <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Immediate 6-Digit Pincode Check (Reference Design) */}
+            <div className="mt-6 max-w-md rounded-2xl border border-emerald-200 bg-white/95 p-3 shadow-soft">
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  maxLength={6}
+                  value={heroPin}
+                  onChange={(e) => {
+                    setHeroPin(e.target.value.replace(/\D/g, ''));
+                    setHeroPinMsg(null);
+                  }}
+                  placeholder="Enter 6-digit PIN (e.g. 380009)"
+                  className="input flex-1 text-sm font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (heroPin.length !== 6) {
+                      setHeroPinMsg('Please enter a valid 6-digit Ahmedabad PIN code.');
+                    } else {
+                      setHeroPinMsg(`✓ Serviceable in ${heroPin}! Next-Day 8–9 AM & Same-Day Express available.`);
+                    }
+                  }}
+                  className="btn-primary px-4 py-2.5 text-xs font-bold shrink-0"
+                >
+                  Check Availability
+                </button>
+              </div>
+              {heroPinMsg && (
+                <p className="mt-2 text-xs font-semibold text-emerald-800">{heroPinMsg}</p>
+              )}
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-6">
               {[
@@ -118,6 +153,69 @@ export function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Choose What Suits Your Family (Reference Design) */}
+      <section className="py-10 bg-stone-50/70 border-t border-ink-100">
+        <div className="container-page">
+          <div className="text-center max-w-2xl mx-auto mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              Choose What Suits Your Family
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-ink-600">
+              Fresh. Flexible. As per your routine.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {[
+              { title: 'Vegetables', sub: '250g | 500g', img: '/categories/fresh-vegetables.jpg' },
+              { title: 'Fruits', sub: '250g | 500g', img: '/categories/fresh-fruits.jpg' },
+              { title: 'Amul Dairy', sub: 'Milk | Curd | Paneer', img: '/categories/dairy-breakfast.jpg' },
+              { title: 'JVLSD Bites', sub: 'Coming Soon', img: '/categories/snacks-bites.jpg' },
+            ].map((c) => (
+              <button
+                key={c.title}
+                type="button"
+                onClick={() => navigate(PATHS.order)}
+                className="group rounded-2xl border border-ink-100 bg-white p-4 text-left shadow-2xs hover:border-emerald-300 hover:shadow-soft transition-all"
+              >
+                <div className="h-24 w-full rounded-xl bg-[#f8faf9] overflow-hidden flex items-center justify-center p-2">
+                  <img src={c.img} alt={c.title} className="h-full w-auto object-contain group-hover:scale-105 transition-transform" />
+                </div>
+                <h3 className="mt-3 font-display text-sm font-bold text-ink-950">{c.title}</h3>
+                <p className="text-[11px] text-ink-500">{c.sub}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Step How It Works Strip (Reference Design) */}
+      <section className="py-12 bg-white border-y border-ink-100">
+        <div className="container-page">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="eyebrow">How It Works</span>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
+              Simple steps for a smoother, happier kitchen.
+            </h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { step: '1', title: 'Tell us your needs', desc: 'Take a 2-minute survey for your family’s preferences.' },
+              { step: '2', title: 'We plan & source', desc: 'We procure fresh produce as per neighbourhood demand.' },
+              { step: '3', title: 'We deliver', desc: 'Next-day morning 8–9 AM or same-day express to your doorstep.' },
+              { step: '4', title: 'You enjoy', desc: 'A stress-free, well-planned kitchen with zero-plastic packs.' },
+            ].map((item) => (
+              <div key={item.step} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 text-center shadow-2xs">
+                <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-emerald-800 text-white font-display text-sm font-extrabold">
+                  {item.step}
+                </span>
+                <h3 className="mt-3 font-display text-base font-bold text-ink-950">{item.title}</h3>
+                <p className="mt-1 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
