@@ -217,6 +217,23 @@ export function HomePage() {
               </div>
             ))}
           </div>
+          <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-emerald-950">
+                Help us serve you better!
+              </h3>
+              <p className="text-xs sm:text-sm text-emerald-800">
+                Take the quick household survey and be part of a smarter, greener neighbourhood. · 100% Private &amp; Secure
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(PATHS.survey)}
+              className="btn-primary px-6 py-2.5 text-xs sm:text-sm font-bold shrink-0"
+            >
+              Take the 2 Minute Survey <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </section>
 
