@@ -362,6 +362,23 @@ export function OrderPage() {
                             {tab.label}
                           </button>
                         ))}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (products.length > 0) {
+                              const firstMilk = products.find((p) => p.category === 'milk');
+                              const firstVeg = products.find((p) => p.category === 'vegetable');
+                              if (firstMilk) setQty(firstMilk.id, 1);
+                              if (firstVeg) setQty(firstVeg.id, 1);
+                            }
+                          }}
+                          className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all shrink-0"
+                        >
+                          ↻ Repeat Last Basket
+                        </button>
+                        <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 border border-amber-200 shrink-0">
+                          Budget: ₹{Math.round(cartItems.reduce((s, i) => s + i.price * i.quantity, 0))} / ₹5,000
+                        </span>
                       </div>
                     </div>
 
@@ -634,6 +651,30 @@ export function OrderPage() {
                         onTip={setHealthTipProduce}
                       />
                     </div>
+
+                    {/* Floating Bottom Cart Bar (Mobile & Desktop) */}
+                    {cartItems.length > 0 && (
+                      <div className="fixed bottom-4 inset-x-0 z-40 px-4 pointer-events-none">
+                        <div className="max-w-xl mx-auto pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#064E35] px-5 py-3 text-white shadow-2xl border border-gold-400/40">
+                          <div className="text-xs sm:text-sm">
+                            <span className="font-extrabold">{cartItems.length} {cartItems.length === 1 ? 'Item' : 'Items'}</span>
+                            <span className="mx-2 text-emerald-300">·</span>
+                            <span className="font-bold text-gold-300">
+                              ₹{Math.round(cartItems.reduce((s, i) => s + i.price * i.quantity, 0))}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              document.getElementById('checkout-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }}
+                            className="rounded-full bg-gold-400 px-4 py-1.5 text-xs font-extrabold text-ink-950 hover:bg-gold-300 transition-colors"
+                          >
+                            Proceed to Checkout →
+                          </button>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Enlarged Product Image Lightbox Modal */}
                     {previewProduct && (
