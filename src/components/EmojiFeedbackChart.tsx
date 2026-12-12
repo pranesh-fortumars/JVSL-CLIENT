@@ -161,7 +161,7 @@ Free for circulation & download. Powered by Jagatpati Vigneshwara LSD LLP.`;
           <Heart className="h-4 w-4 fill-gold-400 text-gold-400" />
           A Personal Message To Every Household Visiting JVLSD
         </div>
-        <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug">
+        <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug !text-white">
           "JVLSD works together with our JVLSD family members — helps &amp; supports to eliminate the real concern problems in our life."
         </h3>
         <p className="mt-2 text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-normal">
