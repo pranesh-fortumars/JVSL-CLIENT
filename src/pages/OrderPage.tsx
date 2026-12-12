@@ -113,7 +113,7 @@ export function OrderPage() {
           localStorage.removeItem('jvlsd_reorder_cart');
         }
       }
-    } catch (e) {}
+    } catch (e) { }
   }, []);
 
   useEffect(() => {
@@ -174,7 +174,7 @@ export function OrderPage() {
       if (seasonFilter !== 'all') {
         const seasonalMatch = SEASONAL_CATALOGUE.find(
           (sp) => sp.name.toLowerCase().includes(p.name.toLowerCase().split(' ')[0]) ||
-                  p.name.toLowerCase().includes(sp.name.toLowerCase().split(' ')[0])
+            p.name.toLowerCase().includes(sp.name.toLowerCase().split(' ')[0])
         );
         matchSeason = seasonalMatch ? seasonalMatch.season === seasonFilter : seasonFilter === 'all_year';
       }
@@ -353,11 +353,10 @@ export function OrderPage() {
                             key={tab.id}
                             type="button"
                             onClick={() => setCategoryFilter(tab.id)}
-                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                              categoryFilter === tab.id
-                                ? 'bg-brand-700 text-white shadow-soft'
-                                : 'bg-ink-100 text-ink-600 hover:bg-ink-200 hover:text-ink-900'
-                            }`}
+                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${categoryFilter === tab.id
+                              ? 'bg-brand-700 text-white shadow-soft'
+                              : 'bg-ink-100 text-ink-600 hover:bg-ink-200 hover:text-ink-900'
+                              }`}
                           >
                             {tab.label}
                           </button>
@@ -411,11 +410,10 @@ export function OrderPage() {
                             key={s.id}
                             type="button"
                             onClick={() => setSeasonFilter(s.id as any)}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
-                              seasonFilter === s.id
-                                ? 'bg-emerald-800 text-gold-300 font-bold shadow-soft'
-                                : 'bg-white text-emerald-950 border border-emerald-200 hover:bg-emerald-100'
-                            }`}
+                            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${seasonFilter === s.id
+                              ? 'bg-emerald-800 text-gold-300 font-bold shadow-soft'
+                              : 'bg-white text-emerald-950 border border-emerald-200 hover:bg-emerald-100'
+                              }`}
                           >
                             {s.label}
                           </button>
@@ -485,10 +483,10 @@ export function OrderPage() {
                           categoryFilter === 'milk'
                             ? 'dairy-breakfast'
                             : categoryFilter === 'vegetable'
-                            ? 'fresh-vegetables'
-                            : categoryFilter === 'fruit'
-                            ? 'fresh-fruits'
-                            : undefined
+                              ? 'fresh-vegetables'
+                              : categoryFilter === 'fruit'
+                                ? 'fresh-fruits'
+                                : undefined
                         }
                         onSelectCategory={(clusterId: string, subId?: string) => {
                           const SUB_KEYWORD_MAP: Record<string, string> = {
@@ -564,101 +562,153 @@ export function OrderPage() {
                           </div>
                         </div>
 
-                      {/* Plastic-Free Composite Explanation */}
-                      <div className="rounded-2xl bg-white/90 p-4 border border-emerald-200 text-xs text-ink-700 space-y-1.5">
-                        <div className="flex items-center gap-1.5 font-bold text-emerald-900">
-                          <span>✓ 100% Zero-Plastic Packing Standard</span>
-                        </div>
-                        <p className="text-[11px] leading-relaxed text-ink-600">
-                          <strong>Why No Conventional Plastic?</strong> Conventional plastic packaging leads to rapid bacteria formation, oxidation, unappealing color changes, messy moisture buildup, unpleasant odour, and altered taste—rendering produce uneatable later. We strictly use <strong>biodegradable, recyclable composite eco-friendly containers &amp; breathable materials</strong>.
-                        </p>
-                        <p className="text-[10px] text-emerald-800 font-medium italic">
-                          "Today sustainable choices might sound heavy to some, but this small initiative helps each one of us enable others toward the need of the hour."
-                        </p>
-                      </div>
-
-                      {/* Non-cancellable & Non-refundable notice for Cut Veg & Fruit */}
-                      <div className="rounded-2xl bg-amber-50/90 p-4 border border-amber-300 text-xs text-amber-950">
-                        <div className="flex items-center gap-2 font-black text-amber-900 uppercase tracking-wide text-[11px]">
-                          <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" />
-                          <span>Important: Cut Format Produce Cancellation Policy</span>
-                        </div>
-                        <p className="mt-1.5 leading-relaxed font-semibold">
-                          Orders to be delivered in cut format <u>cannot be cancelled nor amount refunded</u> once placed &amp; paid.
-                        </p>
-                        <div className="mt-2 text-[11px] space-y-1 font-mono text-ink-700 bg-white/80 p-2.5 rounded-xl border border-amber-200">
-                          <p><strong className="text-forest-900 font-sans">Strictly Non-Cancellable Cut Vegetables:</strong> Tomato, Potato, Onion, Brinjal, Cucumber, Mushroom, Zucchini, Leafy Greens (Palak, Methi, Arbi Leaves), Avocado.</p>
-                          <p><strong className="text-forest-900 font-sans">Strictly Non-Cancellable Cut Fruits:</strong> Papaya, Watermelon, Muskmelon, Pomegranate, Apple, Custard Apple, Pineapple, Strawberry, Banana.</p>
-                        </div>
-
-                        {/* 20-Minute Unboxing Video/Photo & Refund Protocol */}
-                        <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-1.5">
-                          <p className="font-bold flex items-center gap-1.5 text-amber-900">
-                            <span>🎥</span> Strict 20-Minute Unboxing &amp; Refund Verification Policy
+                        {/* Plastic-Free Composite Explanation */}
+                        <div className="rounded-2xl bg-white/90 p-4 border border-emerald-200 text-xs text-ink-700 space-y-1.5">
+                          <div className="flex items-center gap-1.5 font-bold text-emerald-900">
+                            <span>✓ 100% Zero-Plastic Packing Standard</span>
+                          </div>
+                          <p className="text-[11px] leading-relaxed text-ink-600">
+                            <strong>Why No Conventional Plastic?</strong> Conventional plastic packaging leads to rapid bacteria formation, oxidation, unappealing color changes, messy moisture buildup, unpleasant odour, and altered taste—rendering produce uneatable later. We strictly use <strong>biodegradable, recyclable composite eco-friendly containers &amp; breathable materials</strong>.
                           </p>
-                          <p className="text-[11px] leading-relaxed">
-                            If a seal is broken upon delivery acceptance or goods are damaged/spoiled, you must report it <strong>within 20 minutes</strong> with:
-                            (1) a <strong>photo with the delivery person</strong>, and (2) a <strong>clear, continuous unboxing video</strong> showing the outer parcel bag first, then opening and removing each inner packet/item one by one.
-                            All refund claims must specify <strong>Order ID, Bag No., and Product</strong> and are subject to <strong>AI + Human expert validation</strong> before initiation.
+                          <p className="text-[10px] text-emerald-800 font-medium italic">
+                            "Today sustainable choices might sound heavy to some, but this small initiative helps each one of us enable others toward the need of the hour."
                           </p>
                         </div>
 
-                        {/* Subscription ₹0 Delivery & Discount Restriction Notice */}
-                        <div className="mt-3 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-3.5 text-xs text-emerald-950 space-y-1">
-                          <p className="font-bold flex items-center gap-1.5 text-emerald-900">
-                            <span>✓</span> ₹0 Delivery on Subscriptions &amp; Wallet Discount Rules
+                        {/* Non-cancellable & Non-refundable notice for Cut Veg & Fruit */}
+                        <div className="rounded-2xl bg-amber-50/90 p-4 border border-amber-300 text-xs text-amber-950">
+                          <div className="flex items-center gap-2 font-black text-amber-900 uppercase tracking-wide text-[11px]">
+                            <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" />
+                            <span>Important: Cut Format Produce Cancellation Policy</span>
+                          </div>
+                          <p className="mt-1.5 leading-relaxed font-semibold">
+                            Orders to be delivered in cut format <u>cannot be cancelled nor amount refunded</u> once placed &amp; paid.
                           </p>
-                          <p className="text-[11px] leading-relaxed">
-                            All active <strong>Subscription Orders</strong> enjoy <strong>₹0 delivery charges</strong>. Promotional discount amounts in your wallet are restricted at checkout per qualifying order rules (₹500+ threshold / ₹100+ eligible orders) and cannot be clubbed with restricted items. Keep your wallet balance above <strong>₹500</strong> to avoid SMS/WhatsApp low-balance alerts.
-                          </p>
+                          <div className="mt-2 text-[11px] space-y-1 font-mono text-ink-700 bg-white/80 p-2.5 rounded-xl border border-amber-200">
+                            <p><strong className="text-forest-900 font-sans">Strictly Non-Cancellable Cut Vegetables:</strong> Tomato, Potato, Onion, Brinjal, Cucumber, Mushroom, Zucchini, Leafy Greens (Palak, Methi, Arbi Leaves), Avocado.</p>
+                            <p><strong className="text-forest-900 font-sans">Strictly Non-Cancellable Cut Fruits:</strong> Papaya, Watermelon, Muskmelon, Pomegranate, Apple, Custard Apple, Pineapple, Strawberry, Banana.</p>
+                          </div>
+
+                          {/* 20-Minute Unboxing Video/Photo & Refund Protocol */}
+                          <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-1.5">
+                            <p className="font-bold flex items-center gap-1.5 text-amber-900">
+                              <span>🎥</span> Strict 20-Minute Unboxing &amp; Refund Verification Policy
+                            </p>
+                            <p className="text-[11px] leading-relaxed">
+                              If a seal is broken upon delivery acceptance or goods are damaged/spoiled, you must report it <strong>within 20 minutes</strong> with:
+                              (1) a <strong>photo with the delivery person</strong>, and (2) a <strong>clear, continuous unboxing video</strong> showing the outer parcel bag first, then opening and removing each inner packet/item one by one.
+                              All refund claims must specify <strong>Order ID, Bag No., and Product</strong> and are subject to <strong>AI + Human expert validation</strong> before initiation.
+                            </p>
+                          </div>
+
+                          {/* Subscription ₹0 Delivery & Discount Restriction Notice */}
+                          <div className="mt-3 rounded-2xl border border-emerald-300 bg-emerald-50/80 p-3.5 text-xs text-emerald-950 space-y-1">
+                            <p className="font-bold flex items-center gap-1.5 text-emerald-900">
+                              <span>✓</span> ₹0 Delivery on Subscriptions &amp; Wallet Discount Rules
+                            </p>
+                            <p className="text-[11px] leading-relaxed">
+                              All active <strong>Subscription Orders</strong> enjoy <strong>₹0 delivery charges</strong>. Promotional discount amounts in your wallet are restricted at checkout per qualifying order rules (₹500+ threshold / ₹100+ eligible orders) and cannot be clubbed with restricted items. Keep your wallet balance above <strong>₹500</strong> to avoid SMS/WhatsApp low-balance alerts.
+                            </p>
+                          </div>
                         </div>
-                      </div>
                       </div>
                     </details>
 
-                    {/* Products */}
-                    <div id="order-catalog-section" className="mt-8 scroll-mt-36 space-y-10">
-                      <CategoryGroup
-                        icon={Leaf}
-                        title="Vegetables"
-                        products={grouped.vegetable}
-                        mode={mode}
-                        cart={cart}
-                        onStep={stepQty}
-                        onSet={setQty}
-                        isSelectable={isSelectable}
-                        onPreview={setPreviewProduct}
-                        onTip={setHealthTipProduce}
-                        onOpenCutConfig={(prod) => {
-                          setCutErrorNotice(null);
-                          setCutConfigModalProduct(prod);
-                        }}
-                        cutVegConfig={cutVegConfigs}
-                      />
-                      <CategoryGroup
-                        icon={Apple}
-                        title="Fruits"
-                        products={grouped.fruit}
-                        mode={mode}
-                        cart={cart}
-                        onStep={stepQty}
-                        onSet={setQty}
-                        isSelectable={isSelectable}
-                        onPreview={setPreviewProduct}
-                        onTip={setHealthTipProduce}
-                      />
-                      <CategoryGroup
-                        icon={Milk}
-                        title="Milk"
-                        products={grouped.milk}
-                        mode={mode}
-                        cart={cart}
-                        onStep={stepQty}
-                        onSet={setQty}
-                        isSelectable={isSelectable}
-                        onPreview={setPreviewProduct}
-                        onTip={setHealthTipProduce}
-                      />
+                    {/* Products: Left Aisle Sidebar (Desktop) + 3-Column Product Grid */}
+                    <div id="order-catalog-section" className="mt-8 scroll-mt-36 grid gap-6 lg:grid-cols-12 items-start">
+                      {/* Left Filter Sidebar (Misfits Market / FarmPure Box style) */}
+                      <aside className="hidden lg:block lg:col-span-3 sticky top-36 rounded-2xl border border-[#064E35]/15 bg-[#FFF9F0] p-4 space-y-5 shadow-2xs">
+                        <div>
+                          <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#064E35] mb-2.5">
+                            Shop by Aisle
+                          </h4>
+                          <ul className="space-y-1 text-xs">
+                            {(
+                              [
+                                { id: 'all', label: 'All Fresh Items' },
+                                { id: 'vegetable', label: 'Farm Fresh Vegetables' },
+                                { id: 'fruit', label: 'Seasonal Harvest Fruits' },
+                                { id: 'milk', label: 'Amul Dairy & Milk' },
+                              ] as const
+                            ).map((aisle) => (
+                              <li key={aisle.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => setCategoryFilter(aisle.id)}
+                                  className={`w-full text-left rounded-xl px-3 py-2 font-semibold transition-all ${categoryFilter === aisle.id
+                                    ? 'bg-[#064E35] text-white shadow-2xs'
+                                    : 'text-ink-700 hover:bg-white hover:text-[#064E35]'
+                                    }`}
+                                >
+                                  {aisle.label}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="border-t border-[#064E35]/10 pt-4">
+                          <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#064E35] mb-2">
+                            Quick Actions
+                          </h4>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCategoryFilter('all');
+                              setSearchQuery('');
+                              setSeasonFilter('all');
+                            }}
+                            className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-bold text-ink-700 hover:bg-stone-50 transition-colors"
+                          >
+                            ↻ Clear All Filters
+                          </button>
+                        </div>
+                      </aside>
+
+                      {/* Right Product Grid */}
+                      <div className="lg:col-span-9 space-y-10">
+                        <CategoryGroup
+                          icon={Leaf}
+                          title="Vegetables"
+                          products={grouped.vegetable}
+                          mode={mode}
+                          cart={cart}
+                          onStep={stepQty}
+                          onSet={setQty}
+                          isSelectable={isSelectable}
+                          onPreview={setPreviewProduct}
+                          onTip={setHealthTipProduce}
+                          onOpenCutConfig={(prod) => {
+                            setCutErrorNotice(null);
+                            setCutConfigModalProduct(prod);
+                          }}
+                          cutVegConfig={cutVegConfigs}
+                        />
+                        <CategoryGroup
+                          icon={Apple}
+                          title="Fruits"
+                          products={grouped.fruit}
+                          mode={mode}
+                          cart={cart}
+                          onStep={stepQty}
+                          onSet={setQty}
+                          isSelectable={isSelectable}
+                          onPreview={setPreviewProduct}
+                          onTip={setHealthTipProduce}
+                        />
+                        <CategoryGroup
+                          icon={Milk}
+                          title="Milk"
+                          products={grouped.milk}
+                          mode={mode}
+                          cart={cart}
+                          onStep={stepQty}
+                          onSet={setQty}
+                          isSelectable={isSelectable}
+                          onPreview={setPreviewProduct}
+                          onTip={setHealthTipProduce}
+                        />
+                      </div>
                     </div>
 
                     {/* Floating Bottom Cart Bar (Mobile & Desktop) */}
@@ -894,13 +944,13 @@ export function OrderPage() {
                           {['onion', 'potato', 'aloo', 'pyaaz', 'batata'].some((k) =>
                             cutConfigModalProduct.name.toLowerCase().includes(k)
                           ) && (
-                            <div className="mt-4 flex items-start gap-3 rounded-2xl bg-amber-50 p-4 border border-amber-200 text-amber-900">
-                              <AlertOctagon className="h-5 w-5 shrink-0 text-amber-600 mt-0.5" />
-                              <div className="text-xs leading-relaxed">
-                                <span className="font-bold">Freshness Advisory:</span> Due to natural oxidization, colour changes, and aroma release, cut onion and potato items are strictly prepared for <strong>same-day immediate dispatch</strong>. Scheduled advance next-day delivery of pre-cut onion/potato is restricted.
+                              <div className="mt-4 flex items-start gap-3 rounded-2xl bg-amber-50 p-4 border border-amber-200 text-amber-900">
+                                <AlertOctagon className="h-5 w-5 shrink-0 text-amber-600 mt-0.5" />
+                                <div className="text-xs leading-relaxed">
+                                  <span className="font-bold">Freshness Advisory:</span> Due to natural oxidization, colour changes, and aroma release, cut onion and potato items are strictly prepared for <strong>same-day immediate dispatch</strong>. Scheduled advance next-day delivery of pre-cut onion/potato is restricted.
+                                </div>
                               </div>
-                            </div>
-                          )}
+                            )}
 
                           {cutErrorNotice && (
                             <div className="mt-4 flex items-center gap-2 rounded-xl bg-red-50 p-3 text-xs text-red-700 border border-red-200">
@@ -939,13 +989,12 @@ export function OrderPage() {
                                           },
                                         }));
                                       }}
-                                      className={`p-3 text-left rounded-2xl border transition-all ${
-                                        isDisabled
-                                          ? 'border-ink-200 bg-ink-50/70 opacity-60 cursor-not-allowed text-ink-400'
-                                          : isSel
+                                      className={`p-3 text-left rounded-2xl border transition-all ${isDisabled
+                                        ? 'border-ink-200 bg-ink-50/70 opacity-60 cursor-not-allowed text-ink-400'
+                                        : isSel
                                           ? 'border-brand-600 bg-brand-50/60 text-brand-900 ring-2 ring-brand-300'
                                           : 'border-ink-200 bg-white hover:bg-ink-50 text-ink-800'
-                                      }`}
+                                        }`}
                                     >
                                       <div className="flex items-center justify-between">
                                         <p className="font-bold text-xs">{opt.title}</p>
@@ -1002,11 +1051,10 @@ export function OrderPage() {
                                           },
                                         }));
                                       }}
-                                      className={`rounded-xl px-3 py-1.5 text-xs font-semibold border transition-all ${
-                                        isSel
-                                          ? 'border-brand-700 bg-brand-700 text-white shadow-soft'
-                                          : 'border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100'
-                                      }`}
+                                      className={`rounded-xl px-3 py-1.5 text-xs font-semibold border transition-all ${isSel
+                                        ? 'border-brand-700 bg-brand-700 text-white shadow-soft'
+                                        : 'border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100'
+                                        }`}
                                     >
                                       {cs.label}
                                     </button>
@@ -1038,11 +1086,10 @@ export function OrderPage() {
                                             },
                                           }));
                                         }}
-                                        className={`flex-1 rounded-xl py-2 text-xs font-bold border transition-all ${
-                                          isSel
-                                            ? 'border-brand-700 bg-brand-700 text-white shadow-soft'
-                                            : 'border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100'
-                                        }`}
+                                        className={`flex-1 rounded-xl py-2 text-xs font-bold border transition-all ${isSel
+                                          ? 'border-brand-700 bg-brand-700 text-white shadow-soft'
+                                          : 'border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100'
+                                          }`}
                                       >
                                         {ps}
                                       </button>
@@ -1075,11 +1122,10 @@ export function OrderPage() {
                                             },
                                           }));
                                         }}
-                                        className={`flex-1 rounded-xl py-2 px-1 text-center text-xs font-bold border transition-all ${
-                                          isSel
-                                            ? 'border-brand-700 bg-brand-700 text-white shadow-soft'
-                                            : 'border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100'
-                                        }`}
+                                        className={`flex-1 rounded-xl py-2 px-1 text-center text-xs font-bold border transition-all ${isSel
+                                          ? 'border-brand-700 bg-brand-700 text-white shadow-soft'
+                                          : 'border-ink-200 bg-ink-50 text-ink-700 hover:bg-ink-100'
+                                          }`}
                                       >
                                         {bx.label}
                                       </button>
@@ -1175,11 +1221,10 @@ export function OrderPage() {
               </h2>
               <div className="mt-2 flex items-center gap-2 text-xs">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold ${
-                    mode === 'next_day'
-                      ? 'bg-brand-50 text-brand-700'
-                      : 'bg-gold-100 text-gold-800'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold ${mode === 'next_day'
+                    ? 'bg-brand-50 text-brand-700'
+                    : 'bg-gold-100 text-gold-800'
+                    }`}
                 >
                   {mode === 'next_day' ? <CalendarClock className="h-3.5 w-3.5" /> : <Truck className="h-3.5 w-3.5" />}
                   {mode === 'next_day' ? 'Next-day pre-order' : 'Same-day order'}
@@ -1324,9 +1369,8 @@ function ModeButton({
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`flex items-start gap-3 rounded-xl px-4 py-3 text-left transition-all ${
-        active ? 'bg-white text-ink-900 shadow-soft' : 'text-ink-600 hover:text-ink-800'
-      }`}
+      className={`flex items-start gap-3 rounded-xl px-4 py-3 text-left transition-all ${active ? 'bg-white text-ink-900 shadow-soft' : 'text-ink-600 hover:text-ink-800'
+        }`}
     >
       <Icon className={`mt-0.5 h-5 w-5 ${active ? 'text-brand-600' : 'text-ink-400'}`} />
       <span>
@@ -1376,19 +1420,18 @@ function CategoryGroup({
           const qty = cart[p.id] ?? 0;
           const seasonalMatch = SEASONAL_CATALOGUE.find(
             (sp) => sp.name.toLowerCase().includes(p.name.toLowerCase().split(' ')[0]) ||
-                    p.name.toLowerCase().includes(sp.name.toLowerCase().split(' ')[0])
+              p.name.toLowerCase().includes(sp.name.toLowerCase().split(' ')[0])
           );
 
           return (
             <div
               key={p.id}
-              className={`group overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:shadow-card hover:-translate-y-0.5 ${
-                selectable
-                  ? qty > 0
-                    ? 'border-brand-400 shadow-soft ring-1 ring-brand-300'
-                    : 'border-ink-100 hover:border-brand-200'
-                  : 'border-ink-100 opacity-60'
-              }`}
+              className={`group overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:shadow-card hover:-translate-y-0.5 ${selectable
+                ? qty > 0
+                  ? 'border-brand-400 shadow-soft ring-1 ring-brand-300'
+                  : 'border-ink-100 hover:border-brand-200'
+                : 'border-ink-100 opacity-60'
+                }`}
               aria-disabled={!selectable}
             >
               <div
@@ -1400,9 +1443,8 @@ function CategoryGroup({
                   <img
                     src={p.image_url}
                     alt={p.name}
-                    className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 ${
-                      selectable ? '' : 'grayscale'
-                    }`}
+                    className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 ${selectable ? '' : 'grayscale'
+                      }`}
                     loading="lazy"
                     onError={(e) => {
                       const target = e.currentTarget;
@@ -1459,11 +1501,10 @@ function CategoryGroup({
                         <button
                           type="button"
                           onClick={() => onOpenCutConfig(p)}
-                          className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold transition-all border ${
-                            cutVegConfig?.[p.id]
-                              ? 'bg-amber-100 text-amber-900 border-amber-300'
-                              : 'bg-ink-50 text-ink-700 border-ink-200 hover:bg-ink-100'
-                          }`}
+                          className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold transition-all border ${cutVegConfig?.[p.id]
+                            ? 'bg-amber-100 text-amber-900 border-amber-300'
+                            : 'bg-ink-50 text-ink-700 border-ink-200 hover:bg-ink-100'
+                            }`}
                         >
                           <Scissors className="h-3 w-3 text-amber-700" />
                           {cutVegConfig?.[p.id] ? (
@@ -1537,11 +1578,10 @@ function CategoryGroup({
                               key={chip.label}
                               type="button"
                               onClick={() => onSet(p.id, chip.val)}
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
-                                qty === chip.val
-                                  ? 'bg-amber-700 text-white'
-                                  : 'bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300'
-                              }`}
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${qty === chip.val
+                                ? 'bg-amber-700 text-white'
+                                : 'bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300'
+                                }`}
                             >
                               {chip.label}
                             </button>
@@ -1557,11 +1597,10 @@ function CategoryGroup({
                               key={chip.label}
                               type="button"
                               onClick={() => onSet(p.id, chip.val)}
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
-                                qty === chip.val
-                                  ? 'bg-brand-700 text-white'
-                                  : 'bg-ink-100 text-ink-600 hover:bg-ink-200'
-                              }`}
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${qty === chip.val
+                                ? 'bg-brand-700 text-white'
+                                : 'bg-ink-100 text-ink-600 hover:bg-ink-200'
+                                }`}
                             >
                               {chip.label}
                             </button>
@@ -1582,11 +1621,10 @@ function CategoryGroup({
                             key={chip.label}
                             type="button"
                             onClick={() => onSet(p.id, chip.val)}
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
-                              qty === chip.val
-                                ? 'bg-amber-700 text-white'
-                                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
-                            }`}
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${qty === chip.val
+                              ? 'bg-amber-700 text-white'
+                              : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                              }`}
                           >
                             {chip.label}
                           </button>
@@ -1789,7 +1827,7 @@ function Checkout({
         if (saveDraftConsent) {
           try {
             localStorage.setItem('jvlsd_checkout_draft', JSON.stringify(updated));
-          } catch (e) {}
+          } catch (e) { }
         }
         return updated;
       });
@@ -1980,7 +2018,7 @@ function Checkout({
           setHasSavedDraft(true);
         }
       }
-    } catch (e) {}
+    } catch (e) { }
 
     // Check if user has ordered before locally or in profile
     const localOrderHistory = localStorage.getItem('jvlsd_completed_orders');
@@ -1990,7 +2028,7 @@ function Checkout({
         if (Array.isArray(parsedOrders) && parsedOrders.length > 0) {
           setPreviousOrdersCount((prev) => Math.max(prev, parsedOrders.length));
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     if (profile) {
@@ -2026,7 +2064,7 @@ function Checkout({
               }));
             }
           }
-        }).catch(() => {});
+        }).catch(() => { });
       } else {
         const locked = (profile as any).address_locked === true;
         setIsAddressLocked(locked);
@@ -2064,14 +2102,14 @@ function Checkout({
             }));
           }
         }
-      } catch (e) {}
+      } catch (e) { }
     }
     // Load customer lien & observation profile if phone or user is available
     const activePhone = profile?.mobile || info.mobile || user?.uid;
     if (activePhone) {
       fetchCustomerLienProfile(activePhone).then((lp) => {
         setLienProfile(lp);
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
     if (user?.uid) {
@@ -2116,7 +2154,7 @@ function Checkout({
         }));
         setHasSavedDraft(false);
       }
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const clearSavedDraft = () => {
@@ -2153,7 +2191,7 @@ function Checkout({
     if (saveDraftConsent) {
       try {
         localStorage.setItem('jvlsd_checkout_draft', JSON.stringify(updated));
-      } catch (e) {}
+      } catch (e) { }
     }
   };
 
@@ -2196,9 +2234,9 @@ function Checkout({
       const a =
         Math.sin(dLat / 2) * Math.sin(dLat / 2) +
         Math.cos((lat1 * Math.PI) / 180) *
-          Math.cos((lat2 * Math.PI) / 180) *
-          Math.sin(dLon / 2) *
-          Math.sin(dLon / 2);
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
       const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       return R * c;
     };
@@ -2309,7 +2347,7 @@ function Checkout({
             promoBalance: Math.max(0, newPromo),
             loyaltyPoints: newLoyalty,
           }));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       // Record local order history for 2nd-time tracking
@@ -2325,17 +2363,17 @@ function Checkout({
         localStorage.setItem('jvlsd_local_orders_count', String(existingHistory.length));
         // Clear draft once ordered successfully
         localStorage.removeItem('jvlsd_checkout_draft');
-      } catch (e) {}
+      } catch (e) { }
 
       // Dual-Sided Operational Alerts: SMS + WhatsApp + Email to BOTH Booking Person and Household Master
       try {
         const orderId = res?.id || `ORD-${Date.now()}`;
         const masterContact = profile?.family_group_id
           ? {
-              name: 'Household Master',
-              phone: profile.mobile || finalMobile,
-              email: profile.email || info.email,
-            }
+            name: 'Household Master',
+            phone: profile.mobile || finalMobile,
+            email: profile.email || info.email,
+          }
           : undefined;
 
         await sendDualSidedOperationalAlert({
@@ -2351,7 +2389,7 @@ function Checkout({
           message: `Namaste! JVLSD Fresh Daily order (#${orderId.slice(-8)}) confirmed for delivery on ${deliveryDate}. Final payable: ₹${finalPayable.toFixed(2)} (${paymentMethod === 'card' ? 'incl. Card surcharge' : 'UPI 0% fee'}). Verified via WhatsApp OTP upon arrival.`,
           hasCustomerQuery: false,
         });
-      } catch (e) {}
+      } catch (e) { }
 
       setShowConfirmModal(false);
       onPlaced(res?.id || `ORD-${Date.now()}`, finalCustomerName);
@@ -2605,14 +2643,14 @@ function Checkout({
                     {!isMasterDiscountActive
                       ? 'Discount switch is currently inactive per store operator master switch.'
                       : rawSubtotal >= 500
-                      ? '✓ 20% discount unlocked for monthly first purchase ₹500 and above!'
-                      : rawSubtotal >= 100
-                      ? hasMonthFirst500Order
-                        ? smaller100OrdersMonthCount < 3
-                          ? `✓ 20% discount unlocked for ₹100+ purchase (${smaller100OrdersMonthCount}/3 used this month)!`
-                          : 'Limit reached: Maximum 3 smaller ₹100+ purchases with 20% discount allowed per month.'
-                        : 'Requires prior ₹500+ qualifying monthly purchase to unlock 20% on smaller ₹100+ purchases.'
-                      : `Add ₹${(500 - rawSubtotal).toFixed(2)} more to cart to unlock 20% discount.`}
+                        ? '✓ 20% discount unlocked for monthly first purchase ₹500 and above!'
+                        : rawSubtotal >= 100
+                          ? hasMonthFirst500Order
+                            ? smaller100OrdersMonthCount < 3
+                              ? `✓ 20% discount unlocked for ₹100+ purchase (${smaller100OrdersMonthCount}/3 used this month)!`
+                              : 'Limit reached: Maximum 3 smaller ₹100+ purchases with 20% discount allowed per month.'
+                            : 'Requires prior ₹500+ qualifying monthly purchase to unlock 20% on smaller ₹100+ purchases.'
+                          : `Add ₹${(500 - rawSubtotal).toFixed(2)} more to cart to unlock 20% discount.`}
                   </p>
                 </div>
                 <span className={`font-mono font-bold text-xs px-2.5 py-1 rounded-lg ${tieredDiscountPercent > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-ink-100 text-ink-600'}`}>
@@ -2687,11 +2725,10 @@ function Checkout({
 
             {/* Delivery Charge Line Item (Including Caution/Lien Observation Penalties) */}
             {deliveryFee > 0 && (
-              <div className={`flex items-center justify-between rounded-xl p-2.5 border text-xs ${
-                lienProfile?.is_in_lien_period
-                  ? 'bg-rose-50/90 border-rose-300 text-rose-950'
-                  : 'bg-amber-50/80 border-amber-300 text-amber-950'
-              }`}>
+              <div className={`flex items-center justify-between rounded-xl p-2.5 border text-xs ${lienProfile?.is_in_lien_period
+                ? 'bg-rose-50/90 border-rose-300 text-rose-950'
+                : 'bg-amber-50/80 border-amber-300 text-amber-950'
+                }`}>
                 <div>
                   <span className="font-bold flex items-center gap-1.5">
                     <Truck className={`h-3.5 w-3.5 ${lienProfile?.is_in_lien_period ? 'text-rose-700' : 'text-amber-700'}`} />
@@ -2780,11 +2817,10 @@ function Checkout({
             ].map((pm) => (
               <label
                 key={pm.id}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-all ${
-                  paymentMethod === pm.id
-                    ? 'border-brand-600 bg-brand-50/50 ring-1 ring-brand-500'
-                    : 'border-ink-200 hover:border-ink-300'
-                }`}
+                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-all ${paymentMethod === pm.id
+                  ? 'border-brand-600 bg-brand-50/50 ring-1 ring-brand-500'
+                  : 'border-ink-200 hover:border-ink-300'
+                  }`}
               >
                 <input
                   type="radio"
@@ -2952,22 +2988,20 @@ function Checkout({
                 <button
                   type="button"
                   onClick={() => setInfo((prev) => ({ ...prev, address_structure: 'apartment' }))}
-                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${
-                    info.address_structure === 'apartment'
-                      ? 'bg-brand-700 text-white shadow-2xs'
-                      : 'text-ink-600 hover:text-ink-900'
-                  }`}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${info.address_structure === 'apartment'
+                    ? 'bg-brand-700 text-white shadow-2xs'
+                    : 'text-ink-600 hover:text-ink-900'
+                    }`}
                 >
                   Apartment Complex
                 </button>
                 <button
                   type="button"
                   onClick={() => setInfo((prev) => ({ ...prev, address_structure: 'bungalow' }))}
-                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${
-                    info.address_structure === 'bungalow'
-                      ? 'bg-brand-700 text-white shadow-2xs'
-                      : 'text-ink-600 hover:text-ink-900'
-                  }`}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-all ${info.address_structure === 'bungalow'
+                    ? 'bg-brand-700 text-white shadow-2xs'
+                    : 'text-ink-600 hover:text-ink-900'
+                    }`}
                 >
                   Bungalow / Plot / Row House
                 </button>
@@ -3314,11 +3348,10 @@ function Checkout({
                       setAddressRequestCount((c) => c + 1);
                     }}
                     disabled={addressCounterRequested}
-                    className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
-                      addressCounterRequested
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                        : 'bg-brand-700 text-white hover:bg-brand-800 shadow-2xs'
-                    }`}
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${addressCounterRequested
+                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                      : 'bg-brand-700 text-white hover:bg-brand-800 shadow-2xs'
+                      }`}
                   >
                     {addressCounterRequested
                       ? `✓ Request Logged (${addressRequestCount}/100)`
@@ -3366,7 +3399,7 @@ function Checkout({
                   if (allowed) {
                     try {
                       localStorage.setItem('jvlsd_checkout_draft', JSON.stringify(info));
-                    } catch (err) {}
+                    } catch (err) { }
                   } else {
                     localStorage.removeItem('jvlsd_checkout_draft');
                   }
@@ -3659,9 +3692,8 @@ function OrderConfirmed({
                           aria-label={`${star} star rating for produce quality`}
                         >
                           <Star
-                            className={`h-5 w-5 ${
-                              star <= itemQuality ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
-                            }`}
+                            className={`h-5 w-5 ${star <= itemQuality ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
+                              }`}
                           />
                         </button>
                       ))}
@@ -3683,9 +3715,8 @@ function OrderConfirmed({
                           aria-label={`${star} star rating for service`}
                         >
                           <Star
-                            className={`h-5 w-5 ${
-                              star <= serviceRating ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
-                            }`}
+                            className={`h-5 w-5 ${star <= serviceRating ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
+                              }`}
                           />
                         </button>
                       ))}
@@ -3707,9 +3738,8 @@ function OrderConfirmed({
                           aria-label={`${star} star rating for punctuality`}
                         >
                           <Star
-                            className={`h-5 w-5 ${
-                              star <= punctuality ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
-                            }`}
+                            className={`h-5 w-5 ${star <= punctuality ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
+                              }`}
                           />
                         </button>
                       ))}
@@ -3731,9 +3761,8 @@ function OrderConfirmed({
                           aria-label={`${star} star rating for packaging`}
                         >
                           <Star
-                            className={`h-5 w-5 ${
-                              star <= packaging ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
-                            }`}
+                            className={`h-5 w-5 ${star <= packaging ? 'fill-gold-500 text-gold-500' : 'text-ink-200'
+                              }`}
                           />
                         </button>
                       ))}
