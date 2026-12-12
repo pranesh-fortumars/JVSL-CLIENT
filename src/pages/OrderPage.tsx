@@ -685,81 +685,100 @@ export function OrderPage() {
                         onClick={() => setPreviewProduct(null)}
                       >
                         <div
-                          className="relative max-w-lg w-full overflow-hidden rounded-3xl bg-white shadow-2xl animate-scale-in border border-ink-100"
+                          className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl animate-scale-in border border-ink-100 p-5 sm:p-8"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <button
                             type="button"
                             onClick={() => setPreviewProduct(null)}
-                            className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-ink-800 shadow-lift backdrop-blur-md transition-all hover:bg-white hover:scale-110"
+                            className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 text-ink-800 transition-all hover:bg-stone-200"
                             aria-label="Close preview"
                           >
-                            <X className="h-5 w-5" />
+                            <X className="h-4 w-4" />
                           </button>
-                          <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-ink-100">
-                            {previewProduct.image_url ? (
-                              <img
-                                src={previewProduct.image_url}
-                                alt={previewProduct.name}
-                                className="h-full w-full object-cover"
-                              />
-                            ) : (
-                              <div className="flex h-full items-center justify-center text-ink-300">
-                                <ShoppingBasket className="h-16 w-16" />
-                              </div>
-                            )}
-                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent p-4 text-white">
-                              <span className="rounded-full bg-brand-600/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                                {previewProduct.category}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="p-6 sm:p-7">
-                            <div className="flex items-start justify-between gap-3">
-                              <div>
-                                <h3 className="font-display text-2xl font-bold text-ink-950">
-                                  {previewProduct.name}
-                                </h3>
-                                <p className="mt-1 text-xs sm:text-sm text-ink-600">
-                                  Standard unit: <span className="font-semibold text-ink-900">{previewProduct.unit}</span>
-                                  {previewProduct.price ? (
-                                    <> · Base pricing: <span className="font-bold text-brand-700">₹{previewProduct.price} / {previewProduct.unit}</span></>
-                                  ) : null}
-                                </p>
-                              </div>
+
+                          <div className="grid gap-6 md:grid-cols-12 items-start">
+                            {/* Left: Large Clean Product Photo */}
+                            <div className="md:col-span-6 rounded-2xl bg-[#f8faf9] border border-ink-100 overflow-hidden aspect-square flex items-center justify-center">
+                              {previewProduct.image_url ? (
+                                <img
+                                  src={previewProduct.image_url}
+                                  alt={previewProduct.name}
+                                  className="h-full w-full object-cover"
+                                />
+                              ) : (
+                                <ShoppingBasket className="h-16 w-16 text-ink-300" />
+                              )}
                             </div>
 
-                            {/* Quick Add To Cart from Preview Modal */}
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-5">
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs font-semibold text-ink-600">In your basket:</span>
-                                <span className="font-bold text-brand-800 bg-brand-50 px-2.5 py-1 rounded-lg text-sm">
-                                  {cart[previewProduct.id] ?? 0} {previewProduct.unit}
-                                </span>
+                            {/* Right: Title, Price, Badges, Add to Basket & Accordions */}
+                            <div className="md:col-span-6 space-y-4">
+                              <div>
+                                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-ink-950">
+                                  {previewProduct.name}{' '}
+                                  <span className="text-sm font-medium text-ink-500">{previewProduct.unit}</span>
+                                </h3>
+                                <p className="mt-1 font-display text-2xl font-extrabold text-[#064E35]">
+                                  ₹{previewProduct.price ?? 0}
+                                </p>
                               </div>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => stepQty(previewProduct.id, -1, previewProduct.unit)}
-                                  disabled={(cart[previewProduct.id] ?? 0) <= 0}
-                                  className="h-9 w-9 rounded-xl border border-ink-200 bg-ink-50 text-ink-700 font-bold hover:bg-ink-100 disabled:opacity-40"
-                                >
-                                  -
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => stepQty(previewProduct.id, 1, previewProduct.unit)}
-                                  className="h-9 px-4 rounded-xl bg-brand-700 text-white font-bold hover:bg-brand-800 shadow-soft text-xs sm:text-sm flex items-center gap-1.5"
-                                >
-                                  <Plus className="h-4 w-4" /> Add
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setPreviewProduct(null)}
-                                  className="btn-outline px-4 py-2 text-xs sm:text-sm"
-                                >
-                                  Close
-                                </button>
+
+                              <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink-700">
+                                <span className="rounded-full border border-ink-200 px-3 py-1">Farm Fresh</span>
+                                <span className="rounded-full border border-ink-200 px-3 py-1">Zero-Plastic Pack</span>
+                                <span className="rounded-full border border-ink-200 px-3 py-1">No Frozen Stock</span>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  stepQty(previewProduct.id, 1, previewProduct.unit);
+                                  setPreviewProduct(null);
+                                }}
+                                className="w-full rounded-full bg-[#064E35] py-3 text-sm font-bold text-white hover:bg-[#043b28] transition-colors shadow-soft"
+                              >
+                                Add to Basket ({cart[previewProduct.id] ?? 0} in cart)
+                              </button>
+
+                              <div className="divide-y divide-ink-100 border-t border-ink-100 pt-2 text-xs">
+                                <details open className="py-2.5 group">
+                                  <summary className="flex cursor-pointer items-center justify-between font-bold text-ink-900">
+                                    <span>Details</span>
+                                    <span className="text-ink-400">▾</span>
+                                  </summary>
+                                  <p className="mt-2 text-ink-600 leading-relaxed">
+                                    Category: <strong className="capitalize">{previewProduct.category}</strong> · Unit: <strong>{previewProduct.unit}</strong>. Sourced fresh daily from verified farms &amp; official Amul stock.
+                                  </p>
+                                </details>
+                                <details className="py-2.5 group">
+                                  <summary className="flex cursor-pointer items-center justify-between font-bold text-ink-900">
+                                    <span>Sustainability &amp; Packaging</span>
+                                    <span className="text-ink-400">▾</span>
+                                  </summary>
+                                  <p className="mt-2 text-ink-600 leading-relaxed">
+                                    Packed in 100% zero-plastic breathable eco bags &amp; biodegradable compostable containers.
+                                  </p>
+                                </details>
+                                <details className="py-2.5 group">
+                                  <summary className="flex cursor-pointer items-center justify-between font-bold text-ink-900">
+                                    <span>Storage &amp; Care</span>
+                                    <span className="text-ink-400">▾</span>
+                                  </summary>
+                                  <p className="mt-2 text-ink-600 leading-relaxed">
+                                    {previewProduct.category === 'milk'
+                                      ? 'Keep refrigerated at 2–4°C immediately upon morning delivery.'
+                                      : 'Store in a cool, dry place or breathable crisper drawer.'}
+                                  </p>
+                                </details>
+                                <details className="py-2.5 group">
+                                  <summary className="flex cursor-pointer items-center justify-between font-bold text-ink-900">
+                                    <span>Delivery Information</span>
+                                    <span className="text-ink-400">▾</span>
+                                  </summary>
+                                  <p className="mt-2 text-ink-600 leading-relaxed">
+                                    Morning Harvest (Next-Day 8:00–9:00 AM) or Express Same-Day dispatch within 3 km.
+                                  </p>
+                                </details>
                               </div>
                             </div>
                           </div>
