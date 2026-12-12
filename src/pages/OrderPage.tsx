@@ -481,6 +481,15 @@ export function OrderPage() {
                     {/* Milkbasket Style Visual Category Explorer */}
                     <div className="mt-6">
                       <MilkbasketCategoryExplorer
+                        selectedClusterId={
+                          categoryFilter === 'milk'
+                            ? 'dairy-breakfast'
+                            : categoryFilter === 'vegetable'
+                            ? 'fresh-vegetables'
+                            : categoryFilter === 'fruit'
+                            ? 'fresh-fruits'
+                            : undefined
+                        }
                         onSelectCategory={(clusterId: string, subId?: string) => {
                           const SUB_KEYWORD_MAP: Record<string, string> = {
                             'cow-milk': 'cow',
@@ -1361,7 +1370,7 @@ function CategoryGroup({
       <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink-950">
         <Icon className="h-5 w-5 text-brand-600" /> {title}
       </h2>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => {
           const selectable = isSelectable(p);
           const qty = cart[p.id] ?? 0;

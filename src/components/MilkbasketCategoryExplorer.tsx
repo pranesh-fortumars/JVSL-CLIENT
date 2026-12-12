@@ -25,16 +25,19 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 export interface MilkbasketCategoryExplorerProps {
   onSelectCategory?: (clusterId: string, subId?: string) => void;
+  selectedClusterId?: string;
   className?: string;
 }
 
 export function MilkbasketCategoryExplorer({
   onSelectCategory,
+  selectedClusterId: controlledClusterId,
   className = '',
 }: MilkbasketCategoryExplorerProps = {}) {
-  const [selectedClusterId, setSelectedClusterId] = useState<string>(
+  const [internalClusterId, setInternalClusterId] = useState<string>(
     MILKBASKET_TAXONOMY[0].id
   );
+  const selectedClusterId = controlledClusterId || internalClusterId;
 
   const activeCluster =
     MILKBASKET_TAXONOMY.find((c: CategoryCluster) => c.id === selectedClusterId) ||
@@ -43,7 +46,7 @@ export function MilkbasketCategoryExplorer({
   const IconComp = ICON_MAP[activeCluster.iconName] || ShoppingBag;
 
   const handleClusterClick = (clusterId: string) => {
-    setSelectedClusterId(clusterId);
+    setInternalClusterId(clusterId);
     if (onSelectCategory) {
       onSelectCategory(clusterId);
     }
