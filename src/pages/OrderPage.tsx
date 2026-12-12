@@ -320,7 +320,7 @@ export function OrderPage() {
                     <ModeToggle mode={mode} onChange={setMode} />
 
                     {/* Quick Search & Filter Controls */}
-                    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="sticky top-[4.5rem] z-30 mt-5 flex flex-col gap-3 rounded-2xl border border-[#064E35]/10 bg-[#FFF9F0]/95 p-3 backdrop-blur-md shadow-soft sm:flex-row sm:items-center sm:justify-between">
                       <div className="relative flex-1 max-w-sm">
                         <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
                         <input
@@ -377,7 +377,7 @@ export function OrderPage() {
                           ↻ Repeat Last Basket
                         </button>
                         <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 border border-amber-200 shrink-0">
-                          Budget: ₹{Math.round(cartItems.reduce((s, i) => s + i.price * i.quantity, 0))} / ₹5,000
+                          Budget: ₹{Math.round(cartItems.reduce((s, i) => s + (i.price ?? 0) * i.quantity, 0))} / ₹5,000
                         </span>
                       </div>
                     </div>
@@ -660,7 +660,10 @@ export function OrderPage() {
                             <span className="font-extrabold">{cartItems.length} {cartItems.length === 1 ? 'Item' : 'Items'}</span>
                             <span className="mx-2 text-emerald-300">·</span>
                             <span className="font-bold text-gold-300">
-                              ₹{Math.round(cartItems.reduce((s, i) => s + i.price * i.quantity, 0))}
+                              ₹{Math.round(cartItems.reduce((s, i) => s + (i.price ?? 0) * i.quantity, 0))}
+                            </span>
+                            <span className="hidden sm:inline ml-2 text-[11px] text-emerald-200">
+                              ({mode === 'next_day' ? 'Morning Harvest' : 'Express Stock'})
                             </span>
                           </div>
                           <button
@@ -668,7 +671,7 @@ export function OrderPage() {
                             onClick={() => {
                               document.getElementById('checkout-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                             }}
-                            className="rounded-full bg-gold-400 px-4 py-1.5 text-xs font-extrabold text-ink-950 hover:bg-gold-300 transition-colors"
+                            className="rounded-full bg-gold-400 px-4 py-1.5 text-xs font-extrabold text-ink-950 hover:bg-gold-300 transition-colors shrink-0"
                           >
                             Proceed to Checkout →
                           </button>

@@ -84,7 +84,7 @@ export function MilkbasketCategoryExplorer({
       </div>
 
       {/* Primary Category Clusters */}
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-6 flex gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-4 sm:overflow-visible sm:pb-0">
         {MILKBASKET_TAXONOMY.map((cluster: CategoryCluster) => {
           const ClusterIcon = ICON_MAP[cluster.iconName] || ShoppingBag;
           const isSelected = cluster.id === activeCluster.id;
@@ -93,14 +93,14 @@ export function MilkbasketCategoryExplorer({
               key={cluster.id}
               type="button"
               onClick={() => handleClusterClick(cluster.id)}
-              className={`rounded-2xl p-4 text-left transition-all border ${
+              className={`min-w-[200px] sm:min-w-0 shrink-0 rounded-2xl p-4 text-left transition-all border ${
                 isSelected
-                  ? 'border-brand-600 bg-brand-50/70 text-brand-950 shadow-soft ring-2 ring-brand-300'
-                  : 'border-ink-100 bg-white text-ink-800 hover:border-brand-200 hover:bg-ink-50/60'
+                  ? 'border-[#064E35] bg-[#EAF5E9]/70 text-[#064E35] shadow-soft ring-2 ring-[#064E35]/20'
+                  : 'border-ink-100 bg-[#FFF9F0]/60 text-ink-800 hover:border-[#064E35]/40 hover:bg-white'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-[#f8faf9] border border-ink-100/80 overflow-hidden p-1.5 flex items-center justify-center shadow-2xs">
+                <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl bg-white border border-ink-100/80 overflow-hidden p-1.5 flex items-center justify-center shadow-2xs">
                   <img
                     src={cluster.image}
                     alt={cluster.name}
@@ -111,8 +111,8 @@ export function MilkbasketCategoryExplorer({
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors ${
                     isSelected
-                      ? 'bg-brand-600 text-white'
-                      : 'bg-ink-100 text-ink-600'
+                      ? 'bg-[#064E35] text-white'
+                      : 'bg-white text-ink-600 border border-ink-100'
                   }`}
                 >
                   <ClusterIcon className="h-4 w-4" />
