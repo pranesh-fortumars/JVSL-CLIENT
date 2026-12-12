@@ -5,9 +5,9 @@ import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 export function Footer() {
   return (
-    <footer className="bg-ink-950 text-ink-200">
+    <footer className="bg-[#064E35] text-[#EAF5E9]">
       {/* Top Banner: Sustainability and Franchisee Clarity */}
-      <div className="border-b border-white/10 bg-gradient-to-r from-emerald-950 via-forest-950 to-ink-950 py-4 px-4">
+      <div className="border-b border-white/10 bg-[#043b28] py-4 px-4">
         <div className="container-page flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-emerald-300 font-semibold text-center md:text-left">
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">

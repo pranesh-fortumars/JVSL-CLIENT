@@ -57,7 +57,7 @@ export function FreshDailyPage() {
   return (
     <div className="pt-4">
       {/* Hero Showcase Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0a2719] via-[#103825] to-[#06170f] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#064E35] via-[#0b3d28] to-[#042b1d] text-white">
         <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-gold-400/20 blur-3xl pointer-events-none" aria-hidden />
         <div className="absolute left-1/4 -bottom-24 h-80 w-80 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" aria-hidden />
         

@@ -7,18 +7,36 @@
 @layer base {
   :root {
     --header-h: 4.5rem;
+    --jvlsd-forest: #064E35;
+    --jvlsd-green: #218C45;
+    --jvlsd-leaf: #64B747;
+    --jvlsd-mint: #EAF5E9;
+    --jvlsd-cream: #FFF9F0;
+    --jvlsd-peach: #FFF0EB;
+    --jvlsd-ink: #173D30;
+    --jvlsd-muted: #56645D;
   }
   html {
+    font-size: 17px;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-[#faf9f6] text-ink-900 font-sans antialiased overflow-x-hidden;
+    @apply bg-[#FFF9F0] text-[#0F2920] font-sans antialiased overflow-x-hidden;
     font-feature-settings: 'ss01', 'cv01';
   }
+  section {
+    @apply py-10 sm:py-12;
+  }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight text-ink-950;
+    @apply font-display tracking-tight text-[#0A1F18];
+  }
+  .text-ink-500 {
+    color: #3f4a45;
+  }
+  .text-ink-600 {
+    color: #2c3732;
   }
   ::selection {
     @apply bg-brand-200 text-brand-950;

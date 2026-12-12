@@ -91,7 +91,7 @@ export function AboutPage() {
       </section>
 
       {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-white border-y border-ink-100">
+      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
         <div className="container-page space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="eyebrow">Why We Are Here</span>
@@ -162,7 +162,7 @@ export function AboutPage() {
       </section>
 
       {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-white border-y border-ink-100">
+      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
         <div className="container-page space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="eyebrow">Why We Are Here</span>
@@ -234,7 +234,7 @@ export function AboutPage() {
       </section>
 
       {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-white border-y border-ink-100">
+      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
         <div className="container-page space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="eyebrow">Why We Are Here</span>
@@ -299,7 +299,7 @@ export function AboutPage() {
       </section>
 
       {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-white border-y border-ink-100">
+      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
         <div className="container-page space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="eyebrow">Why We Are Here</span>
@@ -357,7 +357,7 @@ export function AboutPage() {
       </section>
 
       {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-white border-y border-ink-100">
+      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
         <div className="container-page space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="eyebrow">Why We Are Here</span>

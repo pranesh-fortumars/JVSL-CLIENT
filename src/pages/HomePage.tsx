@@ -158,7 +158,7 @@ export function HomePage() {
       </section>
 
       {/* Choose What Suits Your Family (Reference Design) */}
-      <section className="py-10 bg-stone-50/70 border-t border-ink-100">
+      <section className="py-10 bg-[#EAF5E9]/40 border-t border-[#064E35]/10">
         <div className="container-page">
           <div className="text-center max-w-2xl mx-auto mb-6">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950">

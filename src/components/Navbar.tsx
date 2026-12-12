@@ -49,12 +49,12 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-ink-100 shadow-soft'
-          : 'bg-white/80 backdrop-blur-sm'
+          ? 'bg-[#FFF9F0]/95 backdrop-blur-md border-b border-[#064E35]/10 shadow-soft'
+          : 'bg-[#FFF9F0]/90 backdrop-blur-sm border-b border-[#064E35]/5'
       }`}
     >
       {/* Top Statement Bar: Sustainability & Franchisee Clarification */}
-      <div className="bg-emerald-900 text-gold-200 text-[11px] sm:text-xs py-1 px-3 border-b border-gold-400/20">
+      <div className="bg-[#064E35] text-gold-200 text-[11px] sm:text-xs py-1 px-3 border-b border-gold-400/20">
         <div className="container-page flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-0.5">
           <div className="flex items-center gap-1.5 text-emerald-100 font-medium">
             <span className="text-emerald-300 font-bold">🌱 Eco-Friendly Packaging:</span>
