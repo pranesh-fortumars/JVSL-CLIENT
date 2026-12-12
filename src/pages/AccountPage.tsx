@@ -238,32 +238,36 @@ export function AccountPage() {
   const displayName = profile?.full_name || user.email || 'there';
 
   return (
-    <section className="bg-brand-50/50 pb-24 pt-[calc(var(--header-h)+5rem)]">
+    <section className="bg-[#FFF9F0] pb-20 pt-6">
       <div className="container-page">
-        {/* Header with User Info & Sign Out */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        {/* Premium Customer Welcome Card */}
+        <div className="rounded-3xl bg-gradient-to-r from-[#064E35] via-[#0b3d28] to-[#042b1d] p-6 sm:p-8 text-white shadow-lift border border-gold-400/25 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="eyebrow">Customer Hub &amp; Family Dashboard</p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-300 border border-gold-400/30">
+                Customer Hub &amp; Family Dashboard
+              </span>
               {(profile?.role === 'admin' || profile?.role === 'superadmin') && (
                 <button
                   type="button"
                   onClick={() => navigate(PATHS.admin)}
-                  className="rounded-full bg-gold-500/20 px-3 py-0.5 text-xs font-bold text-gold-800 border border-gold-300 hover:bg-gold-500/30 transition-colors"
+                  className="rounded-full bg-gold-400 px-3 py-1 text-xs font-extrabold text-ink-950 hover:bg-gold-300 transition-colors"
                 >
                   Go to Admin Dashboard →
                 </button>
               )}
               {vendorData && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-0.5 text-xs font-bold text-brand-900 border border-brand-200">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-emerald-100 border border-white/20">
                   Registered Cart Vendor ({vendorData.vendor_trade_name})
                 </span>
               )}
             </div>
-            <h1 className="section-title mt-3 uppercase tracking-wide">Hello, {displayName}</h1>
-            <p className="mt-2 text-ink-600 font-mono text-sm">{user.email}</p>
+            <h1 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold !text-white">
+              Hello, {displayName}
+            </h1>
+            <p className="mt-1 text-emerald-100/90 font-sans text-sm">{user.email}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 self-start">
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
             {/* Vendor Mode / Customer Mode Toggle */}
             {vendorData ? (
               <div className="flex items-center rounded-2xl border border-brand-300 bg-white p-1 shadow-2xs">
