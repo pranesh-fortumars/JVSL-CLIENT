@@ -477,66 +477,6 @@ export function OrderPage() {
                     </div>
 
                     {/* Milkbasket Style Visual Category Explorer */}
-                    <div className="mt-6">
-                      <MilkbasketCategoryExplorer
-                        selectedClusterId={
-                          categoryFilter === 'milk'
-                            ? 'dairy-breakfast'
-                            : categoryFilter === 'vegetable'
-                              ? 'fresh-vegetables'
-                              : categoryFilter === 'fruit'
-                                ? 'fresh-fruits'
-                                : undefined
-                        }
-                        onSelectCategory={(clusterId: string, subId?: string) => {
-                          const SUB_KEYWORD_MAP: Record<string, string> = {
-                            'cow-milk': 'cow',
-                            'buffalo-milk': 'buffalo',
-                            'curd-chaas': '',
-                            'paneer-ghee': '',
-                            'daily-veggies': '',
-                            'green-leaves': 'spinach',
-                            'gourds-beans': '',
-                            'exotic-salad': '',
-                            'precut-recipe': '',
-                            'bananas': 'banana',
-                            'apples-citrus': 'apple',
-                            'papaya-melons': 'papaya',
-                            'pomegranate-exotic': 'pomegranate',
-                            'combo-baskets': '',
-                          };
-
-                          if (subId) {
-                            setSearchQuery(SUB_KEYWORD_MAP[subId] ?? '');
-                          } else {
-                            setSearchQuery('');
-                          }
-
-                          if (clusterId === 'dairy-breakfast') {
-                            setCategoryFilter('milk');
-                          } else if (clusterId === 'fresh-vegetables') {
-                            setCategoryFilter('vegetable');
-                          } else if (clusterId === 'fresh-fruits') {
-                            setCategoryFilter('fruit');
-                          } else {
-                            setCategoryFilter('all');
-                          }
-
-                          if (subId) {
-                            setTimeout(() => {
-                              document.getElementById('order-catalog-section')?.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start',
-                              });
-                            }, 80);
-                          }
-                        }}
-                      />
-                    </div>
-
-                    {/* Zonal Cuisine Cut-Veg + Recipe-Based Common Basket Builder (Deferred until Admin toggle) */}
-                    {false && <RecipeBasketBuilder />}
-
                     {/* Compact Collapsible Policy & Packaging Accordion (Non-intrusive) */}
                     <details className="mt-5 rounded-2xl border border-emerald-200 bg-white/90 p-3.5 shadow-2xs group">
                       <summary className="flex cursor-pointer items-center justify-between text-xs sm:text-sm font-bold text-emerald-950 select-none">
@@ -614,8 +554,8 @@ export function OrderPage() {
                       </div>
                     </details>
 
-                    {/* Products: Left Aisle Sidebar (Desktop) + 3-Column Product Grid */}
-                    <div id="order-catalog-section" className="mt-8 scroll-mt-36 grid gap-6 lg:grid-cols-12 items-start">
+                    {/* Products: Left Aisle Sidebar (Desktop) + 3-Column Product Grid on Clean White */}
+                    <div id="order-catalog-section" className="mt-6 scroll-mt-36 grid gap-6 lg:grid-cols-12 items-start rounded-3xl bg-white p-4 sm:p-6 border border-ink-100 shadow-2xs">
                       {/* Left Filter Sidebar (Misfits Market / FarmPure Box style) */}
                       <aside className="hidden lg:block lg:col-span-3 sticky top-36 rounded-2xl border border-[#064E35]/15 bg-[#FFF9F0] p-4 space-y-5 shadow-2xs">
                         <div>
