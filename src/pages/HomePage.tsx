@@ -45,6 +45,48 @@ export function HomePage() {
 
   return (
     <div>
+      {/* Top Lifestyle Family Kitchen Banner (Full-Page Blended Banner) */}
+      <section className="relative min-h-[88vh] flex items-center overflow-hidden border-b border-[#064E35]/10 bg-[#FFF9F0]">
+        {/* Full-bleed background image blended smoothly into warm cream */}
+        <div
+          className="absolute inset-0 bg-cover bg-right lg:bg-center"
+          style={{ backgroundImage: "url('/jvlsd-family-kitchen-banner.jpg')" }}
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#FFF9F0] via-[#FFF9F0]/92 to-[#FFF9F0]/15 lg:to-transparent"
+          aria-hidden
+        />
+
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
+          <div className="max-w-2xl space-y-5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E9]/95 px-3.5 py-1.5 text-xs font-bold text-[#064E35] border border-[#064E35]/20 shadow-2xs">
+              JVLSD-FD · Fresh Daily Direct · Franchisee of Shakhwala.com
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#064E35] leading-[1.06]">
+              More Than Groceries,
+              <span className="block text-[#218C45]">A Healthier, Happier Tomorrow</span>
+            </h2>
+            <p className="text-base sm:text-lg text-[#0F2920] font-medium leading-relaxed">
+              Because every home deserves a planned kitchen—farm-fresh vegetables, seasonal fruits &amp; official Amul dairy delivered to your doorstep with care, convenience, and trust.
+            </p>
+            <p className="text-sm text-[#2c3732] leading-relaxed">
+              Operated by <strong>Jagatpati Vigneshwara LSD LLP</strong> across Gurukul Road, Memnagar, Vastrapur &amp; Thaltej in Ahmedabad—eliminating daily market stress, fridge overload, and single-use plastic.
+            </p>
+            <div className="flex flex-wrap gap-2.5 text-xs font-bold text-[#064E35] pt-1">
+              <span className="rounded-full bg-white/95 px-3.5 py-1.5 border border-[#064E35]/20 shadow-2xs">✓ Fresh Produce</span>
+              <span className="rounded-full bg-white/95 px-3.5 py-1.5 border border-[#064E35]/20 shadow-2xs">✓ Healthy Families</span>
+              <span className="rounded-full bg-white/95 px-3.5 py-1.5 border border-[#064E35]/20 shadow-2xs">✓ Stronger Communities</span>
+            </div>
+            <div className="pt-2">
+              <span className="inline-block rounded-full bg-[#064E35] px-5 py-2 text-xs font-bold tracking-wide text-white shadow-soft">
+                For Every Home Chef, Every Day
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Hero */}
       <section className="relative overflow-hidden pt-6 pb-20 sm:pb-28">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/80 via-white to-white" />
