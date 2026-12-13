@@ -556,6 +556,31 @@ export function OrderPage() {
 
                     {/* Products: Left Aisle Sidebar (Desktop) + 3-Column Product Grid on Clean White */}
                     <div id="order-catalog-section" className="mt-6 scroll-mt-36 grid gap-6 lg:grid-cols-12 items-start rounded-3xl bg-white p-4 sm:p-6 border border-ink-100 shadow-2xs">
+                      {/* Mobile Horizontal Aisle Filter Bar (visible on < lg) */}
+                      <div className="lg:hidden col-span-full flex items-center gap-2 overflow-x-auto pb-2 border-b border-ink-100">
+                        {(
+                          [
+                            { id: 'all', label: 'All Items' },
+                            { id: 'vegetable', label: 'Vegetables' },
+                            { id: 'fruit', label: 'Fruits' },
+                            { id: 'milk', label: 'Amul Dairy & Milk' },
+                          ] as const
+                        ).map((aisle) => (
+                          <button
+                            key={aisle.id}
+                            type="button"
+                            onClick={() => setCategoryFilter(aisle.id)}
+                            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
+                              categoryFilter === aisle.id
+                                ? 'bg-[#064E35] text-white shadow-2xs'
+                                : 'bg-stone-100 text-ink-700 hover:bg-stone-200'
+                            }`}
+                          >
+                            {aisle.label}
+                          </button>
+                        ))}
+                      </div>
+
                       {/* Left Filter Sidebar (Misfits Market / FarmPure Box style) */}
                       <aside className="hidden lg:block lg:col-span-3 sticky top-36 rounded-2xl border border-[#064E35]/15 bg-[#FFF9F0] p-4 space-y-5 shadow-2xs">
                         <div>
@@ -1373,7 +1398,7 @@ function CategoryGroup({
       <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink-950">
         <Icon className="h-5 w-5 text-brand-600" /> {title}
       </h2>
-      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {products.map((p) => {
           const selectable = isSelectable(p);
           const qty = cart[p.id] ?? 0;
