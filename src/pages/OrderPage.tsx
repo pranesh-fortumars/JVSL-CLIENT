@@ -724,7 +724,7 @@ export function OrderPage() {
 
                           <div className="grid gap-6 md:grid-cols-12 items-start">
                             {/* Left: Large Clean Product Photo */}
-                            <div className="md:col-span-6 rounded-2xl bg-[#f8faf9] border border-ink-100 overflow-hidden aspect-square flex items-center justify-center">
+                            <div className="md:col-span-6 rounded-2xl bg-[#f8faf9] border border-ink-100 overflow-hidden h-44 sm:h-56 md:h-auto md:aspect-square flex items-center justify-center">
                               {previewProduct.image_url ? (
                                 <img
                                   src={previewProduct.image_url}
