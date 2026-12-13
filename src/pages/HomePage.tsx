@@ -245,15 +245,18 @@ export function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { step: '1', title: 'Tell us your needs', desc: 'Take a 2-minute survey for your family’s preferences.' },
-              { step: '2', title: 'We plan & source', desc: 'We procure fresh produce as per neighbourhood demand.' },
-              { step: '3', title: 'We deliver', desc: 'Next-day morning 8–9 AM or same-day express to your doorstep.' },
-              { step: '4', title: 'You enjoy', desc: 'A stress-free, well-planned kitchen with zero-plastic packs.' },
+              { step: '1', icon: '📋', title: 'Tell us your needs', desc: 'Take a 2-minute survey for your family’s preferences.' },
+              { step: '2', icon: '🌱', title: 'We plan & source', desc: 'We procure fresh produce as per neighbourhood demand.' },
+              { step: '3', icon: '🚚', title: 'We deliver', desc: 'Next-day morning 8–9 AM or same-day express to your doorstep.' },
+              { step: '4', icon: '✨', title: 'You enjoy', desc: 'A stress-free, well-planned kitchen with zero-plastic packs.' },
             ].map((item) => (
-              <div key={item.step} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 text-center shadow-2xs">
-                <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-emerald-800 text-white font-display text-sm font-extrabold">
-                  {item.step}
-                </span>
+              <div key={item.step} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 text-center shadow-2xs hover:border-emerald-300 transition-all">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF5E9] text-xl border border-[#064E35]/15 relative">
+                  <span>{item.icon}</span>
+                  <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#064E35] text-white font-display text-[10px] font-extrabold">
+                    {item.step}
+                  </span>
+                </div>
                 <h3 className="mt-3 font-display text-base font-bold text-ink-950">{item.title}</h3>
                 <p className="mt-1 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
               </div>

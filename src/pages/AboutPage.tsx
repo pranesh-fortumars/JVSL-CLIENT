@@ -104,12 +104,15 @@ export function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
+                  {item.icon}
+                </span>
                 <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
                 <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
               </div>
@@ -175,12 +178,15 @@ export function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
+                  {item.icon}
+                </span>
                 <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
                 <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
               </div>
@@ -247,12 +253,15 @@ export function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
+                  {item.icon}
+                </span>
                 <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
                 <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
               </div>
@@ -312,12 +321,15 @@ export function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
+                  {item.icon}
+                </span>
                 <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
                 <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
               </div>
@@ -370,12 +382,15 @@ export function AboutPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
+              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
+              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
+              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-stone-50/70 p-5 shadow-2xs">
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
+                  {item.icon}
+                </span>
                 <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
                 <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
               </div>
