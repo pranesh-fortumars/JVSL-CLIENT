@@ -83,6 +83,21 @@ export function SurveyPage() {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
 
+  // Additive 12-Section Survey State (all optional)
+  const [householdProfile, setHouseholdProfile] = useState({ adults: 2, children: 0, teens: 0, elders: 0 });
+  const [lifestyles, setLifestyles] = useState<string[]>(['Vegetarian']);
+  const [specialDiets, setSpecialDiets] = useState<string[]>([]);
+  const [dietOtherText, setDietOtherText] = useState('');
+  const [kitchenChallenges, setKitchenChallenges] = useState<string[]>([]);
+  const [challengeOtherText, setChallengeOtherText] = useState('');
+  const [recipeInterests, setRecipeInterests] = useState<string[]>([]);
+  const [packSizePref, setPackSizePref] = useState('500g');
+  const [servingSizePref, setServingSizePref] = useState('Regular');
+  const [morningSlotPref, setMorningSlotPref] = useState('7:00 AM – 8:00 AM');
+  const [doorstepDropPref, setDoorstepDropPref] = useState('Silent bag drop – No bell');
+  const [subscriptionPref, setSubscriptionPref] = useState('One-time orders');
+  const [monthlyBudget, setMonthlyBudget] = useState<number>(5000);
+
   useEffect(() => {
     let active = true;
     (async () => {
@@ -207,6 +222,21 @@ export function SurveyPage() {
         recipe_pack_preference: info.recipe_pack_option !== 'No preference' ? info.recipe_pack_option : undefined,
         selections: items,
         notes: info.notes.trim() || undefined,
+        household_profile: householdProfile,
+        dietary_preferences: {
+          lifestyles,
+          special_diets: specialDiets,
+          other_text: dietOtherText.trim() || undefined,
+        },
+        kitchen_challenges: {
+          challenges: kitchenChallenges,
+          other_text: challengeOtherText.trim() || undefined,
+        },
+        recipe_interests: recipeInterests,
+        pack_preferences: { pack_size: packSizePref, serving_size: servingSizePref },
+        delivery_preferences: { morning_slot: morningSlotPref, doorstep_drop: doorstepDropPref },
+        subscription_preference: subscriptionPref,
+        monthly_kitchen_budget: monthlyBudget,
       });
       setStatus('success');
       setInfo(EMPTY);
@@ -542,6 +572,251 @@ export function SurveyPage() {
                   />
                 </Field>
               </Section>
+
+              {/* Additive 12-Section Household Kitchen Preferences (All Optional) */}
+              <div className="space-y-6 rounded-3xl border border-[#064E35]/15 bg-[#FFF9F0] p-5 sm:p-7">
+                <div className="border-b border-[#064E35]/10 pb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E9] px-3 py-1 text-xs font-bold text-[#064E35]">
+                    12-Section Kitchen Profile (Optional Enhancements)
+                  </span>
+                  <h3 className="mt-2 font-display text-lg font-extrabold text-[#064E35]">
+                    Household Composition, Lifestyle, Challenges &amp; Budget
+                  </h3>
+                </div>
+
+                {/* Section 1: Household Composition */}
+                <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">1. Household Composition (Optional)</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {(
+                      [
+                        { key: 'adults', label: 'Adults' },
+                        { key: 'children', label: 'Children (3–12 yrs)' },
+                        { key: 'teens', label: 'Teenagers (13–18 yrs)' },
+                        { key: 'elders', label: 'Elders (60+ yrs)' },
+                      ] as const
+                    ).map((grp) => (
+                      <div key={grp.key} className="rounded-xl bg-stone-50 p-3 border border-ink-100 text-center">
+                        <p className="text-[11px] font-bold text-ink-700">{grp.label}</p>
+                        <div className="mt-2 flex items-center justify-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setHouseholdProfile((p) => ({ ...p, [grp.key]: Math.max(0, p[grp.key] - 1) }))}
+                            className="h-7 w-7 rounded-lg bg-white border border-ink-200 font-bold text-ink-700"
+                          >
+                            -
+                          </button>
+                          <span className="w-6 text-sm font-extrabold text-[#064E35]">{householdProfile[grp.key]}</span>
+                          <button
+                            type="button"
+                            onClick={() => setHouseholdProfile((p) => ({ ...p, [grp.key]: p[grp.key] + 1 }))}
+                            className="h-7 w-7 rounded-lg bg-white border border-ink-200 font-bold text-ink-700"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Section 2: Kitchen Lifestyle & Special Food Preferences */}
+                <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">2. Kitchen Lifestyle &amp; Food Preferences</p>
+                  <div className="flex flex-wrap gap-2">
+                    {['Vegetarian', 'Jain', 'Vegan', 'Eggetarian', 'Non-Vegetarian', 'Mixed household'].map((opt) => {
+                      const active = lifestyles.includes(opt);
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setLifestyles((prev) => (active ? prev.filter((x) => x !== opt) : [...prev, opt]))}
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition-all ${
+                            active ? 'bg-[#064E35] text-white border-[#064E35]' : 'bg-stone-50 text-ink-700 border-ink-200'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}{opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-[11px] font-bold text-ink-600 pt-1">Special Food Preferences:</p>
+                  <div className="flex flex-wrap gap-2">
+                    {['Diabetic-friendly', 'Low salt', 'Low oil', 'High protein', 'Other'].map((sp) => {
+                      const active = specialDiets.includes(sp);
+                      return (
+                        <button
+                          key={sp}
+                          type="button"
+                          onClick={() => setSpecialDiets((prev) => (active ? prev.filter((x) => x !== sp) : [...prev, sp]))}
+                          className={`rounded-full px-3 py-1 text-[11px] font-bold border transition-all ${
+                            active ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-ink-700 border-ink-200'
+                          }`}
+                        >
+                          {sp}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {specialDiets.includes('Other') && (
+                    <input
+                      type="text"
+                      value={dietOtherText}
+                      onChange={(e) => setDietOtherText(e.target.value)}
+                      placeholder="Please specify other food preference..."
+                      className="input w-full text-xs mt-2"
+                    />
+                  )}
+                </div>
+
+                {/* Section 3: Key Kitchen Challenges */}
+                <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                    3. What are the main challenges you face in managing your household kitchen?
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {[
+                      'Running out of milk or daily essentials',
+                      'Last-minute vegetable shortages',
+                      'Not enough time to wash and cut vegetables',
+                      'Refrigerator overload and food spoilage',
+                      'Difficulty planning grocery purchases',
+                      'Unexpected guests',
+                      'Elderly meal planning',
+                      'Festival and special-occasion planning',
+                      'Other',
+                    ].map((ch) => {
+                      const active = kitchenChallenges.includes(ch);
+                      return (
+                        <button
+                          key={ch}
+                          type="button"
+                          onClick={() => setKitchenChallenges((prev) => (active ? prev.filter((x) => x !== ch) : [...prev, ch]))}
+                          className={`rounded-xl px-3 py-2 text-left text-xs font-semibold border transition-all ${
+                            active ? 'bg-[#EAF5E9] text-[#064E35] border-[#064E35]' : 'bg-stone-50 text-ink-700 border-ink-100'
+                          }`}
+                        >
+                          {active ? '☑ ' : '☐ '}{ch}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {kitchenChallenges.includes('Other') && (
+                    <input
+                      type="text"
+                      value={challengeOtherText}
+                      onChange={(e) => setChallengeOtherText(e.target.value)}
+                      placeholder="Please specify other kitchen challenge..."
+                      className="input w-full text-xs mt-2"
+                    />
+                  )}
+                </div>
+
+                {/* Section 8 & 9: Cuisine Interests + Pack & Serving Preferences */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-2.5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">8. Recipe &amp; Cuisine Interests</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Gujarati', 'Kathiyawadi', 'Punjabi', 'North Indian', 'South Indian', 'Jain cuisine'].map((cui) => {
+                        const active = recipeInterests.includes(cui);
+                        return (
+                          <button
+                            key={cui}
+                            type="button"
+                            onClick={() => setRecipeInterests((prev) => (active ? prev.filter((x) => x !== cui) : [...prev, cui]))}
+                            className={`rounded-full px-3 py-1 text-xs font-bold border ${
+                              active ? 'bg-[#064E35] text-white border-[#064E35]' : 'bg-stone-50 text-ink-700 border-ink-200'
+                            }`}
+                          >
+                            {cui}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-2.5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">9. Pack Size &amp; Serving Preference</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['250g', '500g', '1kg', 'No preference'].map((pk) => (
+                        <button
+                          key={pk}
+                          type="button"
+                          onClick={() => setPackSizePref(pk)}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-bold border ${
+                            packSizePref === pk ? 'bg-[#064E35] text-white border-[#064E35]' : 'bg-stone-50 text-ink-700 border-ink-200'
+                          }`}
+                        >
+                          {pk}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {['Small', 'Regular', 'Large', 'No preference'].map((sv) => (
+                        <button
+                          key={sv}
+                          type="button"
+                          onClick={() => setServingSizePref(sv)}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-bold border ${
+                            servingSizePref === sv ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-stone-50 text-ink-700 border-ink-200'
+                          }`}
+                        >
+                          {sv}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section 10, 11 & 12: Delivery Slot, Subscription Interest & Monthly Budget */}
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-2">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">10. Morning Slot &amp; Drop</p>
+                    <select value={morningSlotPref} onChange={(e) => setMorningSlotPref(e.target.value)} className="input w-full text-xs">
+                      <option>6:00 AM – 7:00 AM</option>
+                      <option>7:00 AM – 8:00 AM</option>
+                      <option>8:00 AM – 9:00 AM</option>
+                      <option>No preference</option>
+                    </select>
+                    <select value={doorstepDropPref} onChange={(e) => setDoorstepDropPref(e.target.value)} className="input w-full text-xs">
+                      <option>Silent bag drop – No bell</option>
+                      <option>Ring bell / Direct handover</option>
+                      <option>Leave with security</option>
+                    </select>
+                  </div>
+
+                  <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-2">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">11. Subscription Interest</p>
+                    <select value={subscriptionPref} onChange={(e) => setSubscriptionPref(e.target.value)} className="input w-full text-xs">
+                      <option>One-time orders</option>
+                      <option>Daily</option>
+                      <option>Weekly</option>
+                      <option>Fortnightly</option>
+                      <option>Monthly</option>
+                    </select>
+                    <p className="text-[10px] text-ink-500">Survey preference only—does not activate billing.</p>
+                  </div>
+
+                  <div className="rounded-2xl bg-white p-4 border border-ink-100 space-y-2">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                      12. Monthly Budget: ₹{monthlyBudget.toLocaleString('en-IN')}
+                    </p>
+                    <input
+                      type="range"
+                      min={1000}
+                      max={10000}
+                      step={500}
+                      value={monthlyBudget}
+                      onChange={(e) => setMonthlyBudget(Number(e.target.value))}
+                      className="w-full accent-[#064E35]"
+                    />
+                    <div className="flex justify-between text-[10px] text-ink-500 font-semibold">
+                      <span>₹1,000</span>
+                      <span>₹10,000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {errors.selections && (
                 <p className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-700" role="alert">

@@ -410,6 +410,15 @@ export type SurveySubmission = {
   recipe_pack_preference?: string;
   selections: SelectionItem[];
   notes?: string;
+  // Additive 12-Section Survey Fields (all optional for backward compatibility)
+  household_profile?: { adults: number; children: number; teens: number; elders: number };
+  dietary_preferences?: { lifestyles: string[]; special_diets: string[]; other_text?: string };
+  kitchen_challenges?: { challenges: string[]; other_text?: string };
+  recipe_interests?: string[];
+  pack_preferences?: { pack_size: string; serving_size: string };
+  delivery_preferences?: { morning_slot: string; doorstep_drop: string };
+  subscription_preference?: string;
+  monthly_kitchen_budget?: number;
 };
 
 export type OrderMode = 'same_day' | 'next_day';
