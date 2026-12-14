@@ -347,7 +347,7 @@ export function SurveyPage() {
                 title="Your Information & Family Profile"
                 desc="Structured address & DIGIPIN capture (saved in capital letters as required for business billing and route planning)."
               >
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="sm:col-span-2 grid gap-5 sm:grid-cols-2">
                   <Field label="Full Name (Capital Letters)" required error={errors.customer_name}>
                     <input
                       className="input-field font-medium uppercase tracking-wide"
