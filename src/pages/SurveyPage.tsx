@@ -18,6 +18,20 @@ import {
   Compass,
   ArrowRight,
   ClipboardList,
+  User,
+  Baby,
+  GraduationCap,
+  HeartHandshake,
+  Utensils,
+  Sparkles,
+  Clock,
+  BellOff,
+  BellRing,
+  ShieldCheck,
+  Wallet,
+  Package,
+  ChefHat,
+  Check,
 } from 'lucide-react';
 import {
   fetchProducts,
@@ -422,25 +436,29 @@ export function SurveyPage() {
 
                   {/* Integrated Household Composition (Optional) */}
                   <div className="sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                    <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                      <Users className="h-4 w-4 text-emerald-600" />
                       Household Composition (Optional)
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {(
                         [
-                          { key: 'adults', label: 'Adults' },
-                          { key: 'children', label: 'Children (3–12 yrs)' },
-                          { key: 'teens', label: 'Teenagers (13–18 yrs)' },
-                          { key: 'elders', label: 'Elders (60+ yrs)' },
+                          { key: 'adults', label: 'Adults', Icon: User, color: 'bg-emerald-50 text-emerald-700' },
+                          { key: 'children', label: 'Children (3–12 yrs)', Icon: Baby, color: 'bg-amber-50 text-amber-700' },
+                          { key: 'teens', label: 'Teenagers (13–18 yrs)', Icon: GraduationCap, color: 'bg-sky-50 text-sky-700' },
+                          { key: 'elders', label: 'Elders (60+ yrs)', Icon: HeartHandshake, color: 'bg-purple-50 text-purple-700' },
                         ] as const
                       ).map((grp) => (
-                        <div key={grp.key} className="rounded-xl bg-white p-3 border border-ink-100 text-center">
+                        <div key={grp.key} className="rounded-xl bg-white p-3 border border-ink-100 text-center shadow-xs">
+                          <div className={`mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-full ${grp.color}`}>
+                            <grp.Icon className="h-4 w-4" />
+                          </div>
                           <p className="text-[11px] font-bold text-ink-700">{grp.label}</p>
                           <div className="mt-2 flex items-center justify-center gap-2">
                             <button
                               type="button"
                               onClick={() => setHouseholdProfile((p) => ({ ...p, [grp.key]: Math.max(0, p[grp.key] - 1) }))}
-                              className="h-7 w-7 rounded-lg bg-stone-50 border border-ink-200 font-bold text-ink-700"
+                              className="h-7 w-7 rounded-lg bg-stone-50 border border-ink-200 font-bold text-ink-700 hover:bg-stone-100"
                             >
                               -
                             </button>
@@ -448,7 +466,7 @@ export function SurveyPage() {
                             <button
                               type="button"
                               onClick={() => setHouseholdProfile((p) => ({ ...p, [grp.key]: p[grp.key] + 1 }))}
-                              className="h-7 w-7 rounded-lg bg-stone-50 border border-ink-200 font-bold text-ink-700"
+                              className="h-7 w-7 rounded-lg bg-stone-50 border border-ink-200 font-bold text-ink-700 hover:bg-stone-100"
                             >
                               +
                             </button>
@@ -460,7 +478,8 @@ export function SurveyPage() {
 
                   {/* Integrated Kitchen Lifestyle & Food Preferences */}
                   <div className="sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                    <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                      <Utensils className="h-4 w-4 text-emerald-600" />
                       Kitchen Lifestyle &amp; Food Preferences (Optional)
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -511,7 +530,8 @@ export function SurveyPage() {
 
                   {/* Integrated Key Kitchen Challenges */}
                   <div className="sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                    <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                      <AlertTriangle className="h-4 w-4 text-amber-600" />
                       Key Kitchen Challenges (Optional)
                     </p>
                     <div className="grid sm:grid-cols-2 gap-2">
@@ -555,22 +575,34 @@ export function SurveyPage() {
                   {/* Integrated Recipe/Cuisine Interests & Pack/Serving Preference */}
                   <div className="sm:col-span-2 grid sm:grid-cols-2 gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                      <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                        <ChefHat className="h-4 w-4 text-emerald-600" />
                         Recipe &amp; Cuisine Interests (Optional)
                       </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Gujarati', 'Kathiyawadi', 'Punjabi', 'North Indian', 'South Indian', 'Jain cuisine'].map((cui) => {
-                          const active = recipeInterests.includes(cui);
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {[
+                          { name: 'Gujarati', sub: 'ગુજરાતી', icon: '🍲' },
+                          { name: 'Kathiyawadi', sub: 'કાઠિયાવાડી', icon: '🍛' },
+                          { name: 'Punjabi', sub: 'પંજાબી', icon: '🥘' },
+                          { name: 'North Indian', sub: 'ઉત્તર ભારતીય', icon: '🫕' },
+                          { name: 'South Indian', sub: 'દક્ષિણ ભારતીય', icon: '🥞' },
+                          { name: 'Jain cuisine', sub: 'જૈન', icon: '🥗' },
+                        ].map((cui) => {
+                          const active = recipeInterests.includes(cui.name);
                           return (
                             <button
-                              key={cui}
+                              key={cui.name}
                               type="button"
-                              onClick={() => setRecipeInterests((prev) => (active ? prev.filter((x) => x !== cui) : [...prev, cui]))}
-                              className={`rounded-full px-3 py-1 text-xs font-bold border ${
-                                active ? 'bg-[#064E35] text-white border-[#064E35]' : 'bg-white text-ink-700 border-ink-200'
+                              onClick={() => setRecipeInterests((prev) => (active ? prev.filter((x) => x !== cui.name) : [...prev, cui.name]))}
+                              className={`flex flex-col items-center rounded-xl p-2.5 text-center border transition-all ${
+                                active
+                                  ? 'bg-[#064E35] text-white border-[#064E35] shadow-sm'
+                                  : 'bg-white text-ink-700 border-ink-200 hover:border-emerald-300'
                               }`}
                             >
-                              {cui}
+                              <span className="text-xl leading-none">{cui.icon}</span>
+                              <span className="mt-1.5 text-[11px] font-bold leading-tight">{cui.name}</span>
+                              <span className={`text-[10px] ${active ? 'text-emerald-200' : 'text-ink-400'}`}>{cui.sub}</span>
                             </button>
                           );
                         })}
@@ -578,34 +610,48 @@ export function SurveyPage() {
                     </div>
 
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                      <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                        <Package className="h-4 w-4 text-emerald-600" />
                         Pack Size &amp; Serving Preference (Optional)
                       </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['250g', '500g', '1kg', 'No preference'].map((pk) => (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        {[
+                          { id: '250g', sub: 'Small pack' },
+                          { id: '500g', sub: 'Regular pack' },
+                          { id: '1kg', sub: 'Family pack' },
+                          { id: 'No preference', sub: 'Flexible' },
+                        ].map((pk) => (
                           <button
-                            key={pk}
+                            key={pk.id}
                             type="button"
-                            onClick={() => setPackSizePref(pk)}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-bold border ${
-                              packSizePref === pk ? 'bg-[#064E35] text-white border-[#064E35]' : 'bg-white text-ink-700 border-ink-200'
+                            onClick={() => setPackSizePref(pk.id)}
+                            className={`rounded-xl px-2 py-2 text-center border transition-all ${
+                              packSizePref === pk.id ? 'bg-[#064E35] text-white border-[#064E35] shadow-xs' : 'bg-white text-ink-700 border-ink-200'
                             }`}
                           >
-                            {pk}
+                            <div className="text-xs font-bold">{pk.id}</div>
+                            <div className={`text-[10px] ${packSizePref === pk.id ? 'text-emerald-200' : 'text-ink-400'}`}>{pk.sub}</div>
                           </button>
                         ))}
                       </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {['Small', 'Regular', 'Large', 'No preference'].map((sv) => (
+                      <p className="text-[11px] font-bold text-ink-500 pt-1">Per Person Serve Preference:</p>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        {[
+                          { id: 'Small', sub: '~75g' },
+                          { id: 'Regular', sub: '~100g' },
+                          { id: 'Large', sub: '~150g' },
+                          { id: 'No preference', sub: 'Any' },
+                        ].map((sv) => (
                           <button
-                            key={sv}
+                            key={sv.id}
                             type="button"
-                            onClick={() => setServingSizePref(sv)}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-bold border ${
-                              servingSizePref === sv ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-ink-700 border-ink-200'
+                            onClick={() => setServingSizePref(sv.id)}
+                            className={`rounded-xl px-2 py-1.5 text-center border transition-all ${
+                              servingSizePref === sv.id ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs' : 'bg-white text-ink-700 border-ink-200'
                             }`}
                           >
-                            {sv}
+                            <div className="text-xs font-bold">{sv.id}</div>
+                            <div className={`text-[10px] ${servingSizePref === sv.id ? 'text-emerald-100' : 'text-ink-400'}`}>{sv.sub}</div>
                           </button>
                         ))}
                       </div>
@@ -615,7 +661,10 @@ export function SurveyPage() {
                   {/* Integrated Morning Slot, Subscription Interest & Monthly Budget */}
                   <div className="sm:col-span-2 grid sm:grid-cols-3 gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">Morning Slot &amp; Drop</p>
+                      <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                        <Clock className="h-4 w-4 text-emerald-600" />
+                        Morning Slot &amp; Drop
+                      </p>
                       <select value={morningSlotPref} onChange={(e) => setMorningSlotPref(e.target.value)} className="input w-full text-xs">
                         <option>6:00 AM – 7:00 AM</option>
                         <option>7:00 AM – 8:00 AM</option>
