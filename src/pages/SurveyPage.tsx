@@ -78,6 +78,7 @@ export function SurveyPage() {
   const [info, setInfo] = useState<CustomerInfo>(EMPTY);
   const [selections, setSelections] = useState<Record<string, { quantity: string; frequency: Freq }>>({});
   const [selectedSeason, setSelectedSeason] = useState<Season | 'all'>('all');
+  const [surveyCategoryFilter, setSurveyCategoryFilter] = useState<'all' | 'vegetable' | 'fruit' | 'milk'>('all');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -755,47 +756,78 @@ export function SurveyPage() {
                 </div>
               </div>
 
+              {/* Category Filter Pills (matching Order Page) */}
+              <div className="mt-8 mb-2 flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: 'all', label: 'All Items' },
+                    { id: 'vegetable', label: 'Vegetables' },
+                    { id: 'fruit', label: 'Fruits' },
+                    { id: 'milk', label: 'Milk & Dairy' },
+                  ] as const
+                ).map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSurveyCategoryFilter(cat.id)}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all border ${
+                      surveyCategoryFilter === cat.id
+                        ? 'bg-emerald-950 text-white border-emerald-950 shadow-sm'
+                        : 'bg-white text-ink-700 border-ink-200 hover:bg-emerald-50 hover:border-emerald-300'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
               {/* Vegetables */}
-              <ProductSection
-                step="2"
-                icon={Leaf}
-                title="Vegetable preferences"
-                desc="Select the vegetables you'd like, with quantity and how often you need them."
-                products={grouped.vegetable}
-                selections={selections}
-                onQty={setQty}
-                onFreq={setFreq}
-                onStep={stepQty}
-                onPreview={setPreviewProduct}
-              />
+              {(surveyCategoryFilter === 'all' || surveyCategoryFilter === 'vegetable') && (
+                <ProductSection
+                  step="2"
+                  icon={Leaf}
+                  title="Vegetable preferences"
+                  desc="Select the vegetables you'd like, with quantity and how often you need them."
+                  products={grouped.vegetable}
+                  selections={selections}
+                  onQty={setQty}
+                  onFreq={setFreq}
+                  onStep={stepQty}
+                  onPreview={setPreviewProduct}
+                />
+              )}
 
               {/* Fruits */}
-              <ProductSection
-                step="3"
-                icon={Apple}
-                title="Fruit preferences"
-                desc="Pick the fruits your household enjoys, with quantity and frequency."
-                products={grouped.fruit}
-                selections={selections}
-                onQty={setQty}
-                onFreq={setFreq}
-                onStep={stepQty}
-                onPreview={setPreviewProduct}
-              />
+              {(surveyCategoryFilter === 'all' || surveyCategoryFilter === 'fruit') && (
+                <ProductSection
+                  step="3"
+                  icon={Apple}
+                  title="Fruit preferences"
+                  desc="Pick the fruits your household enjoys, with quantity and frequency."
+                  products={grouped.fruit}
+                  selections={selections}
+                  onQty={setQty}
+                  onFreq={setFreq}
+                  onStep={stepQty}
+                  onPreview={setPreviewProduct}
+                />
+              )}
 
               {/* Milk */}
-              <ProductSection
-                step="4"
-                icon={Milk}
-                title="Milk requirements"
-                desc="Tell us your daily milk requirement and preferred type."
-                products={grouped.milk}
-                selections={selections}
-                onQty={setQty}
-                onFreq={setFreq}
-                onStep={stepQty}
-                onPreview={setPreviewProduct}
-              />
+              {(surveyCategoryFilter === 'all' || surveyCategoryFilter === 'milk') && (
+                <ProductSection
+                  step="4"
+                  icon={Milk}
+                  title="Milk requirements"
+                  desc="Tell us your daily milk requirement and preferred type."
+                  products={grouped.milk}
+                  selections={selections}
+                  onQty={setQty}
+                  onFreq={setFreq}
+                  onStep={stepQty}
+                  onPreview={setPreviewProduct}
+                />
+              )}
 
               {/* Notes + submit */}
               <Section
@@ -1009,7 +1041,7 @@ function ProductSection({
             >
               <div>
                 <div
-                  className="relative h-44 sm:h-48 w-full overflow-hidden bg-ink-100 cursor-pointer group"
+                  className="relative h-28 sm:h-32 w-full overflow-hidden bg-ink-100 cursor-pointer group"
                   onClick={() => onPreview && onPreview(p)}
                   title="Click to view full preview"
                 >
