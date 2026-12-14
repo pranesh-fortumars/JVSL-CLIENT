@@ -105,7 +105,18 @@ export function SurveyPage() {
       try {
         const data = await fetchProducts();
         if (!active) return;
-        setProducts(data);
+
+        // Ensure all 4 Dairy & Morning Essentials options are always present in the Milk section (matching OrderPage)
+        const REQUIRED_DAIRY: Product[] = [
+          { id: 'dairy-buffalo-milk', name: 'Pure Farm Buffalo Milk (500ml Pouch)', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: '500ml pouch', price: 38, available_today: true, display_order: 29 },
+          { id: 'dairy-curd-chaas', name: 'Cultured Curd (Dahi) & Spiced Chaas', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: 'pack', price: 40, available_today: true, display_order: 30 },
+          { id: 'dairy-paneer-ghee', name: 'Fresh Malai Paneer & Desi Cow Ghee', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: 'pack', price: 95, available_today: true, display_order: 31 },
+        ];
+        const existingNames = new Set(data.map((p) => p.name.toLowerCase()));
+        const missingDairy = REQUIRED_DAIRY.filter(
+          (d) => !existingNames.has(d.name.toLowerCase()) && !data.some((p) => p.category === 'milk' && p.name.toLowerCase().includes(d.name.split(' ')[2].toLowerCase()))
+        );
+        setProducts([...data, ...missingDairy]);
       } catch (e) {
         console.error(e);
         setLoadError('We could not load the product list. Please refresh the page.');
