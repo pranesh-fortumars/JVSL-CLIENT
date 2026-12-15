@@ -294,7 +294,7 @@ export function AboutPage() {
           {/* Journey Connect Section from reference */}
           <div className="mt-16">
             <Reveal delay={150}>
-              <JourneyConnect />
+              <JourneyConnect quote="Good food is a daily promise—when farmers are valued and kitchens are planned, every family thrives." />
             </Reveal>
           </div>
 

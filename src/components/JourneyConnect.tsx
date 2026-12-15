@@ -3,9 +3,14 @@ import { Check, Sparkles, Heart } from 'lucide-react';
 interface JourneyConnectProps {
   className?: string;
   compact?: boolean;
+  quote?: string;
 }
 
-export function JourneyConnect({ className = '', compact = false }: JourneyConnectProps) {
+export function JourneyConnect({
+  className = '',
+  compact = false,
+  quote = 'To help you celebrate everyday life with purposeful farm essentials that carry a story of dignity, honest weights, and a sustainable, zero-plastic promise.',
+}: JourneyConnectProps) {
   const highlights = [
     {
       title: 'Planned Morning Harvest',
@@ -76,7 +81,7 @@ export function JourneyConnect({ className = '', compact = false }: JourneyConne
         {/* Highlighting Mission Card (compact soft light green pill container) */}
         <div className="mt-4 rounded-2xl border border-emerald-300 bg-[#e8f5e9] p-4 sm:p-5 text-forest-950 shadow-soft">
           <p className="font-display text-sm sm:text-base font-bold leading-relaxed text-[#1b5e20] italic">
-            "To help you celebrate everyday life with purposeful farm essentials that carry a story of dignity, honest weights, and a sustainable, zero-plastic promise."
+            "{quote}"
           </p>
         </div>
 
