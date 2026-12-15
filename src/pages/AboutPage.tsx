@@ -70,7 +70,7 @@ export function AboutPage() {
           <Reveal delay={120} className="relative">
             <div className="relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-black/5 group">
               <img
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+                src="/images/about-planned-procurement.jpg"
                 alt="Fresh farm produce and vegetables"
                 className="h-80 sm:h-96 w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="eager"
