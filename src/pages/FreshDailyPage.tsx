@@ -22,7 +22,6 @@ import { navigate, PATHS } from '@/lib/router';
 import { fetchProducts, type Product } from '@/lib/firestoreService';
 import { SEASONAL_CATALOGUE, type Season, type SeasonalProduce } from '@/data/seasonalProduce';
 import { Mascot, MascotDuoStanding, MascotRotator, JvlsdAuthenticitySeal } from '@/components/Logo';
-import { MilkbasketCategoryExplorer } from '@/components/MilkbasketCategoryExplorer';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 export function FreshDailyPage() {
@@ -208,17 +207,6 @@ export function FreshDailyPage() {
           </div>
         </div>
       </section>
-      {/* Milkbasket Style Visual Category Explorer */}
-      <section className="py-10 bg-emerald-50/40 border-b border-emerald-100">
-        <div className="container-page">
-          <MilkbasketCategoryExplorer
-            onSelectCategory={(clusterId: string, subId?: string) => {
-              navigate(PATHS.order);
-            }}
-          />
-        </div>
-      </section>
-
       <section className="py-16 sm:py-20 bg-white">
         <div className="container-page">
           <div className="text-center max-w-2xl mx-auto">
