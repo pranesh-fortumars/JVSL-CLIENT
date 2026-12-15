@@ -73,9 +73,9 @@ export function JourneyConnect({ className = '', compact = false }: JourneyConne
           From everyday morning essentials to peaceful family meals, our mission is simple:
         </p>
 
-        {/* Highlighting Mission Card (soft light green pill container exactly like reference) */}
-        <div className="mt-4 rounded-3xl border border-emerald-300 bg-[#e8f5e9] p-6 sm:p-8 text-forest-950 shadow-soft">
-          <p className="font-display text-base sm:text-xl font-bold leading-relaxed text-[#1b5e20] italic">
+        {/* Highlighting Mission Card (compact soft light green pill container) */}
+        <div className="mt-4 rounded-2xl border border-emerald-300 bg-[#e8f5e9] p-4 sm:p-5 text-forest-950 shadow-soft">
+          <p className="font-display text-sm sm:text-base font-bold leading-relaxed text-[#1b5e20] italic">
             "To help you celebrate everyday life with purposeful farm essentials that carry a story of dignity, honest weights, and a sustainable, zero-plastic promise."
           </p>
         </div>
