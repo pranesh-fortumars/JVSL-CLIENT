@@ -8,20 +8,20 @@ interface JourneyConnectProps {
 export function JourneyConnect({ className = '', compact = false }: JourneyConnectProps) {
   const highlights = [
     {
-      title: '100% Sustainable & Eco-Friendly Approach',
-      desc: 'Zero-plastic biodegradable packaging approach protecting our natural environment.',
+      title: 'Planned Morning Harvest',
+      desc: 'Picked fresh to order and delivered in your preferred 6:00–9:00 AM slot.',
     },
     {
-      title: 'Locally Sourced, Ethically Harvested',
-      desc: 'Direct farm harvests from verified regional growers with fair grower compensation.',
+      title: 'Direct Farm-to-Home Sourcing',
+      desc: 'Zero middlemen, fair farmer pricing, and full traceability.',
     },
     {
-      title: 'Zero Produce Wastage & Kitchen Finance Loss',
-      desc: 'Advance planned pre-ordering prevents kitchen spoilage and eliminates household financial loss.',
+      title: 'Zero-Plastic Breathable Packaging',
+      desc: 'Eco-friendly packing that keeps produce crisp and chemical-free.',
     },
     {
-      title: 'Heart-Driven & Thoughtfully Crafted for Every Household',
-      desc: 'Dedicated to women, homemakers, elders & chefs who navigate daily kitchen hardships.',
+      title: '20-Minute Unboxing Freshness Guarantee',
+      desc: 'Instant replacement or wallet refund if any item falls short.',
     },
   ];
 
@@ -39,8 +39,14 @@ export function JourneyConnect({ className = '', compact = false }: JourneyConne
         </div>
 
         <h3 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-950 tracking-tight leading-snug">
-          Why JVLSD Fresh Daily?
+          Our Mission
         </h3>
+        <p className="mt-1.5 text-base sm:text-lg font-bold text-emerald-700">
+          Farm-Fresh Harvests, Planned for Your Morning Kitchen.
+        </p>
+        <p className="mt-3 text-sm sm:text-base text-ink-700 leading-relaxed">
+          To transform how urban households shop for daily essentials by connecting local farms directly to your doorstep—delivering zero-plastic, breathable-packed vegetables, seasonal fruits, and pure dairy every morning without cold-storage delays or food waste.
+        </p>
 
         {/* Checkmark Highlights from reference */}
         <div className="mt-6 space-y-3.5">
