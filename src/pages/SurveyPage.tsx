@@ -41,6 +41,7 @@ import {
 } from '@/lib/firestoreService';
 import { SEASONAL_CATALOGUE, type Season, type SeasonalProduce } from '@/data/seasonalProduce';
 import { navigate, PATHS } from '@/lib/router';
+import { AnimalMoodProgress } from '@/components/AnimalMoodProgress';
 
 type Freq = SelectionItem['frequency'];
 const FREQS: { value: Freq; label: string }[] = [
@@ -341,6 +342,31 @@ export function SurveyPage() {
 
           {!loading && !loadError && (
             <form onSubmit={onSubmit} noValidate>
+              {(() => {
+                const checks = [
+                  Boolean(info.customer_name.trim()),
+                  Boolean(info.mobile.trim()),
+                  Boolean(info.address_line.trim()),
+                  Boolean(info.postal_code.trim()),
+                  selectedCount > 0,
+                  lifestyles.length > 0 || kitchenChallenges.length > 0 || recipeInterests.length > 0,
+                ];
+                const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+                return (
+                  <div className="mb-6">
+                    <AnimalMoodProgress
+                      mode="survey"
+                      percent={pct}
+                      title={`Kitchen Profile & Survey Progress (${pct}%)`}
+                      subtitle={
+                        pct >= 100
+                          ? 'Everything is filled—ready for a big hug & your personalized fresh plan!'
+                          : 'Fill your address, select produce preferences, and complete your kitchen profile.'
+                      }
+                    />
+                  </div>
+                );
+              })()}
               {/* Customer information */}
               <Section
                 step="1"

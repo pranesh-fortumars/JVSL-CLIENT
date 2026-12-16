@@ -31,6 +31,7 @@ import {
 import { useAuth } from '@/lib/auth';
 import { HouseholdScaleBadge, MemberClassificationBadge } from '@/components/HouseholdScaleBadge';
 import { navigate, PATHS } from '@/lib/router';
+import { AnimalMoodProgress } from '@/components/AnimalMoodProgress';
 import {
   fetchOrders,
   submitOrderFeedback,
@@ -379,6 +380,18 @@ export function AccountPage() {
                 </div>
                 <p className="mt-3 font-display text-3xl font-extrabold text-ink-950">₹{realWallet.toLocaleString('en-IN')}</p>
                 <p className="mt-1 text-xs text-ink-500">Initial loading min ₹1,000 · Subsequent reload &gt; ₹300</p>
+                <div className="mt-3">
+                  <AnimalMoodProgress
+                    mode="wallet"
+                    percent={Math.min(100, Math.round((realWallet / 2000) * 100))}
+                    title={realWallet < 500 ? 'Wallet Below ₹500 Min!' : 'Wallet Discount Happiness'}
+                    subtitle={
+                      realWallet < 500
+                        ? 'Top up above ₹500 to keep morning deliveries & cashback uninterrupted.'
+                        : 'Great balance! Enjoy seamless morning deliveries & max discount perks.'
+                    }
+                  />
+                </div>
               </div>
 
               <div className="rounded-3xl border border-gold-300 bg-white p-5 shadow-soft">
