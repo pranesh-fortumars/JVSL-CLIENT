@@ -68,7 +68,7 @@ export function AboutPage() {
           </Reveal>
 
           <Reveal delay={120} className="relative">
-            <div className="relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-black/5 group">
+            <div className="card-3d relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-black/5 group">
               <img
                 src="/images/about-planned-procurement.jpg"
                 alt="Fresh farm produce and vegetables"

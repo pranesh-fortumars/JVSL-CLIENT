@@ -175,7 +175,7 @@ export function FreshDailyPage() {
 
             {/* Experience Visual Showcase */}
             <div className="relative">
-              <div className="relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-black/5 group">
+              <div className="card-3d relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-black/5 group">
                 <img
                   src="/images/fresh-daily-hero.jpg"
                   alt="Traditional Indian Vegetable Market Customer Shopping"
