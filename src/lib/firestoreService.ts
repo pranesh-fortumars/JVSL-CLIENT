@@ -375,6 +375,7 @@ export type Product = {
   image_url: string | null;
   unit: string;
   price?: number;
+  zone_prices?: Record<string, number>; // Phase 2: Ahmedabad PIN-code-specific pricing
   available_today: boolean;
   display_order: number;
   min_order_qty?: number; // Minimum order quantity required for delivery (e.g., 3kg leafy veg, 25kg tomato, 5kg fruits)
@@ -583,6 +584,18 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
 export async function updateProductPrice(productId: string, price: number): Promise<void> {
   const ref = doc(db, 'products', productId);
   await updateDoc(ref, { price, updated_at: serverTimestamp() });
+}
+
+export async function updateProductZonePrice(productId: string, pinCode: string, price: number): Promise<void> {
+  const ref = doc(db, 'products', productId);
+  await updateDoc(ref, { [`zone_prices.${pinCode}`]: price, updated_at: serverTimestamp() });
+}
+
+export function getProductPriceForPin(product: Product, pinCode?: string): number {
+  if (pinCode && product.zone_prices && typeof product.zone_prices[pinCode] === 'number') {
+    return product.zone_prices[pinCode];
+  }
+  return product.price ?? 0;
 }
 
 export async function fetchProducts(): Promise<Product[]> {

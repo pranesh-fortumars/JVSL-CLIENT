@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Loader2, RefreshCw, Save, Search } from 'lucide-react';
-import { fetchProducts, updateProductPrice, type Product } from '@/lib/firestoreService';
+import { fetchProducts, getProductPriceForPin, updateProductPrice, updateProductZonePrice, type Product } from '@/lib/firestoreService';
+
+const AHMEDABAD_ZONES = [
+  { pin: 'default', label: 'Default (All PINs)' },
+  { pin: '380009', label: '380009 · Navrangpura' },
+  { pin: '380015', label: '380015 · Satellite' },
+  { pin: '380054', label: '380054 · Bodakdev' },
+  { pin: '380058', label: '380058 · Bopal' },
+  { pin: '380008', label: '380008 · Maninagar' },
+];
 
 export function DailyPriceEditorPanel() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -11,17 +20,22 @@ export function DailyPriceEditorPanel() {
   const [competitorPrices, setCompetitorPrices] = useState<Record<string, string>>({});
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<'all' | 'vegetable' | 'fruit' | 'milk'>('all');
+  const [selectedPin, setSelectedPin] = useState<string>('default');
+
+  const syncDraftsForPin = (list: Product[], pin: string) => {
+    const next: Record<string, string> = {};
+    for (const p of list) {
+      next[p.id] = String(pin === 'default' ? p.price ?? 0 : getProductPriceForPin(p, pin));
+    }
+    setDraftPrices(next);
+  };
 
   const load = async () => {
     setLoading(true);
     try {
       const data = await fetchProducts();
       setProducts(data);
-      const initial: Record<string, string> = {};
-      for (const p of data) {
-        initial[p.id] = String(p.price ?? 0);
-      }
-      setDraftPrices(initial);
+      syncDraftsForPin(data, selectedPin);
     } finally {
       setLoading(false);
     }
@@ -45,8 +59,19 @@ export function DailyPriceEditorPanel() {
     if (!Number.isFinite(nextPrice) || nextPrice < 0) return;
     setSavingId(product.id);
     try {
-      await updateProductPrice(product.id, nextPrice);
-      setProducts((prev) => prev.map((p) => (p.id === product.id ? { ...p, price: nextPrice } : p)));
+      if (selectedPin === 'default') {
+        await updateProductPrice(product.id, nextPrice);
+        setProducts((prev) => prev.map((p) => (p.id === product.id ? { ...p, price: nextPrice } : p)));
+      } else {
+        await updateProductZonePrice(product.id, selectedPin, nextPrice);
+        setProducts((prev) =>
+          prev.map((p) =>
+            p.id === product.id
+              ? { ...p, zone_prices: { ...(p.zone_prices ?? {}), [selectedPin]: nextPrice } }
+              : p
+          )
+        );
+      }
       setSavedId(product.id);
       setTimeout(() => setSavedId((cur) => (cur === product.id ? null : cur)), 2000);
     } finally {
@@ -65,13 +90,31 @@ export function DailyPriceEditorPanel() {
             Update daily staple prices against Rozmo / SastaDekho benchmarks and push live to Firestore in one click.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void load()}
-          className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2 text-xs font-semibold text-ink-700 hover:bg-ink-50"
-        >
-          <RefreshCw className="h-3.5 w-3.5" /> Reload Catalogue
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={selectedPin}
+            onChange={(e) => {
+              const pin = e.target.value;
+              setSelectedPin(pin);
+              syncDraftsForPin(products, pin);
+            }}
+            className="input text-xs font-semibold"
+            aria-label="Select Ahmedabad Zone PIN"
+          >
+            {AHMEDABAD_ZONES.map((z) => (
+              <option key={z.pin} value={z.pin}>
+                {z.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2 text-xs font-semibold text-ink-700 hover:bg-ink-50"
+          >
+            <RefreshCw className="h-3.5 w-3.5" /> Reload Catalogue
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
