@@ -353,7 +353,7 @@ export function SurveyPage() {
                 ];
                 const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
                 return (
-                  <div className="mb-6">
+                  <div className="sticky top-20 z-30 mb-6 rounded-2xl bg-white/95 backdrop-blur-md shadow-md">
                     <AnimalMoodProgress
                       mode="survey"
                       percent={pct}

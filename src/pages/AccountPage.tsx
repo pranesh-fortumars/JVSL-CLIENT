@@ -373,7 +373,7 @@ export function AccountPage() {
           <div className="mt-8 space-y-6">
             {/* Wallet & LSD Discount Counters */}
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-3xl border border-emerald-200 bg-white p-5 shadow-soft">
+              <div className="wallet-card-3d rounded-3xl border border-emerald-200 bg-gradient-to-br from-white via-emerald-50/40 to-amber-50/30 p-5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">Prepaid Wallet</span>
                   <Wallet className="h-5 w-5 text-emerald-600" />
