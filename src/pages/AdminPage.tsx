@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminOpsSuite } from '@/components/AdminOpsSuite';
+import { DailyPriceEditorPanel } from '@/components/admin/DailyPriceEditorPanel';
 import {
   LayoutDashboard,
   ShoppingBasket,
@@ -70,7 +71,7 @@ import { Wordmark } from '@/components/Logo';
 import { ShieldCheck, UserPlus, Key, Trash2, Download, FileSpreadsheet, Sparkles, ToggleLeft, ToggleRight, Calendar, Filter, RotateCcw, BadgeIndianRupee, Store, Building2, Coins, ArrowUpRight, CheckCircle2, PlusCircle, AlertTriangle } from 'lucide-react';
 import { isMockModeActive, setMockModeActive } from '@/lib/mockData';
 
-type Tab = 'overview' | 'orders' | 'surveys' | 'enquiries' | 'franchisee_network' | 'superadmin';
+type Tab = 'overview' | 'orders' | 'surveys' | 'enquiries' | 'daily_prices' | 'franchisee_network' | 'superadmin';
 
 type ActiveDetail =
   | { type: 'order'; data: OrderRow }
@@ -207,6 +208,7 @@ function Dashboard({ onSignOut, isSuperAdmin }: { onSignOut: () => void; isSuper
     { id: 'orders', label: 'Orders', icon: ShoppingBasket, badge: stats.newOrders },
     { id: 'surveys', label: 'Surveys', icon: ClipboardList, badge: stats.newSurveys },
     { id: 'enquiries', label: 'Enquiries', icon: MessageSquare, badge: stats.newEnquiries },
+    { id: 'daily_prices', label: 'Daily Prices', icon: TrendingUp },
     { id: 'franchisee_network', label: 'Franchisee P&L (60/40 Share)', icon: Store },
     ...(isSuperAdmin
       ? [{ id: 'superadmin' as Tab, label: 'Access & Role Manager (Owner)', icon: ShieldCheck }]
@@ -336,6 +338,7 @@ function Dashboard({ onSignOut, isSuperAdmin }: { onSignOut: () => void; isSuper
                 onSelectSurvey={(survey) => setActiveDetail({ type: 'survey', data: survey })}
               />
             )}
+            {tab === 'daily_prices' && <DailyPriceEditorPanel />}
             {tab === 'enquiries' && (
               <EnquiriesPanel
                 enquiries={enquiries}

@@ -580,6 +580,11 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
  * 1. Checks Firestore (and seeds if empty)
  * 2. If configured and available, can also sync/check Supabase
  */
+export async function updateProductPrice(productId: string, price: number): Promise<void> {
+  const ref = doc(db, 'products', productId);
+  await updateDoc(ref, { price, updated_at: serverTimestamp() });
+}
+
 export async function fetchProducts(): Promise<Product[]> {
   try {
     const colRef = collection(db, 'products');

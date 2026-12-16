@@ -2736,6 +2736,33 @@ function Checkout({
               </div>
             )}
 
+            {/* Zero Hidden Fees & 10-Min App Comparison Badge */}
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5 text-xs text-emerald-950 space-y-1">
+              <div className="flex items-center justify-between font-bold">
+                <span>Handling, Platform &amp; Surge Fees</span>
+                <span className="font-mono text-emerald-700">₹0.00</span>
+              </div>
+              <p className="text-[11px] text-emerald-800 leading-snug">
+                Typical 10-min app fee load: <span className="line-through">+₹35</span> (Handling + Platform + Surge). With JVLSD: <span className="font-bold">₹0 extra fees</span> — flat at your door.
+              </p>
+            </div>
+
+            {/* Hook & Profit: ₹500 Threshold Upsell Nudge */}
+            {rawSubtotal > 0 && rawSubtotal < 500 && (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-2.5 text-xs text-amber-950">
+                <p className="text-[11px] leading-snug">
+                  Add <span className="font-bold">₹{(500 - rawSubtotal).toFixed(0)}</span> more (e.g. Fresh Sprout Salad or Roasted Makhana) to unlock ₹500+ order benefits!
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate(PATHS.bites)}
+                  className="shrink-0 rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700 transition-colors"
+                >
+                  + Add RTE
+                </button>
+              </div>
+            )}
+
             {/* Prepaid Wallet Deduction Toggle */}
             {paymentMethod === 'wallet' && (
               <div className="flex items-center justify-between rounded-xl bg-white/70 p-2.5 border border-ink-100">
