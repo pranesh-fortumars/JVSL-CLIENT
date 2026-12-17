@@ -629,6 +629,14 @@ export function OrderPage() {
                             ↻ Clear All Filters
                           </button>
 
+                          <button
+                            type="button"
+                            onClick={() => navigate(PATHS.bulk)}
+                            className="w-full rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-left text-xs font-bold text-amber-950 hover:bg-amber-100 transition-colors"
+                          >
+                            🏢 Bulk Ordering (Cart / PG / Tiffin) →
+                          </button>
+
                           {/* Weekly Subscription Promo Card (matching reference sidebar) */}
                           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs">
                             <p className="font-bold text-emerald-950">📅 Weekly Subscription</p>
