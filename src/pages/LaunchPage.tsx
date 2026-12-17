@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Leaf,
   Apple,
@@ -37,6 +37,32 @@ export function LaunchPage() {
   const [pinInput, setPinInput] = useState('380052');
   const [weeklySpend, setWeeklySpend] = useState(1200);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const heroSlides = [
+    {
+      src: '/images/fresh-daily-hero.jpg',
+      title: 'Farm-to-Home · 6:00 – 9:00 AM',
+      sub: 'Breathable zero-plastic packs · Honest mandi-beating weights',
+    },
+    {
+      src: '/images/about-planned-procurement.jpg',
+      title: 'Direct Farm Sorting · Zero Cold-Storage',
+      sub: 'Picked fresh to your exact pre-order every morning',
+    },
+    {
+      src: '/categories/dairy-breakfast.jpg',
+      title: 'Official Amul Daily Dairy & Essentials',
+      sub: 'Chilled pure milk, curd & paneer delivered every morning',
+    },
+  ];
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setActiveSlide((s) => (s + 1) % heroSlides.length);
+    }, 3500);
+    return () => clearInterval(t);
+  }, [heroSlides.length]);
 
   const pinStatus = LAUNCH_PINS[pinInput.trim()];
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
@@ -142,22 +168,47 @@ export function LaunchPage() {
 
             <div className="lg:col-span-5 relative space-y-3">
               <div className="absolute -inset-3 rounded-[2rem] bg-amber-400/15 blur-2xl pointer-events-none" />
-              <div className="card-3d relative overflow-hidden rounded-3xl border-2 border-white/25 bg-white/10 shadow-2xl">
-                <span className="absolute right-3 top-3 z-10 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#064E35] shadow-md">
-                  Free Delivery up to 5 km*
-                </span>
+              <div className="card-3d relative overflow-hidden rounded-3xl border-2 border-white bg-white shadow-2xl">
+                {/* Floating Top-Right Badge */}
+                <div className="absolute right-3 top-3 z-10 rounded-2xl bg-white/95 px-3 py-1.5 shadow-md border border-amber-200">
+                  <p className="text-[10px] font-extrabold text-[#064E35]">⭐ 100% Unadulterated</p>
+                  <p className="text-[9px] text-ink-500">Pure Desi Farm Quality</p>
+                </div>
+
                 <img
-                  src="/images/fresh-daily-hero.jpg"
-                  alt="JVLSD Fresh Daily Direct Delivery"
-                  className="h-72 sm:h-84 w-full object-cover"
+                  src={heroSlides[activeSlide].src}
+                  alt={heroSlides[activeSlide].title}
+                  className="h-72 sm:h-80 w-full object-cover transition-all duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#064E35]/90 via-[#064E35]/40 to-transparent p-4">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                    Farm-to-Home · 6:00 – 9:00 AM
-                  </p>
-                  <p className="text-xs text-white/90 mt-0.5">
-                    Breathable zero-plastic packs · Honest mandi-beating weights
-                  </p>
+
+                {/* Floating Bottom-Left Badge */}
+                <div className="absolute left-3 bottom-14 z-10 rounded-2xl bg-white/95 px-3 py-1.5 shadow-md border border-emerald-200">
+                  <p className="text-[10px] font-extrabold text-[#064E35]">🌿 Farm-fresh daily</p>
+                  <p className="text-[9px] text-ink-500">Harvested &amp; packed per order</p>
+                </div>
+
+                <div className="bg-white px-4 py-3 flex items-center justify-between gap-2 border-t border-emerald-100">
+                  <div className="min-w-0">
+                    <p className="text-xs font-extrabold text-[#064E35] truncate">
+                      {heroSlides[activeSlide].title}
+                    </p>
+                    <p className="text-[11px] text-ink-500 truncate">
+                      {heroSlides[activeSlide].sub}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {heroSlides.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        className={`h-2 rounded-full transition-all ${
+                          activeSlide === idx ? 'w-5 bg-[#064E35]' : 'w-2 bg-emerald-200'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
               <div className="relative grid grid-cols-2 gap-2.5 text-[11px] font-bold text-[#064E35]">
