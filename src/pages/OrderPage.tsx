@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { navigate, PATHS } from '@/lib/router';
 import {
   ShoppingBasket,
   Leaf,
@@ -555,7 +556,7 @@ export function OrderPage() {
                     </details>
 
                     {/* Products: Left Aisle Sidebar (Desktop) + 3-Column Product Grid on Clean White */}
-                    <div id="order-catalog-section" className="mt-6 scroll-mt-36 grid gap-6 lg:grid-cols-12 items-start rounded-3xl bg-white p-4 sm:p-6 border border-ink-100 shadow-2xs">
+                    <div id="order-catalog-section" className="mt-6 scroll-mt-36 grid gap-6 lg:grid-cols-12 items-start rounded-3xl bg-[#F7FAF8] p-4 sm:p-6 border border-emerald-100 shadow-2xs">
                       {/* Mobile Horizontal Aisle Filter Bar (visible on < lg) */}
                       <div className="lg:hidden col-span-full flex items-center gap-2 overflow-x-auto pb-2 border-b border-ink-100">
                         {(
@@ -627,11 +628,42 @@ export function OrderPage() {
                           >
                             ↻ Clear All Filters
                           </button>
+
+                          {/* Weekly Subscription Promo Card (matching reference sidebar) */}
+                          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs">
+                            <p className="font-bold text-emerald-950">📅 Weekly Subscription</p>
+                            <p className="mt-1 text-[11px] text-emerald-800 leading-snug">
+                              Save up to 15% on daily kitchen staples.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => navigate(PATHS.survey)}
+                              className="mt-2 inline-flex items-center text-[11px] font-bold text-emerald-700 hover:underline"
+                            >
+                              Learn More →
+                            </button>
+                          </div>
                         </div>
                       </aside>
 
                       {/* Right Product Grid */}
-                      <div className="lg:col-span-9 space-y-10">
+                      <div className="lg:col-span-9 space-y-8">
+                        {/* Compact Top Filter Strip */}
+                        <div className="flex flex-wrap items-center gap-2 border-b border-emerald-100 pb-3">
+                          <span className="rounded-full bg-emerald-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs">
+                            Whole Fresh
+                          </span>
+                          <span className="rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700">
+                            Washed &amp; Cut (+₹10)
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => navigate(PATHS.bites)}
+                            className="rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700 hover:border-emerald-300"
+                          >
+                            Recipe Ready Kits
+                          </button>
+                        </div>
                         <CategoryGroup
                           icon={Leaf}
                           title="Vegetables"
