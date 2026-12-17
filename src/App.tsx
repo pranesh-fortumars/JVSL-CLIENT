@@ -1,6 +1,6 @@
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { useRoute } from '@/lib/router';
+import { useRoute, navigate, PATHS } from '@/lib/router';
 import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ShakhwalaPage } from '@/pages/ShakhwalaPage';
@@ -69,6 +69,17 @@ function AppRoutes() {
         {route.name === 'standee-preview' && <StandeePreviewPage />}
         {route.name === 'super-app' && <SuperAppHubPage />}
       </main>
+      {route.name !== 'launch' && (
+        <button
+          type="button"
+          onClick={() => navigate(PATHS.launch)}
+          className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full border border-emerald-300/60 bg-[#064E35] px-4 py-2 text-xs font-extrabold text-white shadow-lg hover:bg-emerald-900 transition-all"
+          title="New to JVLSD? View Launch 2027 & Sign In"
+        >
+          <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+          New to JVLSD? · Launch 2027
+        </button>
+      )}
       <Footer />
     </div>
   );

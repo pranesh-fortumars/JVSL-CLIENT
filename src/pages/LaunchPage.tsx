@@ -71,6 +71,13 @@ export function LaunchPage() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => navigate(PATHS.login)}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#064E35] shadow-md hover:bg-emerald-50 transition-all"
+                >
+                  Sign In / Sign Up
+                </button>
+                <button
+                  type="button"
                   onClick={() => navigate(PATHS.order)}
                   className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition-all"
                 >
@@ -204,6 +211,30 @@ export function LaunchPage() {
             >
               Take the Kitchen Survey <ArrowRight className="h-3.5 w-3.5" />
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 3-Step How It Works */}
+      <section className="container-page pb-10">
+        <div className="rounded-3xl border border-emerald-100 bg-white p-6 sm:p-8 shadow-soft">
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#064E35] text-center">
+            How JVLSD-FD Works in 3 Simple Steps
+          </h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {[
+              { step: '01', title: 'Sign Up & Share Preferences', desc: 'Complete your 3-minute Household Kitchen Survey so we know your family’s exact daily & weekly needs.' },
+              { step: '02', title: 'Farm-Fresh Morning Harvest', desc: 'We procure directly from local Ahmedabad growers—zero cold-storage, zero plastic, honest weights.' },
+              { step: '03', title: 'Silent 6–9 AM Doorstep Drop', desc: 'Delivered in breathable eco-packs right before your morning kitchen routine begins.' },
+            ].map((s) => (
+              <div key={s.step} className="card-3d rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#064E35] text-xs font-extrabold text-white">
+                  {s.step}
+                </span>
+                <h3 className="mt-3 font-display text-base font-bold text-ink-950">{s.title}</h3>
+                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
