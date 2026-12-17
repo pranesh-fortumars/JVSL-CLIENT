@@ -90,36 +90,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
-        <div className="container-page space-y-10">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow">Why We Are Here</span>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
-              More Than Groceries, A Healthier, Happier Tomorrow
-            </h2>
-            <p className="mt-2 text-sm text-ink-600">
-              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
-                  {item.icon}
-                </span>
-                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
-                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       {/* Story */}
       <section className="py-16 sm:py-20">
@@ -164,36 +135,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
-        <div className="container-page space-y-10">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow">Why We Are Here</span>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
-              More Than Groceries, A Healthier, Happier Tomorrow
-            </h2>
-            <p className="mt-2 text-sm text-ink-600">
-              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
-                  {item.icon}
-                </span>
-                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
-                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       {/* Vision / Mission / Purpose */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0c2e1f] via-[#113a27] to-[#071d13] py-20 text-white sm:py-28">
@@ -239,36 +181,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
-        <div className="container-page space-y-10">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow">Why We Are Here</span>
-            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
-              More Than Groceries, A Healthier, Happier Tomorrow
-            </h2>
-            <p className="mt-2 text-sm text-ink-600">
-              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
-                  {item.icon}
-                </span>
-                <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
-                <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       {/* Values */}
       <section className="py-20 sm:py-28">
@@ -307,16 +220,16 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
+      {/* Our Farm-to-Kitchen Promise (Below Benefits To Your Health, Wallet & Mother Earth) */}
       <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
         <div className="container-page space-y-10">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow">Why We Are Here</span>
+            <span className="eyebrow">Our Farm-to-Kitchen Promise</span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
-              More Than Groceries, A Healthier, Happier Tomorrow
+              Built for Ahmedabad Households, Backed by Local Growers
             </h2>
             <p className="mt-2 text-sm text-ink-600">
-              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+              Every order is planned around your family’s actual kitchen rhythm—eliminating middlemen, cold-storage delays, and single-use plastic.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -337,6 +250,8 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+
 
       {/* Future-ready */}
       <section className="pb-24">
@@ -368,27 +283,27 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Why We Are Here & How JVLSD-FD Fixes It (Reference Design) */}
-      <section className="py-12 bg-[#FFF9F0] border-y border-[#064E35]/10">
-        <div className="container-page space-y-10">
+      {/* How We Deliver Value (Distinct 2nd Section) */}
+      <section className="py-12 bg-white border-y border-[#064E35]/10">
+        <div className="container-page space-y-8">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="eyebrow">Why We Are Here</span>
+            <span className="eyebrow">Trust · Quality · Fairness</span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
-              More Than Groceries, A Healthier, Happier Tomorrow
+              How JVLSD-FD Protects Your Kitchen &amp; Wallet
             </h2>
             <p className="mt-2 text-sm text-ink-600">
-              365 days a year without a holiday—we reduce daily kitchen stress, eliminate fridge overload, and deliver farm-fresh produce in zero-plastic breathable packs.
+              Transparent mandi-beating pricing, fair grower payouts, and a 20-minute unboxing freshness guarantee on every morning drop.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: '🌅', title: 'Next-Day Morning Harvest', desc: 'Order before evening cutoff; delivered fresh 8–9 AM.' },
-              { icon: '⚖️', title: 'Right-Sized 250g / 500g Packs', desc: 'Convenient packs with easy multipliers to prevent spoilage.' },
-              { icon: '🥛', title: 'Amul Daily Dairy', desc: 'Official Amul milk, curd, buttermilk & paneer at MRP-synced pricing.' },
-              { icon: '🌱', title: 'Zero-Plastic Breathable Packs', desc: 'Eco-friendly, biodegradable packaging for longer freshness.' },
+              { icon: '🤝', title: 'Direct Grower Fairness', desc: 'Regional Ahmedabad farmers receive fair, predictable pricing without middlemen.' },
+              { icon: '🛡️', title: '20-Min Unboxing Guarantee', desc: 'Instant replacement or wallet credit if any item falls short of fresh standards.' },
+              { icon: '💸', title: '₹0 Hidden / Surge Fees', desc: 'No platform, handling, or rain-surge fees—what you see is what you pay.' },
+              { icon: '❄️', title: 'Zero Cold-Storage Delays', desc: 'Harvested to your exact pre-order and delivered within hours.' },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xs hover:border-emerald-300 transition-all">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF5E9] text-lg border border-[#064E35]/15 mb-3">
+              <div key={item.title} className="rounded-2xl border border-emerald-100 bg-[#FAF8F2] p-5 shadow-2xs hover:border-emerald-300 transition-all">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-lg border border-[#064E35]/15 mb-3">
                   {item.icon}
                 </span>
                 <h3 className="font-display text-sm font-bold text-emerald-950">{item.title}</h3>
