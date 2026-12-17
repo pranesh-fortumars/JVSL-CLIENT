@@ -42,13 +42,15 @@ export function LaunchPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-                Your Family&apos;s Extended Hand for a Planned Kitchen
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.12] tracking-tight text-white">
+                Your Family&apos;s Extended Hand for a{' '}
+                <span className="text-amber-300">Planned Kitchen</span>
               </h1>
-              <p className="text-base sm:text-lg font-medium text-emerald-100">
-                Fresh Food · Fresh Choices · Brighter Tomorrows — <span className="italic text-amber-200">Freshness Delivers Happiness</span>
+              <p className="text-base sm:text-lg font-medium text-emerald-50/90 max-w-xl leading-relaxed">
+                Fresh Food · Fresh Choices · Brighter Tomorrows —{' '}
+                <span className="italic text-amber-200 font-semibold">Freshness Delivers Happiness</span>
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -84,15 +86,49 @@ export function LaunchPage() {
                   Explore Fresh Catalogue
                 </button>
               </div>
+
+              {/* 3-Stat Glassmorphic Highlight Strip */}
+              <div className="grid grid-cols-3 gap-3 pt-4">
+                {[
+                  { val: '15%', label: 'Launch Cashback' },
+                  { val: '₹0', label: 'Hidden / Surge Fees' },
+                  { val: '6–9 AM', label: 'Silent Morning Drop' },
+                ].map((st) => (
+                  <div key={st.label} className="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md px-3 py-2.5 text-center">
+                    <div className="font-display text-lg sm:text-xl font-extrabold text-amber-300">{st.val}</div>
+                    <div className="text-[11px] font-medium text-emerald-100">{st.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="card-3d overflow-hidden rounded-3xl border-4 border-white/20 bg-white/10 shadow-2xl">
+            <div className="lg:col-span-5 relative space-y-3">
+              <div className="absolute -inset-3 rounded-[2rem] bg-amber-400/15 blur-2xl pointer-events-none" />
+              <div className="card-3d relative overflow-hidden rounded-3xl border-2 border-white/25 bg-white/10 shadow-2xl">
+                <span className="absolute right-3 top-3 z-10 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#064E35] shadow-md">
+                  Free Delivery up to 5 km*
+                </span>
                 <img
                   src="/images/fresh-daily-hero.jpg"
                   alt="JVLSD Fresh Daily Direct Delivery"
-                  className="h-72 sm:h-80 w-full object-cover"
+                  className="h-72 sm:h-84 w-full object-cover"
                 />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#064E35]/90 via-[#064E35]/40 to-transparent p-4">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                    Farm-to-Home · 6:00 – 9:00 AM
+                  </p>
+                  <p className="text-xs text-white/90 mt-0.5">
+                    Breathable zero-plastic packs · Honest mandi-beating weights
+                  </p>
+                </div>
+              </div>
+              <div className="relative grid grid-cols-2 gap-3 text-[11px] font-semibold text-emerald-100">
+                <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+                  🔒 100% OTP Protected
+                </div>
+                <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+                  ⏱️ 20-Min Unboxing Guarantee
+                </div>
               </div>
             </div>
           </div>
@@ -235,6 +271,76 @@ export function LaunchPage() {
                 <p className="mt-1.5 text-xs text-ink-600 leading-relaxed">{s.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mascot Banner + 10-Min App Comparison */}
+      <section className="container-page pb-14 grid gap-6 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-6 card-3d overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-soft flex flex-col">
+          <div className="relative h-56 sm:h-64 overflow-hidden bg-emerald-50">
+            <img
+              src="/images/about-planned-procurement.jpg"
+              alt="JVLSD Farm-to-Home Harvest"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#064E35]/85 via-transparent to-transparent flex items-end p-5">
+              <div className="text-white">
+                <span className="inline-block rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#064E35]">
+                  Direct Farm Harvest
+                </span>
+                <h3 className="mt-1.5 font-display text-lg font-extrabold">
+                  Zero Cold-Storage. Zero Plastic.
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div className="p-5 flex-1 flex flex-col justify-between">
+            <p className="text-xs text-ink-700 leading-relaxed">
+              Every morning, our local Ahmedabad farm partners harvest to your exact pre-order—packed in breathable eco-bags with honest weights and zero hidden surcharges.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {['Memnagar', 'Gurukul', 'Navrangpura', 'Satellite', 'Bodakdev', 'Bopal'].map((area) => (
+                <span key={area} className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-[#064E35]">
+                  {area}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 rounded-3xl border border-emerald-200 bg-white p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+              Honest Pricing Promise
+            </span>
+            <h3 className="mt-1 font-display text-xl font-extrabold text-[#064E35]">
+              JVLSD-FD vs. 10-Min Quick-Commerce Apps
+            </h3>
+            <div className="mt-4 space-y-2.5 text-xs">
+              {[
+                { label: 'Handling & Platform Fees', jvlsd: '₹0.00', other: '+₹15 to ₹25' },
+                { label: 'Rain / Surge Fees', jvlsd: '₹0.00', other: '+₹15 to ₹25' },
+                { label: 'Packaging Type', jvlsd: 'Breathable Zero-Plastic', other: 'Single-Use Plastic' },
+                { label: 'Freshness Source', jvlsd: 'Morning Farm Harvest', other: 'Dark-Store Cold Storage' },
+              ].map((row) => (
+                <div key={row.label} className="grid grid-cols-3 items-center rounded-xl bg-stone-50/80 px-3 py-2.5 border border-ink-100">
+                  <span className="font-semibold text-ink-800">{row.label}</span>
+                  <span className="text-center font-extrabold text-emerald-700">{row.jvlsd}</span>
+                  <span className="text-right text-ink-400 line-through">{row.other}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-5 flex items-center justify-between rounded-2xl bg-emerald-50 px-4 py-3 border border-emerald-200">
+            <span className="text-xs font-bold text-[#064E35]">Ready to join the Jan 2027 Launch?</span>
+            <button
+              type="button"
+              onClick={() => navigate(PATHS.login)}
+              className="rounded-xl bg-[#064E35] px-4 py-2 text-xs font-extrabold text-white hover:bg-emerald-900 transition-colors"
+            >
+              Sign Up Free →
+            </button>
           </div>
         </div>
       </section>
