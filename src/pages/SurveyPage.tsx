@@ -811,7 +811,7 @@ export function SurveyPage() {
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-300">
                       <HeartPulse className="h-3.5 w-3.5" /> Seasonal Health &amp; Botanical Guidance
                     </span>
-                    <h2 className="mt-2 font-display text-lg sm:text-xl font-bold">
+                    <h2 className="mt-2 font-display text-lg sm:text-xl font-bold text-white">
                       Ayurvedic &amp; Seasonal Schedule Breakdown
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm text-emerald-100/80">
@@ -1184,7 +1184,7 @@ function ProductSection({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
         {products.map((p) => {
           const qty = selections[p.id]?.quantity || '';
           const freq = selections[p.id]?.frequency ?? 'weekly';
@@ -1197,10 +1197,10 @@ function ProductSection({
           return (
             <div
               key={p.id}
-              className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition-all duration-200 hover:shadow-card hover:-translate-y-0.5 ${
+              className={`card-3d flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
                 active
-                  ? 'border-brand-400 shadow-soft ring-1 ring-brand-300'
-                  : 'border-ink-100 hover:border-brand-200'
+                  ? 'border-emerald-600 shadow-md ring-1 ring-emerald-500/40'
+                  : 'border-ink-100 hover:border-emerald-300'
               }`}
             >
               <div>
