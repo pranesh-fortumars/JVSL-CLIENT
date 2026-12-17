@@ -24,9 +24,15 @@ import { navigate, PATHS } from '@/lib/router';
 export function LaunchPage() {
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
-      {/* Top Launch Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#064E35] via-[#0B6B49] to-[#138057] text-white">
-        <div className="container-page py-10 sm:py-14">
+      {/* Top Launch Banner (Full-bleed blended background like Home Page) */}
+      <section className="relative overflow-hidden bg-[#064E35] text-white">
+        <img
+          src="/images/fresh-daily-hero.jpg"
+          alt="JVLSD Fresh Daily Background"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#064E35]/95 via-[#064E35]/85 to-[#064E35]/55" />
+        <div className="relative container-page py-10 sm:py-14">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-200">
@@ -341,6 +347,34 @@ export function LaunchPage() {
             >
               Sign Up Free →
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Standout Pre-Launch Early Bird Perks */}
+      <section className="container-page pb-14">
+        <div className="rounded-3xl bg-gradient-to-r from-[#064E35] to-[#0E6E4B] p-6 sm:p-10 text-white shadow-lift">
+          <div className="grid gap-6 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-8 space-y-2">
+              <span className="inline-block rounded-full bg-amber-400 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#064E35]">
+                Jan 2027 Early Bird Rewards
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
+                Join Before Launch &amp; Unlock Priority Morning Slots
+              </h2>
+              <p className="text-xs sm:text-sm text-emerald-100 max-w-2xl leading-relaxed">
+                Families who complete their Kitchen Survey and sign up early receive 15% launch wallet cashback, ₹0 delivery up to 5 km during launch month, and referral loyalty points on every continuous week.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => navigate(PATHS.login)}
+                className="rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-[#064E35] shadow-md hover:bg-amber-300 transition-all"
+              >
+                Create Free Account →
+              </button>
+            </div>
           </div>
         </div>
       </section>
