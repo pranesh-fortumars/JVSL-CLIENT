@@ -7,6 +7,7 @@ import { ShakhwalaPage } from '@/pages/ShakhwalaPage';
 import { FreshDailyPage } from '@/pages/FreshDailyPage';
 import { BitesPage } from '@/pages/BitesPage';
 import { SurveyPage } from '@/pages/SurveyPage';
+import { LaunchPage } from '@/pages/LaunchPage';
 import { OrderPage } from '@/pages/OrderPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { AdminPage } from '@/pages/AdminPage';
@@ -56,6 +57,7 @@ function AppRoutes() {
         {route.name === 'fresh-daily' && <FreshDailyPage />}
         {route.name === 'bites' && <BitesPage />}
         {route.name === 'survey' && <SurveyPage />}
+        {route.name === 'launch' && <LaunchPage />}
         {route.name === 'order' && <OrderPage />}
         {route.name === 'contact' && <ContactPage />}
         {route.name === 'login' && <LoginPage />}

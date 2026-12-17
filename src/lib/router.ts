@@ -7,6 +7,7 @@ export type Route =
   | { name: 'fresh-daily' }
   | { name: 'bites' }
   | { name: 'survey' }
+  | { name: 'launch' }
   | { name: 'order' }
   | { name: 'contact' }
   | { name: 'login' }
@@ -27,6 +28,7 @@ const ROUTES: Record<string, Route> = {
   '/fresh-daily': { name: 'fresh-daily' },
   '/bites': { name: 'bites' },
   '/survey': { name: 'survey' },
+  '/launch': { name: 'launch' },
   '/order': { name: 'order' },
   '/contact': { name: 'contact' },
   '/login': { name: 'login' },
@@ -75,6 +77,7 @@ export const PATHS = {
   freshDaily: '/fresh-daily',
   bites: '/bites',
   survey: '/survey',
+  launch: '/launch',
   order: '/order',
   contact: '/contact',
   login: '/login',
