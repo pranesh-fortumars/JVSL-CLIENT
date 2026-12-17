@@ -300,7 +300,7 @@ export function OrderPage() {
       </section>
 
       <section className="py-8 sm:py-12">
-        <div className="container-page grid gap-8 lg:grid-cols-[1fr_22rem]">
+        <div className={`container-page ${step === 'browse' ? '' : 'grid gap-8 lg:grid-cols-[1fr_22rem]'}`}>
           <div>
             {loadError && (
               <div className="rounded-2xl bg-red-50 p-5 text-red-700">{loadError}</div>
@@ -1230,7 +1230,7 @@ export function OrderPage() {
           </div>
 
           {/* Cart summary */}
-          <aside className="lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start">
+          <aside className={step === 'browse' ? 'hidden' : 'lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:self-start'}>
             <div className="card p-5">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink-900">
                 <ShoppingBasket className="h-5 w-5 text-brand-600" /> Your basket
