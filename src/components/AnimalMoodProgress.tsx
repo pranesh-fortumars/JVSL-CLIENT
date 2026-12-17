@@ -43,29 +43,20 @@ function BearMascotSVG({ mood }: { mood: AnimalMood }) {
   const isWorried = mood === 'worried';
 
   return (
-    <svg viewBox="0 0 64 64" className="h-12 w-12 shrink-0 drop-shadow-xs" aria-hidden="true">
-      {/* Ears */}
+    <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0 drop-shadow-xs" aria-hidden="true">
       <circle cx="16" cy="18" r="8" fill="#C68B59" stroke="#5C3A21" strokeWidth="2" />
       <circle cx="16" cy="18" r="4" fill="#F3D5B5" />
       <circle cx="48" cy="18" r="8" fill="#C68B59" stroke="#5C3A21" strokeWidth="2" />
       <circle cx="48" cy="18" r="4" fill="#F3D5B5" />
-
-      {/* Head */}
       <circle cx="32" cy="34" r="20" fill="#D49B6A" stroke="#5C3A21" strokeWidth="2" />
-
-      {/* Snout */}
       <ellipse cx="32" cy="39" rx="9" ry="7" fill="#F6E2CE" />
       <ellipse cx="32" cy="36" rx="3.5" ry="2.5" fill="#4A2E1B" />
-
-      {/* Blush */}
       {(isHappy || mood === 'calm') && (
         <>
           <circle cx="19" cy="37" r="3" fill="#F48FB1" opacity="0.6" />
           <circle cx="45" cy="37" r="3" fill="#F48FB1" opacity="0.6" />
         </>
       )}
-
-      {/* Eyes & Eyebrows */}
       {isAngry ? (
         <>
           <line x1="20" y1="25" x2="27" y2="28" stroke="#4A2E1B" strokeWidth="2.5" strokeLinecap="round" />
@@ -89,12 +80,8 @@ function BearMascotSVG({ mood }: { mood: AnimalMood }) {
         <>
           <circle cx="24" cy="30" r="2.4" fill="#2D1B0E" />
           <circle cx="40" cy="30" r="2.4" fill="#2D1B0E" />
-          <circle cx="24.8" cy="29.2" r="0.8" fill="#FFF" />
-          <circle cx="40.8" cy="29.2" r="0.8" fill="#FFF" />
         </>
       )}
-
-      {/* Mouth */}
       {isAngry ? (
         <path d="M27 43 Q32 39 37 43" fill="none" stroke="#4A2E1B" strokeWidth="2" strokeLinecap="round" />
       ) : isWorried ? (
@@ -104,22 +91,92 @@ function BearMascotSVG({ mood }: { mood: AnimalMood }) {
       ) : (
         <path d="M29 41 Q32 43 35 41" fill="none" stroke="#4A2E1B" strokeWidth="2" strokeLinecap="round" />
       )}
+    </svg>
+  );
+}
 
-      {/* Sparkles / Hug Hearts */}
+function SealEmotionSVG({ mood }: { mood: AnimalMood }) {
+  const isAngry = mood === 'angry' || mood === 'frustrated';
+  const isHappy = mood === 'happy' || mood === 'excited' || mood === 'hug';
+  const isWorried = mood === 'worried';
+  const isCurious = mood === 'curious';
+
+  return (
+    <svg viewBox="0 0 64 64" className="h-12 w-12 shrink-0 drop-shadow-xs" aria-hidden="true">
+      {/* Outer Gold & Forest-Green JVLSD Seal Ring */}
+      <circle cx="32" cy="32" r="30" fill="#064E35" stroke="#C9A227" strokeWidth="2.5" />
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#D4AF37" strokeWidth="1" strokeDasharray="3 2.5" opacity="0.85" />
+
+      {/* Warm Ivory Seal Face */}
+      <circle cx="32" cy="32" r="20" fill="#FFFDF5" stroke="#C9A227" strokeWidth="1.5" />
+
+      {/* Blush */}
+      {(isHappy || mood === 'calm') && (
+        <>
+          <circle cx="21" cy="35" r="2.8" fill="#F48FB1" opacity="0.5" />
+          <circle cx="43" cy="35" r="2.8" fill="#F48FB1" opacity="0.5" />
+        </>
+      )}
+
+      {/* Eyes & Eyebrows */}
+      {isAngry ? (
+        <>
+          <line x1="21" y1="25" x2="28" y2="28" stroke="#064E35" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="43" y1="25" x2="36" y2="28" stroke="#064E35" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="24.5" cy="30" r="2.1" fill="#064E35" />
+          <circle cx="39.5" cy="30" r="2.1" fill="#064E35" />
+        </>
+      ) : isWorried ? (
+        <>
+          <line x1="21" y1="27" x2="27" y2="25" stroke="#064E35" strokeWidth="2" strokeLinecap="round" />
+          <line x1="43" y1="27" x2="37" y2="25" stroke="#064E35" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="24.5" cy="30" r="2.2" fill="#064E35" />
+          <circle cx="39.5" cy="30" r="2.2" fill="#064E35" />
+        </>
+      ) : isCurious ? (
+        <>
+          <path d="M21 26 Q24.5 23 28 26" fill="none" stroke="#064E35" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="24.5" cy="30" r="2.2" fill="#064E35" />
+          <circle cx="39.5" cy="30" r="2.2" fill="#064E35" />
+        </>
+      ) : isHappy ? (
+        <>
+          <path d="M21 30 Q24.5 26 28 30" fill="none" stroke="#064E35" strokeWidth="2.3" strokeLinecap="round" />
+          <path d="M36 30 Q39.5 26 43 30" fill="none" stroke="#064E35" strokeWidth="2.3" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M21 30 Q24.5 32.5 28 30" fill="none" stroke="#064E35" strokeWidth="2" strokeLinecap="round" />
+          <path d="M36 30 Q39.5 32.5 43 30" fill="none" stroke="#064E35" strokeWidth="2" strokeLinecap="round" />
+        </>
+      )}
+
+      {/* Mouth */}
+      {isAngry ? (
+        <path d="M26 41 Q32 37 38 41" fill="none" stroke="#064E35" strokeWidth="2.1" strokeLinecap="round" />
+      ) : isWorried ? (
+        <path d="M27 40 Q32 38 37 40" fill="none" stroke="#064E35" strokeWidth="2" strokeLinecap="round" />
+      ) : isHappy ? (
+        <path d="M25 37 Q32 44 39 37" fill="none" stroke="#064E35" strokeWidth="2.3" strokeLinecap="round" />
+      ) : (
+        <path d="M28 38 Q32 41 36 38" fill="none" stroke="#064E35" strokeWidth="2" strokeLinecap="round" />
+      )}
+
+      {/* Gold Sparkles / Anger Accent */}
       {mood === 'hug' && (
         <>
-          <text x="5" y="15" fontSize="11">💛</text>
-          <text x="50" y="15" fontSize="11">🤗</text>
+          <text x="5" y="15" fontSize="10">💛</text>
+          <text x="49" y="15" fontSize="10">🙏</text>
         </>
       )}
       {mood === 'excited' && (
         <>
-          <text x="4" y="14" fontSize="10">✨</text>
-          <text x="50" y="14" fontSize="10">✨</text>
+          <text x="5" y="14" fontSize="10">✨</text>
+          <text x="49" y="14" fontSize="10">✨</text>
         </>
       )}
       {mood === 'angry' && (
-        <text x="49" y="15" fontSize="11">💢</text>
+        <text x="48" y="15" fontSize="10">💢</text>
       )}
     </svg>
   );
@@ -138,7 +195,10 @@ export const AnimalMoodProgress: React.FC<AnimalMoodProgressProps> = ({
   return (
     <div className={`rounded-2xl border p-3.5 shadow-xs transition-all ${state.bgTone}`}>
       <div className="flex items-center gap-3">
-        <BearMascotSVG mood={state.mood} />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <SealEmotionSVG mood={state.mood} />
+          <BearMascotSVG mood={state.mood} />
+        </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-extrabold tracking-tight">{title}</span>
