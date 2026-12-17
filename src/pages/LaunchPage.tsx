@@ -76,6 +76,20 @@ export function LaunchPage() {
                 Fresh Food · Fresh Choices · Brighter Tomorrows —{' '}
                 <span className="italic text-[#0B6B49] font-semibold">Freshness Delivers Happiness</span>
               </p>
+              <ul className="space-y-1.5 text-xs sm:text-sm font-semibold text-[#173D30]">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <span>Harvested fresh every morning — zero cold-storage delays</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <span>Breathable zero-plastic packs at ₹0 extra charge</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <span>Transparent mandi-beating prices with ₹0 hidden or surge fees</span>
+                </li>
+              </ul>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-[#064E35]/15 px-3.5 py-1.5 text-xs font-bold text-[#064E35]">
@@ -146,12 +160,18 @@ export function LaunchPage() {
                   </p>
                 </div>
               </div>
-              <div className="relative grid grid-cols-2 gap-3 text-[11px] font-bold text-[#064E35]">
+              <div className="relative grid grid-cols-2 gap-2.5 text-[11px] font-bold text-[#064E35]">
                 <div className="rounded-xl border border-[#064E35]/15 bg-white/85 px-3 py-2 text-center shadow-2xs backdrop-blur-sm">
                   🔒 100% OTP Protected
                 </div>
                 <div className="rounded-xl border border-[#064E35]/15 bg-white/85 px-3 py-2 text-center shadow-2xs backdrop-blur-sm">
                   ⏱️ 20-Min Unboxing Guarantee
+                </div>
+                <div className="rounded-xl border border-[#064E35]/15 bg-white/85 px-3 py-2 text-center shadow-2xs backdrop-blur-sm">
+                  🥬 Morning Farm Harvest
+                </div>
+                <div className="rounded-xl border border-[#064E35]/15 bg-white/85 px-3 py-2 text-center shadow-2xs backdrop-blur-sm">
+                  🥛 Official Amul Daily Dairy
                 </div>
               </div>
             </div>
