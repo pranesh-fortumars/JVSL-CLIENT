@@ -1451,7 +1451,7 @@ function CategoryGroup({
               aria-disabled={!selectable}
             >
               <div
-                className="relative h-44 sm:h-48 w-full overflow-hidden bg-ink-100 cursor-pointer"
+                className="relative h-28 sm:h-32 w-full overflow-hidden bg-ink-100 cursor-pointer"
                 onClick={() => onPreview(p)}
                 title="Click to view large preview"
               >
