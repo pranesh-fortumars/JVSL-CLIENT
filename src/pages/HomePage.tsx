@@ -59,7 +59,7 @@ export function HomePage() {
         />
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
-          <div className="max-w-2xl space-y-5">
+          <div className="mx-auto max-w-2xl space-y-5 text-center lg:mx-0 lg:text-left">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF5E9]/95 px-3.5 py-1.5 text-xs font-bold text-[#064E35] border border-[#064E35]/20 shadow-2xs">
               JVLSD-FD · Fresh Daily Direct · Franchisee of Shakhwala.com
             </span>
