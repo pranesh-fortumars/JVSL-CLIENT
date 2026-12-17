@@ -514,17 +514,18 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          {/* Regional Community Recipe Portion Calculator: Controlled by Admin Toggle (Invisible when false) */}
-          {featureConfig?.recipe_portion_boxes_active && (
+          {/* Regional Community Recipe Portion Calculator: Visible by default unless disabled in Admin */}
+          {featureConfig?.recipe_portion_boxes_active !== false && (
             <div className="mt-16 max-w-6xl mx-auto">
               <Reveal delay={150}>
+                <KitchenEmpathyBanner />
                 <RecipePortionCalculator />
               </Reveal>
             </div>
           )}
 
-          {/* Regional Community Recipe Video Blog: Controlled by Admin Toggle (Invisible when false) */}
-          {featureConfig?.regional_community_blog_active && (
+          {/* Regional Community Recipe Video Blog: Visible by default unless disabled in Admin */}
+          {featureConfig?.regional_community_blog_active !== false && (
             <div className="mt-16 max-w-6xl mx-auto">
               <Reveal delay={165}>
                 <RegionalCommunityRecipeBlog />
