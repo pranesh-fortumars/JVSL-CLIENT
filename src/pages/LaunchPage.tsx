@@ -24,47 +24,47 @@ import { navigate, PATHS } from '@/lib/router';
 export function LaunchPage() {
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
-      {/* Top Launch Banner (Full-bleed blended background like Home Page) */}
-      <section className="relative overflow-hidden bg-[#064E35] text-white">
+      {/* Top Launch Banner (Light-to-medium fresh green with blended background) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#EAF5E9] via-[#D7EED6] to-[#C2E6C0] text-[#064E35]">
         <img
           src="/images/fresh-daily-hero.jpg"
           alt="JVLSD Fresh Daily Background"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#064E35]/95 via-[#064E35]/85 to-[#064E35]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#EAF5E9]/95 via-[#D7EED6]/85 to-[#C2E6C0]/70" />
         <div className="relative container-page py-10 sm:py-14">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#064E35]/15 pb-6">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-200">
+              <p className="text-xs font-extrabold uppercase tracking-widest text-[#0B6B49]">
                 JVLSD-FD · Fresh Daily Direct · Franchisee of Shakhwala.com
               </p>
-              <p className="mt-1 text-sm text-emerald-100">
+              <p className="mt-1 text-sm text-[#173D30]">
                 Planned Kitchen. Healthier Homes. Happier Lives.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-300/40 bg-amber-400/20 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-amber-200 shadow-sm">
-              <Sparkles className="h-4 w-4 text-amber-300" />
+            <div className="inline-flex items-center gap-2 rounded-2xl border border-[#064E35]/20 bg-white/80 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35] shadow-sm">
+              <Sparkles className="h-4 w-4 text-emerald-700" />
               Coming January 2027 · To Your Neighbourhood
             </div>
           </div>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.12] tracking-tight text-white">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.12] tracking-tight text-[#064E35]">
                 Your Family&apos;s Extended Hand for a{' '}
-                <span className="text-amber-300">Planned Kitchen</span>
+                <span className="text-[#16794B] underline decoration-amber-400/70 decoration-4 underline-offset-4">Planned Kitchen</span>
               </h1>
-              <p className="text-base sm:text-lg font-medium text-emerald-50/90 max-w-xl leading-relaxed">
+              <p className="text-base sm:text-lg font-medium text-[#173D30] max-w-xl leading-relaxed">
                 Fresh Food · Fresh Choices · Brighter Tomorrows —{' '}
-                <span className="italic text-amber-200 font-semibold">Freshness Delivers Happiness</span>
+                <span className="italic text-[#0B6B49] font-semibold">Freshness Delivers Happiness</span>
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold">
-                  <MapPin className="h-3.5 w-3.5 text-amber-300" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-[#064E35]/15 px-3.5 py-1.5 text-xs font-bold text-[#064E35]">
+                  <MapPin className="h-3.5 w-3.5 text-emerald-700" />
                   Memnagar · Gurukul &amp; Nearby Neighbourhoods
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 text-[#064E35] px-3.5 py-1.5 text-xs font-extrabold">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#064E35] text-white px-3.5 py-1.5 text-xs font-extrabold">
                   ₹0 Extra Charge for Breathable Zero-Plastic Packaging
                 </span>
               </div>
@@ -73,21 +73,21 @@ export function LaunchPage() {
                 <button
                   type="button"
                   onClick={() => navigate(PATHS.survey)}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-[#064E35] shadow-md hover:bg-amber-300 transition-all"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#064E35] px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-900 transition-all"
                 >
                   Take the Kitchen Survey <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate(PATHS.login)}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#064E35] shadow-md hover:bg-emerald-50 transition-all"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-white border border-[#064E35]/20 px-6 py-3.5 text-sm font-extrabold text-[#064E35] shadow-md hover:bg-emerald-50 transition-all"
                 >
                   Sign In / Sign Up
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate(PATHS.order)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition-all"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-[#064E35]/25 bg-white/60 px-6 py-3.5 text-sm font-bold text-[#064E35] hover:bg-white transition-all"
                 >
                   Explore Fresh Catalogue
                 </button>
@@ -100,9 +100,9 @@ export function LaunchPage() {
                   { val: '₹0', label: 'Hidden / Surge Fees' },
                   { val: '6–9 AM', label: 'Silent Morning Drop' },
                 ].map((st) => (
-                  <div key={st.label} className="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md px-3 py-2.5 text-center">
-                    <div className="font-display text-lg sm:text-xl font-extrabold text-amber-300">{st.val}</div>
-                    <div className="text-[11px] font-medium text-emerald-100">{st.label}</div>
+                  <div key={st.label} className="rounded-2xl border border-[#064E35]/15 bg-white/75 backdrop-blur-md px-3 py-2.5 text-center shadow-2xs">
+                    <div className="font-display text-lg sm:text-xl font-extrabold text-[#064E35]">{st.val}</div>
+                    <div className="text-[11px] font-semibold text-[#173D30]">{st.label}</div>
                   </div>
                 ))}
               </div>
@@ -353,16 +353,16 @@ export function LaunchPage() {
 
       {/* Standout Pre-Launch Early Bird Perks */}
       <section className="container-page pb-14">
-        <div className="rounded-3xl bg-gradient-to-r from-[#064E35] to-[#0E6E4B] p-6 sm:p-10 text-white shadow-lift">
+        <div className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-[#EAF5E9] via-[#D7EED6] to-[#C2E6C0] p-6 sm:p-10 text-[#064E35] shadow-lift">
           <div className="grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-8 space-y-2">
-              <span className="inline-block rounded-full bg-amber-400 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#064E35]">
+              <span className="inline-block rounded-full bg-[#064E35] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
                 Jan 2027 Early Bird Rewards
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#064E35]">
                 Join Before Launch &amp; Unlock Priority Morning Slots
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-100 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#173D30] max-w-2xl leading-relaxed">
                 Families who complete their Kitchen Survey and sign up early receive 15% launch wallet cashback, ₹0 delivery up to 5 km during launch month, and referral loyalty points on every continuous week.
               </p>
             </div>
@@ -370,7 +370,7 @@ export function LaunchPage() {
               <button
                 type="button"
                 onClick={() => navigate(PATHS.login)}
-                className="rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-[#064E35] shadow-md hover:bg-amber-300 transition-all"
+                className="rounded-2xl bg-[#064E35] px-6 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-900 transition-all"
               >
                 Create Free Account →
               </button>
