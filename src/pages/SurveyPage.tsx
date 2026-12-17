@@ -550,7 +550,7 @@ export function SurveyPage() {
                         value={dietOtherText}
                         onChange={(e) => setDietOtherText(e.target.value)}
                         placeholder="Please specify other food preference..."
-                        className="input w-full text-xs mt-2"
+                        className="input w-full text-sm mt-2"
                       />
                     )}
                   </div>
@@ -594,7 +594,7 @@ export function SurveyPage() {
                         value={challengeOtherText}
                         onChange={(e) => setChallengeOtherText(e.target.value)}
                         placeholder="Please specify other kitchen challenge..."
-                        className="input w-full text-xs mt-2"
+                        className="input w-full text-sm mt-2"
                       />
                     )}
                   </div>
@@ -692,13 +692,13 @@ export function SurveyPage() {
                         <Clock className="h-4 w-4 text-emerald-600" />
                         Morning Slot &amp; Drop
                       </p>
-                      <select value={morningSlotPref} onChange={(e) => setMorningSlotPref(e.target.value)} className="input w-full text-xs">
+                      <select value={morningSlotPref} onChange={(e) => setMorningSlotPref(e.target.value)} className="input w-full text-sm">
                         <option>6:00 AM – 7:00 AM</option>
                         <option>7:00 AM – 8:00 AM</option>
                         <option>8:00 AM – 9:00 AM</option>
                         <option>No preference</option>
                       </select>
-                      <select value={doorstepDropPref} onChange={(e) => setDoorstepDropPref(e.target.value)} className="input w-full text-xs">
+                      <select value={doorstepDropPref} onChange={(e) => setDoorstepDropPref(e.target.value)} className="input w-full text-sm">
                         <option>Silent bag drop – No bell</option>
                         <option>Ring bell / Direct handover</option>
                         <option>Leave with security</option>
@@ -707,7 +707,7 @@ export function SurveyPage() {
 
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
                       <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">Subscription Interest</p>
-                      <select value={subscriptionPref} onChange={(e) => setSubscriptionPref(e.target.value)} className="input w-full text-xs">
+                      <select value={subscriptionPref} onChange={(e) => setSubscriptionPref(e.target.value)} className="input w-full text-sm">
                         <option>One-time orders</option>
                         <option>Daily</option>
                         <option>Weekly</option>
@@ -1197,7 +1197,7 @@ function ProductSection({
           return (
             <div
               key={p.id}
-              className={`card-3d flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+              className={`card-3d flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
                 active
                   ? 'border-emerald-600 shadow-md ring-1 ring-emerald-500/40'
                   : 'border-ink-100 hover:border-emerald-300'
