@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Leaf,
   Apple,
@@ -18,10 +19,27 @@ import {
   Globe,
   ArrowRight,
   Sparkles,
+  ChevronDown,
+  Calculator,
 } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
 
+const LAUNCH_PINS: Record<string, string> = {
+  '380052': 'Memnagar / Gurukul — Priority Launch Zone (Free Delivery up to 5 km)',
+  '380009': 'Navrangpura — Central Hub Zone (Free Delivery up to 5 km)',
+  '380015': 'Satellite — Active Launch Zone',
+  '380054': 'Bodakdev — Active Launch Zone',
+  '380058': 'Bopal — Scheduled Launch Zone',
+  '380008': 'Maninagar — Scheduled Launch Zone',
+};
+
 export function LaunchPage() {
+  const [pinInput, setPinInput] = useState('380052');
+  const [weeklySpend, setWeeklySpend] = useState(1200);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const pinStatus = LAUNCH_PINS[pinInput.trim()];
+  const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
       {/* Top Launch Banner (Light-to-medium fresh green with blended background) */}
@@ -32,8 +50,8 @@ export function LaunchPage() {
           className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#EAF5E9]/95 via-[#D7EED6]/85 to-[#C2E6C0]/70" />
-        <div className="relative container-page py-10 sm:py-14">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#064E35]/15 pb-6">
+        <div className="relative container-page py-6 sm:py-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#064E35]/15 pb-4">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-widest text-[#0B6B49]">
                 JVLSD-FD · Fresh Daily Direct · Franchisee of Shakhwala.com
@@ -48,7 +66,7 @@ export function LaunchPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 items-center">
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.12] tracking-tight text-[#064E35]">
                 Your Family&apos;s Extended Hand for a{' '}
@@ -128,11 +146,11 @@ export function LaunchPage() {
                   </p>
                 </div>
               </div>
-              <div className="relative grid grid-cols-2 gap-3 text-[11px] font-semibold text-emerald-100">
-                <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+              <div className="relative grid grid-cols-2 gap-3 text-[11px] font-bold text-[#064E35]">
+                <div className="rounded-xl border border-[#064E35]/15 bg-white/85 px-3 py-2 text-center shadow-2xs backdrop-blur-sm">
                   🔒 100% OTP Protected
                 </div>
-                <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+                <div className="rounded-xl border border-[#064E35]/15 bg-white/85 px-3 py-2 text-center shadow-2xs backdrop-blur-sm">
                   ⏱️ 20-Min Unboxing Guarantee
                 </div>
               </div>
@@ -142,7 +160,7 @@ export function LaunchPage() {
       </section>
 
       {/* 6-Category Visual Strip */}
-      <section className="container-page py-10">
+      <section className="container-page py-6">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
             { label: 'Fresh Vegetables', Icon: Leaf, color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
@@ -164,7 +182,7 @@ export function LaunchPage() {
       </section>
 
       {/* Choose Your Plan + Why Families Trust JVLSD-FD */}
-      <section className="container-page pb-10 grid gap-6 lg:grid-cols-2">
+      <section className="container-page pb-6 grid gap-5 lg:grid-cols-2">
         <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft">
           <h2 className="font-display text-xl font-extrabold text-[#064E35]">Choose Your Plan</h2>
           <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -203,7 +221,7 @@ export function LaunchPage() {
       </section>
 
       {/* Launch Month Special + Help Us Plan Your Family's Kitchen */}
-      <section className="container-page pb-14 grid gap-6 lg:grid-cols-2">
+      <section className="container-page pb-6 grid gap-5 lg:grid-cols-2">
         <div className="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-6 shadow-soft flex flex-col justify-between">
           <div>
             <span className="inline-block rounded-full bg-amber-600 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
@@ -282,7 +300,7 @@ export function LaunchPage() {
       </section>
 
       {/* Mascot Banner + 10-Min App Comparison */}
-      <section className="container-page pb-14 grid gap-6 lg:grid-cols-12 items-stretch">
+      <section className="container-page pb-6 grid gap-5 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-6 card-3d overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-soft flex flex-col">
           <div className="relative h-56 sm:h-64 overflow-hidden bg-emerald-50">
             <img
@@ -351,8 +369,105 @@ export function LaunchPage() {
         </div>
       </section>
 
+      {/* Interactive PIN Checker + Monthly Savings Calculator */}
+      <section className="container-page pb-6 grid gap-5 lg:grid-cols-2">
+        <div className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-soft">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+            <MapPin className="h-4 w-4" /> Ahmedabad Neighbourhood Check
+          </div>
+          <h3 className="mt-1 font-display text-xl font-extrabold text-[#064E35]">
+            Check Your PIN Code Eligibility
+          </h3>
+          <div className="mt-4 flex gap-2">
+            <input
+              type="text"
+              maxLength={6}
+              value={pinInput}
+              onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ''))}
+              placeholder="Enter 6-digit PIN (e.g. 380052)"
+              className="input flex-1 text-sm font-mono font-bold"
+            />
+          </div>
+          <div className={`mt-3 rounded-2xl p-3 text-xs font-semibold border ${
+            pinStatus
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              : 'bg-amber-50 border-amber-200 text-amber-900'
+          }`}>
+            {pinStatus ?? (pinInput.length === 6 ? 'Ahmedabad PIN noted! Complete the survey to request priority expansion to your society.' : 'Enter a 6-digit Ahmedabad PIN code (e.g. 380052, 380009, 380015).')}
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-soft">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+            <Calculator className="h-4 w-4" /> Monthly Savings Estimator
+          </div>
+          <div className="mt-1 flex items-center justify-between">
+            <h3 className="font-display text-xl font-extrabold text-[#064E35]">
+              Weekly Kitchen Spend: ₹{weeklySpend.toLocaleString('en-IN')}
+            </h3>
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-[#064E35]">
+              Save ~₹{monthlySavings.toLocaleString('en-IN')}/mo
+            </span>
+          </div>
+          <input
+            type="range"
+            min={500}
+            max={5000}
+            step={100}
+            value={weeklySpend}
+            onChange={(e) => setWeeklySpend(Number(e.target.value))}
+            className="mt-4 w-full accent-[#064E35]"
+          />
+          <p className="mt-2 text-xs text-ink-600">
+            Includes <strong>15% Launch Wallet Cashback</strong> + <strong>₹0 Handling/Platform/Surge fees</strong> (saving ~₹35 per order vs 10-min apps).
+          </p>
+        </div>
+      </section>
+
+      {/* Quick Launch FAQ */}
+      <section className="container-page pb-6">
+        <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft">
+          <h3 className="font-display text-xl font-extrabold text-[#064E35]">
+            Quick Launch Questions
+          </h3>
+          <div className="mt-4 space-y-2.5">
+            {[
+              {
+                q: 'How does 6:00 – 9:00 AM silent morning delivery work?',
+                a: 'You choose your preferred 1-hour morning slot and doorstep drop style (Silent Bag Drop — No Bell, Ring Bell, or Leave with Security) during checkout or in your Kitchen Survey.',
+              },
+              {
+                q: 'What is breathable zero-plastic packaging?',
+                a: 'We pack fresh vegetables and leafy greens in reusable/breathable eco-friendly bags instead of sweating plastic pouches—at ₹0 extra charge.',
+              },
+              {
+                q: 'Can I pause or skip my daily/weekly plan anytime?',
+                a: 'Yes! There is zero lock-in. You can pause, skip, or modify quantities anytime from your Customer Hub.',
+              },
+            ].map((item, idx) => {
+              const open = openFaq === idx;
+              return (
+                <div key={item.q} className="rounded-2xl border border-ink-100 bg-stone-50/60">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(open ? null : idx)}
+                    className="flex w-full items-center justify-between px-4 py-3 text-left text-xs sm:text-sm font-bold text-ink-900"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+                  </button>
+                  {open && (
+                    <p className="px-4 pb-3 text-xs text-ink-600 leading-relaxed">{item.a}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Standout Pre-Launch Early Bird Perks */}
-      <section className="container-page pb-14">
+      <section className="container-page pb-8">
         <div className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-[#EAF5E9] via-[#D7EED6] to-[#C2E6C0] p-6 sm:p-10 text-[#064E35] shadow-lift">
           <div className="grid gap-6 lg:grid-cols-12 items-center">
             <div className="lg:col-span-8 space-y-2">
