@@ -113,6 +113,7 @@ export function SurveyPage() {
   const [doorstepDropPref, setDoorstepDropPref] = useState('Silent bag drop – No bell');
   const [subscriptionPref, setSubscriptionPref] = useState('One-time orders');
   const [monthlyBudget, setMonthlyBudget] = useState<number>(5000);
+  const [showReview, setShowReview] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -943,16 +944,93 @@ export function SurveyPage() {
                   <p className="text-sm text-ink-600">
                     <span className="font-bold text-ink-900">{selectedCount}</span> product{selectedCount === 1 ? '' : 's'} selected
                   </p>
-                  <button type="submit" className="btn-primary px-6 py-3" disabled={submitting}>
-                    {submitting ? (
-                      <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
-                    ) : (
-                      <><Send className="h-4 w-4" /> Submit survey</>
-                    )}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowReview(true)}
+                      className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
+                    >
+                      Review Answers
+                    </button>
+                    <button type="submit" className="btn-primary px-6 py-3" disabled={submitting}>
+                      {submitting ? (
+                        <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
+                      ) : (
+                        <><Send className="h-4 w-4" /> Submit survey</>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             </form>
+          )}
+
+          {/* Final Review Modal */}
+          {showReview && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+              <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl space-y-4">
+                <div className="flex items-center justify-between border-b border-ink-100 pb-3">
+                  <h3 className="font-display text-lg font-extrabold text-[#064E35]">
+                    Review Your 12-Section Kitchen Survey
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowReview(false)}
+                    className="rounded-lg px-2.5 py-1 text-xs font-bold text-ink-500 hover:bg-ink-100"
+                  >
+                    Edit / Close
+                  </button>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 text-xs">
+                  <div className="rounded-xl bg-stone-50 p-3 border border-ink-100">
+                    <p className="font-bold text-[#064E35]">01. Customer &amp; Family</p>
+                    <p className="mt-1 text-ink-700">{info.customer_name || 'Not entered'} · {info.mobile || 'No mobile'}</p>
+                    <p className="text-ink-500">Adults: {householdProfile.adults}, Children: {householdProfile.children}, Teens: {householdProfile.teens}, Elders: {householdProfile.elders}</p>
+                  </div>
+                  <div className="rounded-xl bg-stone-50 p-3 border border-ink-100">
+                    <p className="font-bold text-[#064E35]">02–03. Lifestyle &amp; Challenges</p>
+                    <p className="mt-1 text-ink-700">{lifestyles.join(', ') || 'None selected'}</p>
+                    <p className="text-ink-500">{kitchenChallenges.length} challenge(s) selected</p>
+                  </div>
+                  <div className="rounded-xl bg-stone-50 p-3 border border-ink-100">
+                    <p className="font-bold text-[#064E35]">04–06. Produce &amp; Dairy</p>
+                    <p className="mt-1 text-ink-700">{selectedCount} product(s) selected</p>
+                    <p className="text-ink-500">Prep: {info.cut_veg_option}</p>
+                  </div>
+                  <div className="rounded-xl bg-stone-50 p-3 border border-ink-100">
+                    <p className="font-bold text-[#064E35]">07–09. Recipes &amp; Pack Size</p>
+                    <p className="mt-1 text-ink-700">{recipeInterests.join(', ') || 'No cuisine preference'}</p>
+                    <p className="text-ink-500">Pack: {packSizePref} · Serve: {servingSizePref}</p>
+                  </div>
+                  <div className="rounded-xl bg-stone-50 p-3 border border-ink-100 sm:col-span-2">
+                    <p className="font-bold text-[#064E35]">10–12. Delivery, Plan &amp; Budget</p>
+                    <p className="mt-1 text-ink-700">
+                      Slot: {morningSlotPref} ({doorstepDropPref}) · Plan: {subscriptionPref} · Budget: ₹{monthlyBudget.toLocaleString('en-IN')}/mo
+                    </p>
+                  </div>
+                </div>
+                <div className="flex justify-end gap-2 border-t border-ink-100 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowReview(false)}
+                    className="rounded-xl border border-ink-200 px-4 py-2 text-xs font-bold text-ink-700"
+                  >
+                    Back to Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowReview(false);
+                      const form = document.querySelector('form');
+                      form?.requestSubmit();
+                    }}
+                    className="btn-primary px-5 py-2 text-xs"
+                  >
+                    Confirm &amp; Submit Survey
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
 
           {/* Survey Product Image Preview Lightbox Modal */}
