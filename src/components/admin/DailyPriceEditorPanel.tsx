@@ -157,7 +157,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -219,7 +223,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -250,7 +258,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -305,7 +317,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -346,7 +362,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -377,7 +397,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -413,7 +437,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -523,7 +551,11 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div>
+          <div className="sm:col-span-4">
+            <label className="label text-[11px]">Product Image URL (optional)</label>
+            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
