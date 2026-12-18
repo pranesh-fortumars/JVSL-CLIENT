@@ -1026,15 +1026,19 @@ export function SurveyPage() {
                     <button
                       type="button"
                       onClick={() => setShowReview(true)}
-                      className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
+                      className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
                     >
                       Review Answers
                     </button>
-                    <button type="submit" className="btn-primary px-6 py-3" disabled={submitting}>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#064E35] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-900 disabled:opacity-60 transition-colors"
+                      disabled={submitting}
+                    >
                       {submitting ? (
-                        <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
+                        <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Submitting…</>
                       ) : (
-                        <><Send className="h-4 w-4" /> Submit survey</>
+                        <><Send className="h-3.5 w-3.5" /> Submit survey</>
                       )}
                     </button>
                   </div>
