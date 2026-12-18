@@ -35,7 +35,21 @@ export function DailyPriceEditorPanel() {
   const [newUnit, setNewUnit] = useState('kg');
   const [newPrice, setNewPrice] = useState('40');
   const [newImage, setNewImage] = useState('');
+  const [newMinQty, setNewMinQty] = useState('');
+  const [newAvailableToday, setNewAvailableToday] = useState(true);
   const [adding, setAdding] = useState(false);
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setNewImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const syncDraftsForPin = (list: Product[], pin: string) => {
     const next: Record<string, string> = {};
@@ -105,7 +119,8 @@ export function DailyPriceEditorPanel() {
         unit: newUnit.trim() || 'kg',
         price: Number(newPrice) || 0,
         image_url: newImage.trim() || null,
-        available_today: true,
+        available_today: newAvailableToday,
+        min_order_qty: newMinQty ? Number(newMinQty) : undefined,
         display_order: products.length + 1,
       });
       setProducts((prev) => [...prev, created]);
@@ -157,11 +172,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -223,11 +252,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -258,11 +301,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -317,11 +374,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -362,11 +433,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -397,11 +482,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -437,11 +536,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
@@ -551,11 +664,25 @@ export function DailyPriceEditorPanel() {
             <label className="label text-[11px]">Price (₹)</label>
             <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
           </div>
-          <div className="sm:col-span-4">
-            <label className="label text-[11px]">Product Image URL (optional)</label>
-            <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input w-full text-xs" placeholder="https://... or /images/..." />
+          <div className="sm:col-span-3">
+            <label className="label text-[11px]">Product Image URL or Upload</label>
+            <div className="flex items-center gap-2">
+              <input type="url" value={newImage} onChange={(e) => setNewImage(e.target.value)} className="input flex-1 text-xs" placeholder="https://... or upload ->" />
+              <label className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50">
+                Upload
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+              </label>
+            </div>
           </div>
-          <div className="sm:col-span-2">
+          <div>
+            <label className="label text-[11px]">Min Order Qty</label>
+            <input type="number" min={0} value={newMinQty} onChange={(e) => setNewMinQty(e.target.value)} className="input w-full text-xs" placeholder="Optional" />
+          </div>
+          <div className="flex items-center gap-2 pb-2">
+            <input id="new-avail-today" type="checkbox" checked={newAvailableToday} onChange={(e) => setNewAvailableToday(e.target.checked)} className="h-4 w-4 rounded text-[#064E35]" />
+            <label htmlFor="new-avail-today" className="text-xs font-bold text-ink-800 cursor-pointer">Available Today</label>
+          </div>
+          <div>
             <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
               {adding ? 'Adding...' : 'Save Item'}
             </button>
