@@ -372,7 +372,7 @@ export function SurveyPage() {
                   Math.round(((wizardStep - 1) / 9) * 100)
                 );
                 return (
-                  <div className="sticky top-20 z-30 mb-6 rounded-2xl bg-white/95 backdrop-blur-md shadow-md">
+                  <div className="mb-5 rounded-2xl bg-white shadow-soft">
                     <AnimalMoodProgress
                       mode="survey"
                       percent={pct}
@@ -1017,8 +1017,8 @@ export function SurveyPage() {
                 </p>
               )}
 
-              <div className="sticky bottom-4 z-10 mt-6">
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-ink-100 bg-white/95 p-4 shadow-lift backdrop-blur">
+              <div className="mt-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-100 bg-white p-3.5 shadow-soft">
                   <p className="text-sm text-ink-600">
                     <span className="font-bold text-ink-900">{selectedCount}</span> product{selectedCount === 1 ? '' : 's'} selected
                   </p>
