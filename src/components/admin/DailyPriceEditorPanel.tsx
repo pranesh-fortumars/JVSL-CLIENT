@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Loader2, RefreshCw, Save, Search } from 'lucide-react';
-import { fetchProducts, getProductPriceForPin, updateProductPrice, updateProductZonePrice, type Product } from '@/lib/firestoreService';
+import { CheckCircle2, Loader2, Plus, RefreshCw, Save, Search, Trash2 } from 'lucide-react';
+import {
+  addProduct,
+  deleteProduct,
+  fetchProducts,
+  getProductPriceForPin,
+  updateProductPrice,
+  updateProductZonePrice,
+  type Product,
+} from '@/lib/firestoreService';
 
 const AHMEDABAD_ZONES = [
   { pin: 'default', label: 'Default (All PINs)' },
@@ -21,6 +29,13 @@ export function DailyPriceEditorPanel() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<'all' | 'vegetable' | 'fruit' | 'milk'>('all');
   const [selectedPin, setSelectedPin] = useState<string>('default');
+  const [showAdd, setShowAdd] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [newCat, setNewCat] = useState<'vegetable' | 'fruit' | 'milk'>('vegetable');
+  const [newUnit, setNewUnit] = useState('kg');
+  const [newPrice, setNewPrice] = useState('40');
+  const [newImage, setNewImage] = useState('');
+  const [adding, setAdding] = useState(false);
 
   const syncDraftsForPin = (list: Product[], pin: string) => {
     const next: Record<string, string> = {};
@@ -79,6 +94,35 @@ export function DailyPriceEditorPanel() {
     }
   };
 
+  const handleAddProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newName.trim()) return;
+    setAdding(true);
+    try {
+      const created = await addProduct({
+        name: newName.trim(),
+        category: newCat,
+        unit: newUnit.trim() || 'kg',
+        price: Number(newPrice) || 0,
+        image_url: newImage.trim() || null,
+        available_today: true,
+        display_order: products.length + 1,
+      });
+      setProducts((prev) => [...prev, created]);
+      setDraftPrices((prev) => ({ ...prev, [created.id]: String(created.price ?? 0) }));
+      setNewName('');
+      setNewImage('');
+      setShowAdd(false);
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const handleDeleteProduct = async (id: string) => {
+    await deleteProduct(id);
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink-100 bg-white p-5 shadow-soft">
@@ -90,6 +134,36 @@ export function DailyPriceEditorPanel() {
             Update daily staple prices against Rozmo / SastaDekho benchmarks and push live to Firestore in one click.
           </p>
         </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={selectedPin}
@@ -109,13 +183,80 @@ export function DailyPriceEditorPanel() {
           </select>
           <button
             type="button"
+            onClick={() => setShowAdd((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-800"
+          >
+            <Plus className="h-3.5 w-3.5" /> Add Product
+          </button>
+          <button
+            type="button"
             onClick={() => void load()}
             className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2 text-xs font-semibold text-ink-700 hover:bg-ink-50"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Reload Catalogue
           </button>
         </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
       </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
@@ -142,6 +283,36 @@ export function DailyPriceEditorPanel() {
           ))}
         </div>
 
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
+
         <div className="relative w-full sm:w-64">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
           <input
@@ -152,13 +323,103 @@ export function DailyPriceEditorPanel() {
             className="input w-full pl-9 text-xs"
           />
         </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
       </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
 
       {loading ? (
         <div className="flex items-center justify-center py-16 text-ink-500">
           <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
           <span className="ml-2 text-sm">Loading catalogue...</span>
         </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-ink-100 bg-white shadow-soft">
           <table className="w-full text-left text-xs">
@@ -201,27 +462,37 @@ export function DailyPriceEditorPanel() {
                       />
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <button
-                        type="button"
-                        disabled={isSaving || !changed}
-                        onClick={() => void handleSave(p)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-                          isSaved
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : changed
-                            ? 'bg-brand-700 text-white hover:bg-brand-800'
-                            : 'bg-ink-100 text-ink-400 cursor-not-allowed'
-                        }`}
-                      >
-                        {isSaving ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : isSaved ? (
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                        ) : (
-                          <Save className="h-3.5 w-3.5" />
-                        )}
-                        {isSaved ? 'Saved' : 'Save'}
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={isSaving || !changed}
+                          onClick={() => void handleSave(p)}
+                          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                            isSaved
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : changed
+                              ? 'bg-brand-700 text-white hover:bg-brand-800'
+                              : 'bg-ink-100 text-ink-400 cursor-not-allowed'
+                          }`}
+                        >
+                          {isSaving ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : isSaved ? (
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          ) : (
+                            <Save className="h-3.5 w-3.5" />
+                          )}
+                          {isSaved ? 'Saved' : 'Save'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteProduct(p.id)}
+                          title="Remove product"
+                          className="rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-600 hover:bg-red-100"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -229,6 +500,36 @@ export function DailyPriceEditorPanel() {
             </tbody>
           </table>
         </div>
+
+      {showAdd && (
+        <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
+          <div className="sm:col-span-2">
+            <label className="label text-[11px]">Product Name *</label>
+            <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} className="input w-full text-xs" placeholder="e.g. Organic Methi" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Category</label>
+            <select value={newCat} onChange={(e) => setNewCat(e.target.value as 'vegetable' | 'fruit' | 'milk')} className="input w-full text-xs">
+              <option value="vegetable">Vegetable</option>
+              <option value="fruit">Fruit</option>
+              <option value="milk">Milk &amp; Dairy</option>
+            </select>
+          </div>
+          <div>
+            <label className="label text-[11px]">Unit</label>
+            <input type="text" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} className="input w-full text-xs" placeholder="kg / bunch / 500ml" />
+          </div>
+          <div>
+            <label className="label text-[11px]">Price (₹)</label>
+            <input type="number" min={0} value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="input w-full text-xs" />
+          </div>
+          <div>
+            <button type="submit" disabled={adding} className="btn-primary w-full py-2 text-xs">
+              {adding ? 'Adding...' : 'Save Item'}
+            </button>
+          </div>
+        </form>
+      )}
       )}
     </div>
   );
