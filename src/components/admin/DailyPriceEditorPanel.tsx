@@ -513,8 +513,7 @@ export function DailyPriceEditorPanel() {
           <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
           <span className="ml-2 text-sm">Loading catalogue...</span>
         </div>
-
-      {showAdd && (
+      ) : (
         <form onSubmit={handleAddProduct} className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 grid gap-3 sm:grid-cols-6 items-end">
           <div className="sm:col-span-2">
             <label className="label text-[11px]">Product Name *</label>
@@ -688,7 +687,6 @@ export function DailyPriceEditorPanel() {
             </button>
           </div>
         </form>
-      )}
       )}
     </div>
   );
