@@ -114,6 +114,21 @@ export function SurveyPage() {
   const [subscriptionPref, setSubscriptionPref] = useState('One-time orders');
   const [monthlyBudget, setMonthlyBudget] = useState<number>(5000);
   const [showReview, setShowReview] = useState(false);
+  const [wizardStep, setWizardStep] = useState<number>(1);
+
+  const goToWizardStep = (stepNum: number) => {
+    const clamped = Math.max(1, Math.min(10, stepNum));
+    setWizardStep(clamped);
+    if (clamped === 3) setSurveyCategoryFilter('vegetable');
+    else if (clamped === 4) setSurveyCategoryFilter('fruit');
+    else if (clamped === 5) setSurveyCategoryFilter('milk');
+    else setSurveyCategoryFilter('all');
+
+    const el = document.getElementById(`survey-step-${clamped}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -352,7 +367,10 @@ export function SurveyPage() {
                   selectedCount > 0,
                   lifestyles.length > 0 || kitchenChallenges.length > 0 || recipeInterests.length > 0,
                 ];
-                const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+                const pct = Math.max(
+                  Math.round((checks.filter(Boolean).length / checks.length) * 100),
+                  Math.round(((wizardStep - 1) / 9) * 100)
+                );
                 return (
                   <div className="sticky top-20 z-30 mb-6 rounded-2xl bg-white/95 backdrop-blur-md shadow-md">
                     <AnimalMoodProgress
@@ -368,6 +386,66 @@ export function SurveyPage() {
                   </div>
                 );
               })()}
+              {/* 10-Step Guided Wizard Bar (matching client reference) */}
+              <div className="mb-6 rounded-2xl border border-emerald-200 bg-white p-4 shadow-soft space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                    Step {wizardStep} of 10
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={wizardStep <= 1}
+                      onClick={() => goToWizardStep(wizardStep - 1)}
+                      className="rounded-lg border border-ink-200 px-3 py-1 text-xs font-bold text-ink-700 disabled:opacity-40 hover:bg-ink-50"
+                    >
+                      ← Back
+                    </button>
+                    <button
+                      type="button"
+                      disabled={wizardStep >= 10}
+                      onClick={() => goToWizardStep(wizardStep + 1)}
+                      className="rounded-lg bg-[#064E35] px-3 py-1 text-xs font-bold text-white disabled:opacity-40 hover:bg-emerald-900"
+                    >
+                      Next →
+                    </button>
+                  </div>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-100">
+                  <div
+                    className="h-full rounded-full bg-[#16794B] transition-all duration-300"
+                    style={{ width: `${wizardStep * 10}%` }}
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { n: 1, label: '1. Family' },
+                    { n: 2, label: '2. Challenges' },
+                    { n: 3, label: '3. Vegetables' },
+                    { n: 4, label: '4. Fruits' },
+                    { n: 5, label: '5. Dairy' },
+                    { n: 6, label: '6. Fresh-Cut' },
+                    { n: 7, label: '7. Recipes' },
+                    { n: 8, label: '8. Delivery' },
+                    { n: 9, label: '9. Budget' },
+                    { n: 10, label: '10. Submit' },
+                  ].map((st) => (
+                    <button
+                      key={st.n}
+                      type="button"
+                      onClick={() => goToWizardStep(st.n)}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
+                        wizardStep === st.n
+                          ? 'bg-[#064E35] text-white'
+                          : 'bg-stone-100 text-ink-600 hover:bg-emerald-50'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Customer information */}
               <Section
                 step="1"
@@ -462,7 +540,7 @@ export function SurveyPage() {
                   </Field>
 
                   {/* Integrated Household Composition (Optional) */}
-                  <div className="sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
+                  <div id="survey-step-1" className="scroll-mt-36 sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
                     <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                       <Users className="h-4 w-4 text-emerald-600" />
                       Household Composition (Optional)
@@ -556,7 +634,7 @@ export function SurveyPage() {
                   </div>
 
                   {/* Integrated Key Kitchen Challenges */}
-                  <div className="sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
+                  <div id="survey-step-2" className="scroll-mt-36 sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
                     <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                       <AlertTriangle className="h-4 w-4 text-amber-600" />
                       Key Kitchen Challenges (Optional)
@@ -600,7 +678,7 @@ export function SurveyPage() {
                   </div>
 
                   {/* Integrated Recipe/Cuisine Interests & Pack/Serving Preference */}
-                  <div className="sm:col-span-2 grid sm:grid-cols-2 gap-4">
+                  <div id="survey-step-7" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-2 gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
                       <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                         <ChefHat className="h-4 w-4 text-emerald-600" />
@@ -686,7 +764,7 @@ export function SurveyPage() {
                   </div>
 
                   {/* Integrated Morning Slot, Subscription Interest & Monthly Budget */}
-                  <div className="sm:col-span-2 grid sm:grid-cols-3 gap-4">
+                  <div id="survey-step-8" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-3 gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
                       <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                         <Clock className="h-4 w-4 text-emerald-600" />
@@ -1107,7 +1185,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-10 first:mt-0">
+    <section className="mt-6 first:mt-0">
       <div className="flex items-start gap-4">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 font-display text-sm font-bold text-white">
           {step}
@@ -1184,7 +1262,7 @@ function ProductSection({
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 items-start">
         {products.map((p) => {
           const qty = selections[p.id]?.quantity || '';
           const freq = selections[p.id]?.frequency ?? 'weekly';
