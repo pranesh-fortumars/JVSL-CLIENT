@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Leaf, MapPin, Recycle, Scale, ShieldCheck, Sparkles, Sun } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
 import { Logo } from '@/components/Logo';
 import { ThreeLaunchCanvas } from '@/components/ThreeLaunchCanvas';
@@ -136,12 +136,27 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
         </p>
       </div>
 
-      {/* Horizontally Running Marquee Ticker */}
+      {/* Horizontally Running Marquee Ticker with Crisp Vector Icons */}
       <div className="relative z-10 overflow-hidden border-t border-white/15 bg-black/30 py-3">
-        <div className="flex w-max animate-[marquee_22s_linear_infinite] whitespace-nowrap text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-emerald-100">
-          <span className="px-6">TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD · ZERO-PLASTIC ·</span>
-          <span className="px-6">TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD · ZERO-PLASTIC ·</span>
-          <span className="px-6">TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD · ZERO-PLASTIC ·</span>
+        <div className="flex w-max animate-[marquee_24s_linear_infinite] whitespace-nowrap text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-emerald-100">
+          {[0, 1, 2].map((dup) => (
+            <div key={dup} className="flex items-center gap-6 px-6">
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-amber-300" /> TRUST</span>
+              <span className="text-amber-300/60">•</span>
+              <span className="inline-flex items-center gap-1.5"><Sparkles className="h-4 w-4 text-amber-300" /> QUALITY</span>
+              <span className="text-amber-300/60">•</span>
+              <span className="inline-flex items-center gap-1.5"><Scale className="h-4 w-4 text-amber-300" /> FAIRNESS</span>
+              <span className="text-amber-300/60">•</span>
+              <span className="inline-flex items-center gap-1.5"><Leaf className="h-4 w-4 text-emerald-300" /> JVLSD-FD</span>
+              <span className="text-amber-300/60">•</span>
+              <span className="inline-flex items-center gap-1.5"><Sun className="h-4 w-4 text-amber-300" /> MORNING HARVEST 6–9 AM</span>
+              <span className="text-amber-300/60">•</span>
+              <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-emerald-300" /> AHMEDABAD</span>
+              <span className="text-amber-300/60">•</span>
+              <span className="inline-flex items-center gap-1.5"><Recycle className="h-4 w-4 text-emerald-300" /> ZERO-PLASTIC</span>
+              <span className="text-amber-300/60">•</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
