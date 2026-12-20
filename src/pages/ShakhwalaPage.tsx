@@ -45,12 +45,22 @@ export function ShakhwalaPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="grid grid-cols-2 gap-4">
-            <div className="overflow-hidden rounded-3xl shadow-card">
-              <img src={VEG_IMG} alt="Fresh vegetables display" className="h-44 w-full object-cover sm:h-56" loading="lazy" />
-            </div>
-            <div className="mt-8 overflow-hidden rounded-3xl shadow-card">
-              <img src={FRUIT_IMG} alt="Fresh ripe mangoes" className="h-44 w-full object-cover sm:h-56" loading="lazy" />
+          <Reveal delay={120}>
+            <div className="card-3d relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-lift">
+              <img
+                src="/images/about-planned-procurement.jpg"
+                alt="Shakhwala Fresh Daily Farm Harvest"
+                className="h-72 sm:h-80 w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#064E35]/90 via-[#064E35]/40 to-transparent p-5 text-white">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                  Shakhwala.com × JVLSD-FD
+                </p>
+                <p className="text-sm font-bold mt-0.5">
+                  Direct Farm Harvest · Zero Cold-Storage · Honest Weights
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -145,9 +155,8 @@ export function ShakhwalaPage() {
                 <div className="h-full rounded-3xl border border-white/10 bg-white/[0.04] p-7">
                   <div className="flex items-center justify-between">
                     <span
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-                        m.tone === 'gold' ? 'bg-gold-500/15 text-gold-300' : 'bg-brand-400/15 text-brand-200'
-                      }`}
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${m.tone === 'gold' ? 'bg-gold-500/15 text-gold-300' : 'bg-brand-400/15 text-brand-200'
+                        }`}
                     >
                       <m.icon className="h-6 w-6" />
                     </span>
