@@ -79,8 +79,10 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
       {/* Center Hero */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
-        <div className="card-3d mb-5 rounded-3xl border-2 border-amber-300/70 bg-white/95 px-6 py-3.5 shadow-2xl">
-          <Logo />
+        <div className="card-3d mb-5 flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/80 bg-white/95 p-2 shadow-2xl">
+          <div className="scale-125">
+            <Logo />
+          </div>
         </div>
 
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-white/10 px-5 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-100 backdrop-blur-sm">
@@ -97,7 +99,7 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)' }}
         >
           <span className="text-white">WE ARE </span>
-          <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent animate-pulse">
             LIVE!
           </span>
         </h1>

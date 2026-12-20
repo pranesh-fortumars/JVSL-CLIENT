@@ -98,14 +98,17 @@ export function LaunchPage() {
         </div>
       )}
 
-      {/* Auto-Scroll Control Pill */}
+      {/* Centered Round Auto-Scroll Symbol */}
       <button
         type="button"
         onClick={() => setAutoScroll((v) => !v)}
-        className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full border border-emerald-300/60 bg-[#064E35]/90 px-4 py-2 text-xs font-extrabold text-white shadow-lg backdrop-blur-md hover:bg-emerald-900 transition-all"
+        title={autoScroll ? 'Pause Auto-Scroll' : 'Auto-Scroll Page'}
+        aria-label={autoScroll ? 'Pause Auto-Scroll' : 'Auto-Scroll Page'}
+        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border-2 border-amber-300/80 bg-[#064E35]/90 text-base font-extrabold text-amber-300 shadow-xl backdrop-blur-md hover:scale-110 transition-all"
       >
-        <span className={`h-2 w-2 rounded-full ${autoScroll ? 'bg-amber-400 animate-ping' : 'bg-emerald-300'}`} />
-        {autoScroll ? 'Auto-Scrolling (Pause)' : 'Auto-Scroll Page ↓'}
+        <span className={autoScroll ? 'animate-pulse' : 'animate-bounce'}>
+          {autoScroll ? '⏸' : '↓'}
+        </span>
       </button>
 
       <LaunchSplashOverlay onDismiss={() => navigate(PATHS.home)} />
