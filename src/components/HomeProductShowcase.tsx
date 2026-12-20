@@ -24,10 +24,10 @@ export function HomeProductShowcase() {
   const freshDeals = products.slice(0, 4);
 
   return (
-    <div className="space-y-12 py-10">
+    <div className="space-y-4 py-3">
       {/* Shop by Category */}
       <section className="container-page">
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-3">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#064E35]">
               Shop by category
@@ -70,7 +70,7 @@ export function HomeProductShowcase() {
 
       {/* Best Sellers */}
       <section className="container-page">
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-3">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#064E35]">
               Best sellers
