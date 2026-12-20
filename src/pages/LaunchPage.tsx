@@ -104,7 +104,7 @@ export function LaunchPage() {
         onClick={() => setAutoScroll((v) => !v)}
         title={autoScroll ? 'Pause Auto-Scroll' : 'Auto-Scroll Page'}
         aria-label={autoScroll ? 'Pause Auto-Scroll' : 'Auto-Scroll Page'}
-        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex h-11 w-11 items-center justify-center rounded-full border-2 border-amber-300/80 bg-[#064E35]/90 text-base font-extrabold text-amber-300 shadow-xl backdrop-blur-md hover:scale-110 transition-all"
+        className="fixed bottom-12 left-1/2 -translate-x-1/2 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-200 bg-white/90 text-sm font-extrabold text-[#064E35] shadow-lg backdrop-blur-md hover:scale-110 transition-all"
       >
         <span className={autoScroll ? 'animate-pulse' : 'animate-bounce'}>
           {autoScroll ? '⏸' : '↓'}
