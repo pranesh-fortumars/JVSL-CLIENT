@@ -40,6 +40,25 @@ export function LaunchPage() {
   const [weeklySpend, setWeeklySpend] = useState(1200);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [introLoading, setIntroLoading] = useState(true);
+  const [autoScroll, setAutoScroll] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIntroLoading(false), 900);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!autoScroll) return;
+    const interval = setInterval(() => {
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 10) {
+        setAutoScroll(false);
+        return;
+      }
+      window.scrollBy({ top: 2, behavior: 'auto' });
+    }, 24);
+    return () => clearInterval(interval);
+  }, [autoScroll]);
 
   const heroSlides = [
     {
@@ -70,6 +89,25 @@ export function LaunchPage() {
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
+      {introLoading && (
+        <div className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#032619] text-white transition-opacity duration-500">
+          <div className="h-14 w-14 animate-spin rounded-full border-4 border-emerald-400/30 border-t-amber-300" />
+          <p className="mt-4 font-display text-sm font-extrabold uppercase tracking-[0.25em] text-amber-200 animate-pulse">
+            Loading JVLSD-FD Launch...
+          </p>
+        </div>
+      )}
+
+      {/* Auto-Scroll Control Pill */}
+      <button
+        type="button"
+        onClick={() => setAutoScroll((v) => !v)}
+        className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full border border-emerald-300/60 bg-[#064E35]/90 px-4 py-2 text-xs font-extrabold text-white shadow-lg backdrop-blur-md hover:bg-emerald-900 transition-all"
+      >
+        <span className={`h-2 w-2 rounded-full ${autoScroll ? 'bg-amber-400 animate-ping' : 'bg-emerald-300'}`} />
+        {autoScroll ? 'Auto-Scrolling (Pause)' : 'Auto-Scroll Page ↓'}
+      </button>
+
       <LaunchSplashOverlay onDismiss={() => navigate(PATHS.home)} />
       {/* Top Launch Banner (Light-to-medium fresh green with blended background) */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#EAF5E9] via-[#D7EED6] to-[#C2E6C0] text-[#064E35]">
