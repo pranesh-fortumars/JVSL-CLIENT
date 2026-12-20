@@ -46,20 +46,45 @@ export function ShakhwalaPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="card-3d relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-lift">
-              <img
-                src="/images/about-planned-procurement.jpg"
-                alt="Shakhwala Fresh Daily Farm Harvest"
-                className="h-72 sm:h-80 w-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#064E35]/90 via-[#064E35]/40 to-transparent p-5 text-white">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                  Shakhwala.com × JVLSD-FD
-                </p>
-                <p className="text-sm font-bold mt-0.5">
-                  Direct Farm Harvest · Zero Cold-Storage · Honest Weights
-                </p>
+            <div className="relative pb-10 pr-4 sm:pr-8">
+              {/* Floating Top-Left Animated Badge */}
+              <div
+                className="absolute -left-2 -top-3 z-20 rounded-2xl border border-emerald-200 bg-white/95 px-3.5 py-2 shadow-lg backdrop-blur-sm animate-bounce"
+                style={{ animationDuration: '3.6s' }}
+              >
+                <p className="text-[11px] font-extrabold text-[#064E35]">🌿 100% Farm Direct</p>
+                <p className="text-[10px] text-ink-500">Zero Cold-Storage · Daily Harvest</p>
+              </div>
+
+              {/* Primary 3D Card */}
+              <div className="card-3d relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-lift">
+                <img
+                  src="/images/about-planned-procurement.jpg"
+                  alt="Shakhwala Fresh Daily Farm Harvest"
+                  className="h-64 sm:h-72 w-full object-cover"
+                  loading="lazy"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#064E35]/90 via-[#064E35]/40 to-transparent p-5 text-white">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                    Shakhwala.com × JVLSD-FD
+                  </p>
+                  <p className="text-sm font-bold mt-0.5">
+                    Direct Farm Harvest · Honest Weights
+                  </p>
+                </div>
+              </div>
+
+              {/* Secondary Overlapping 3D Card */}
+              <div className="card-3d absolute -bottom-2 right-0 z-20 w-48 sm:w-56 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-2xl">
+                <img
+                  src="/images/fresh-daily-hero.jpg"
+                  alt="Morning Kitchen Delivery"
+                  className="h-28 sm:h-32 w-full object-cover"
+                  loading="lazy"
+                />
+                <div className="bg-white px-3 py-2 text-[11px] font-extrabold text-[#064E35]">
+                  🌅 6–9 AM Doorstep Drop
+                </div>
               </div>
             </div>
           </Reveal>
