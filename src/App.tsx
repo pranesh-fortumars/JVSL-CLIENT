@@ -50,7 +50,7 @@ function AppRoutes() {
       >
         Skip to content
       </a>
-      <Navbar />
+      {route.name !== 'launch' && <Navbar />}
       <main id="main" className="flex-1">
         {route.name === 'home' && <HomePage />}
         {route.name === 'about' && <AboutPage />}
@@ -83,7 +83,7 @@ function AppRoutes() {
           <span className="hidden sm:inline">New to JVLSD? · Launch 2027</span>
         </button>
       )}
-      <Footer />
+      {route.name !== 'launch' && <Footer />}
     </div>
   );
 }

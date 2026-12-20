@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
 
+import { LaunchSplashOverlay } from '@/components/LaunchSplashOverlay';
+
 const LAUNCH_PINS: Record<string, string> = {
   '380052': 'Memnagar / Gurukul — Priority Launch Zone (Free Delivery up to 5 km)',
   '380009': 'Navrangpura — Central Hub Zone (Free Delivery up to 5 km)',
@@ -68,6 +70,7 @@ export function LaunchPage() {
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
+      <LaunchSplashOverlay onDismiss={() => navigate(PATHS.home)} />
       {/* Top Launch Banner (Light-to-medium fresh green with blended background) */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#EAF5E9] via-[#D7EED6] to-[#C2E6C0] text-[#064E35]">
         <img

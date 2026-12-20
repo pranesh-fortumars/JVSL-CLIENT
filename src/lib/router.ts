@@ -23,7 +23,8 @@ export type Route =
   | { name: 'admin' };
 
 const ROUTES: Record<string, Route> = {
-  '/': { name: 'home' },
+  '/': { name: 'launch' },
+  '/home': { name: 'home' },
   '/about': { name: 'about' },
   '/shakhwala': { name: 'shakhwala' },
   '/fresh-daily': { name: 'fresh-daily' },
@@ -73,7 +74,7 @@ export function useRoute(): Route {
 }
 
 export const PATHS = {
-  home: '/',
+  home: '/home',
   about: '/about',
   shakhwala: '/shakhwala',
   freshDaily: '/fresh-daily',
