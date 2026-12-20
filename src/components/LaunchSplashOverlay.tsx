@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
 import { Logo } from '@/components/Logo';
+import { ThreeLaunchCanvas } from '@/components/ThreeLaunchCanvas';
 
 interface LaunchSplashOverlayProps {
   onDismiss: () => void;
@@ -31,6 +32,9 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
         closing ? 'opacity-0' : 'opacity-100'
       }`}
     >
+      {/* Three.js 3D Particle & Geometric Orbs Background */}
+      <ThreeLaunchCanvas />
+
       {/* Animated radial starburst rays */}
       <div
         className="pointer-events-none absolute inset-0 opacity-25 animate-spin"
