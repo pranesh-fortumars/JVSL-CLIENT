@@ -75,7 +75,7 @@ function AppRoutes() {
         <button
           type="button"
           onClick={() => navigate(PATHS.launch)}
-          className="fixed bottom-4 left-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-emerald-400/70 bg-gradient-to-r from-[#EAF5E9] to-[#D7EED6] text-xs font-extrabold text-[#064E35] shadow-lg backdrop-blur-md hover:scale-105 hover:border-emerald-500 transition-all sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2"
+          className="fixed bottom-4 left-4 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-emerald-400/70 bg-gradient-to-r from-[#EAF5E9] to-[#D7EED6] text-[11px] font-bold text-[#064E35] shadow-md backdrop-blur-md hover:scale-105 hover:border-emerald-500 transition-all sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
           title="New to JVLSD? View Launch 2027 & Sign In"
           aria-label="New to JVLSD? Launch 2027"
         >
