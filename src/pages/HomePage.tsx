@@ -23,6 +23,7 @@ import { RecipePortionCalculator } from '@/components/RecipePortionCalculator';
 import { EmojiFeedbackChart } from '@/components/EmojiFeedbackChart';
 import { CommunityStickers } from '@/components/CommunityStickers';
 import { RegionalCommunityRecipeBlog } from '@/components/RegionalCommunityRecipeBlog';
+import { HomeProductShowcase } from '@/components/HomeProductShowcase';
 import { fetchSystemDiscountConfig, type SystemDiscountConfig } from '@/lib/firestoreService';
 import { useAuth } from '@/lib/auth';
 
@@ -86,6 +87,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Shop by Category, Best Sellers & Fresh Savings Showcase (Single Instance) */}
+      <HomeProductShowcase />
 
       {/* Hero */}
       <section className="relative overflow-hidden pt-6 pb-20 sm:pb-28">
