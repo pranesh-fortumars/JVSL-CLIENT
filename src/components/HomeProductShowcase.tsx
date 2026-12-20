@@ -24,7 +24,7 @@ export function HomeProductShowcase() {
   const freshDeals = products.slice(0, 4);
 
   return (
-    <div className="space-y-4 py-3">
+    <div className="space-y-4 bg-[#FFF9F0] py-3">
       {/* Shop by Category */}
       <section className="container-page">
         <div className="flex items-center justify-between mb-3">
