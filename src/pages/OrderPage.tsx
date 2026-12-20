@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { navigate, PATHS } from '@/lib/router';
+import { ProductSkeleton } from '@/components/BrandedLoading';
 import {
   ShoppingBasket,
   Leaf,
@@ -306,12 +307,7 @@ export function OrderPage() {
               <div className="rounded-2xl bg-red-50 p-5 text-red-700">{loadError}</div>
             )}
 
-            {loading && (
-              <div className="flex items-center justify-center py-20 text-ink-500">
-                <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
-                <span className="ml-3">Loading products…</span>
-              </div>
-            )}
+            {loading && <ProductSkeleton count={8} />}
 
             {!loading && !loadError && (
               <>

@@ -42,6 +42,7 @@ import {
 import { SEASONAL_CATALOGUE, type Season, type SeasonalProduce } from '@/data/seasonalProduce';
 import { navigate, PATHS } from '@/lib/router';
 import { AnimalMoodProgress } from '@/components/AnimalMoodProgress';
+import { ProductSkeleton, SubmissionLoadingState } from '@/components/BrandedLoading';
 
 type Freq = SelectionItem['frequency'];
 const FREQS: { value: Freq; label: string }[] = [
@@ -345,12 +346,7 @@ export function SurveyPage() {
             </div>
           )}
 
-          {loading && (
-            <div className="flex items-center justify-center py-24 text-ink-500">
-              <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
-              <span className="ml-3">Loading fresh products…</span>
-            </div>
-          )}
+          {loading && <ProductSkeleton count={8} />}
 
           {loadError && (
             <div className="rounded-2xl bg-red-50 p-6 text-red-700">{loadError}</div>
@@ -1015,6 +1011,12 @@ export function SurveyPage() {
                 <p className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-700" role="alert">
                   {errors.selections}
                 </p>
+              )}
+
+              {submitting && (
+                <div className="mt-4">
+                  <SubmissionLoadingState message="Preparing your household preferences..." />
+                </div>
               )}
 
               <div className="mt-6">

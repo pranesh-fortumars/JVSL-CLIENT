@@ -25,6 +25,7 @@ import {
 import { navigate, PATHS } from '@/lib/router';
 
 import { LaunchSplashOverlay } from '@/components/LaunchSplashOverlay';
+import { BrandedLoadingScreen } from '@/components/BrandedLoading';
 
 const LAUNCH_PINS: Record<string, string> = {
   '380052': 'Memnagar / Gurukul — Priority Launch Zone (Free Delivery up to 5 km)',
@@ -89,14 +90,7 @@ export function LaunchPage() {
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
-      {introLoading && (
-        <div className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#032619] text-white transition-opacity duration-500">
-          <div className="h-14 w-14 animate-spin rounded-full border-4 border-emerald-400/30 border-t-amber-300" />
-          <p className="mt-4 font-display text-sm font-extrabold uppercase tracking-[0.25em] text-amber-200 animate-pulse">
-            Loading JVLSD-FD Launch...
-          </p>
-        </div>
-      )}
+      {introLoading && <BrandedLoadingScreen />}
 
       {/* Centered Round Auto-Scroll Symbol */}
       <button
