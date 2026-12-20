@@ -108,37 +108,41 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           Freshness is just a click away. Discover farm-fresh vegetables, seasonal fruits &amp; official Amul dairy—delivered with love in zero-plastic breathable packs.
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs font-bold text-amber-200">
-          <span className="rounded-full border border-amber-300/30 bg-white/10 px-3.5 py-1">✨ 15% Launch Cashback</span>
-          <span className="rounded-full border border-amber-300/30 bg-white/10 px-3.5 py-1">₹0 Hidden / Surge Fees</span>
-          <span className="rounded-full border border-amber-300/30 bg-white/10 px-3.5 py-1">🌅 6–9 AM Silent Drop</span>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-extrabold text-amber-200">
+          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">✨ 15% Launch Cashback</span>
+          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">₹0 Hidden / Surge Fees</span>
+          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🌅 6–9 AM Silent Drop</span>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
             onClick={handleExplore}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 px-7 py-3.5 text-sm font-extrabold text-[#032619] shadow-lg hover:scale-105 transition-transform"
+            className="card-3d-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 px-8 py-4 text-base sm:text-lg font-extrabold text-[#032619] shadow-xl hover:scale-105 transition-transform"
           >
-            <Sparkles className="h-4 w-4" /> Explore Website <ArrowRight className="h-4 w-4" />
+            <Sparkles className="h-5 w-5" /> Explore Website <ArrowRight className="h-5 w-5" />
           </button>
           <button
             type="button"
             onClick={handleShop}
-            className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+            className="card-3d-press inline-flex items-center gap-2 rounded-full border-2 border-white/35 bg-white/10 px-8 py-4 text-base sm:text-lg font-extrabold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
           >
-            Shop Now <ArrowRight className="h-4 w-4" />
+            Shop Now <ArrowRight className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.25em] text-amber-200/90">
+        <p className="mt-6 text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-amber-200/95">
           Fresh Choices · Happy Living · Zero-Plastic
         </p>
       </div>
 
-      {/* Bottom Ticker */}
-      <div className="relative z-10 border-t border-white/15 bg-black/25 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-100/90">
-        TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD
+      {/* Horizontally Running Marquee Ticker */}
+      <div className="relative z-10 overflow-hidden border-t border-white/15 bg-black/30 py-3">
+        <div className="flex w-max animate-[marquee_22s_linear_infinite] whitespace-nowrap text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-emerald-100">
+          <span className="px-6">TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD · ZERO-PLASTIC ·</span>
+          <span className="px-6">TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD · ZERO-PLASTIC ·</span>
+          <span className="px-6">TRUST · QUALITY · FAIRNESS · JVLSD-FD · MORNING HARVEST 6–9 AM · AHMEDABAD · ZERO-PLASTIC ·</span>
+        </div>
       </div>
     </div>
   );
