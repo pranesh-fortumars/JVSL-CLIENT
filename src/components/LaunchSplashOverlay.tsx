@@ -90,13 +90,13 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           Launching Jan 2027 · Ahmedabad
         </span>
 
-        <p className="mt-5 text-lg sm:text-2xl font-extrabold uppercase tracking-[0.28em] text-emerald-100">
+        <p className="mt-5 text-lg sm:text-2xl font-extrabold uppercase tracking-[0.28em] text-emerald-100 animate-pulse">
           The Wait Is Over!
         </p>
 
         <h1
-          className="mt-2 font-display text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none"
-          style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)' }}
+          className="mt-2 font-display text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none animate-bounce"
+          style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)', animationDuration: '3.5s' }}
         >
           <span className="text-white">WE ARE </span>
           <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent animate-pulse">

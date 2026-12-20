@@ -35,6 +35,16 @@ export function BrandedLoadingScreen({ message }: { message?: string }) {
         }}
       />
 
+      {/* Floating produce & sparkle accents */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden select-none">
+        <span className="absolute left-[12%] top-[20%] text-3xl animate-bounce" style={{ animationDuration: '3.2s' }}>🥬</span>
+        <span className="absolute right-[14%] top-[22%] text-3xl animate-bounce" style={{ animationDuration: '3.7s' }}>🍅</span>
+        <span className="absolute left-[18%] bottom-[22%] text-3xl animate-bounce" style={{ animationDuration: '4.0s' }}>🥕</span>
+        <span className="absolute right-[18%] bottom-[20%] text-3xl animate-bounce" style={{ animationDuration: '3.5s' }}>🌿</span>
+        <span className="absolute left-[30%] top-[15%] text-xl animate-pulse">✨</span>
+        <span className="absolute right-[30%] bottom-[16%] text-xl animate-pulse">✨</span>
+      </div>
+
       {/* Organic Sprout & Circular Orbit SVG (Large & High-Contrast) */}
       <div className="relative z-10 flex h-48 w-48 items-center justify-center">
         <svg viewBox="0 0 120 120" className="h-full w-full drop-shadow-xl" aria-hidden="true">
@@ -74,8 +84,8 @@ export function BrandedLoadingScreen({ message }: { message?: string }) {
         <Logo />
       </div>
 
-      <h2 className="relative z-10 mt-6 font-display text-2xl sm:text-4xl font-extrabold text-white drop-shadow-md">
-        A Planned Kitchen, <span className="text-amber-300">A Happier Home</span>
+      <h2 className="relative z-10 mt-6 font-display text-2xl sm:text-4xl font-extrabold text-white drop-shadow-md animate-pulse">
+        A Planned Kitchen, <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">A Happier Home</span>
       </h2>
       <p className="relative z-10 mt-2 text-sm sm:text-base font-semibold text-emerald-100 transition-opacity duration-300">
         {message ?? LOADING_MESSAGES[msgIdx]}
