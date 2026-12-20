@@ -50,12 +50,16 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
       {/* Floating produce & celebration accents */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-        <span className="absolute left-[8%] top-[18%] text-3xl sm:text-4xl animate-bounce" style={{ animationDuration: '3.2s' }}>🎈</span>
-        <span className="absolute left-[18%] bottom-[22%] text-2xl sm:text-3xl animate-bounce" style={{ animationDuration: '3.8s' }}>🥬</span>
-        <span className="absolute right-[10%] top-[20%] text-3xl sm:text-4xl animate-bounce" style={{ animationDuration: '3.5s' }}>🎈</span>
-        <span className="absolute right-[18%] bottom-[24%] text-2xl sm:text-3xl animate-bounce" style={{ animationDuration: '4.1s' }}>🍅</span>
-        <span className="absolute left-[32%] top-[14%] text-xl opacity-75">✨</span>
-        <span className="absolute right-[32%] bottom-[18%] text-xl opacity-75">🌿</span>
+        <span className="absolute left-[6%] top-[16%] text-4xl sm:text-6xl animate-bounce drop-shadow-lg" style={{ animationDuration: '3.1s' }}>🎈</span>
+        <span className="absolute left-[14%] top-[48%] text-3xl sm:text-5xl animate-bounce drop-shadow-lg" style={{ animationDuration: '4.2s' }}>🎈</span>
+        <span className="absolute left-[18%] bottom-[18%] text-3xl sm:text-4xl animate-bounce" style={{ animationDuration: '3.6s' }}>🥬</span>
+        <span className="absolute right-[8%] top-[18%] text-4xl sm:text-6xl animate-bounce drop-shadow-lg" style={{ animationDuration: '3.4s' }}>🎈</span>
+        <span className="absolute right-[14%] top-[52%] text-3xl sm:text-5xl animate-bounce drop-shadow-lg" style={{ animationDuration: '4.5s' }}>🎈</span>
+        <span className="absolute right-[18%] bottom-[20%] text-3xl sm:text-4xl animate-bounce" style={{ animationDuration: '3.9s' }}>🍅</span>
+        <span className="absolute left-[28%] top-[12%] text-2xl animate-pulse">✨</span>
+        <span className="absolute right-[28%] top-[14%] text-2xl animate-pulse">✨</span>
+        <span className="absolute left-[32%] bottom-[14%] text-2xl opacity-80 animate-bounce" style={{ animationDuration: '4.4s' }}>🥕</span>
+        <span className="absolute right-[32%] bottom-[14%] text-2xl opacity-80 animate-bounce" style={{ animationDuration: '4.0s' }}>🌿</span>
       </div>
 
       {/* Top spacer */}
@@ -70,28 +74,31 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
       </div>
 
       {/* Center Hero */}
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
-        <div className="mb-5 rounded-3xl border-2 border-amber-300/60 bg-white/95 px-5 py-3 shadow-2xl">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
+        <div className="card-3d mb-5 rounded-3xl border-2 border-amber-300/70 bg-white/95 px-6 py-3.5 shadow-2xl">
           <Logo />
         </div>
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-white/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-emerald-100 backdrop-blur-sm">
+        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-white/10 px-5 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-100 backdrop-blur-sm">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400 animate-ping" />
           Launching Jan 2027 · Ahmedabad
         </span>
 
-        <p className="mt-5 text-base sm:text-xl font-extrabold uppercase tracking-[0.25em] text-emerald-100">
+        <p className="mt-5 text-lg sm:text-2xl font-extrabold uppercase tracking-[0.28em] text-emerald-100">
           The Wait Is Over!
         </p>
 
-        <h1 className="mt-2 font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none drop-shadow-lg">
+        <h1
+          className="mt-2 font-display text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none"
+          style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)' }}
+        >
           <span className="text-white">WE ARE </span>
           <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
             LIVE!
           </span>
         </h1>
 
-        <p className="mt-5 max-w-2xl text-base sm:text-lg text-emerald-50/95 leading-relaxed font-medium">
+        <p className="mt-5 max-w-2xl text-base sm:text-xl text-emerald-50/95 leading-relaxed font-medium">
           Freshness is just a click away. Discover farm-fresh vegetables, seasonal fruits &amp; official Amul dairy—delivered with love in zero-plastic breathable packs.
         </p>
 
