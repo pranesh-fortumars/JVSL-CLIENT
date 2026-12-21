@@ -1335,7 +1335,7 @@ export function OrderPage() {
                     <li key={it.id} className="flex items-start justify-between gap-3 text-sm">
                       <div className="flex items-start gap-2.5 min-w-0">
                         <img
-                          src={products.find((p) => p.id === it.id)?.image_url || '/images/fresh-daily-hero.jpg'}
+                          src={(it as { image_url?: string }).image_url || '/images/fresh-daily-hero.jpg'}
                           alt={it.name}
                           className="h-10 w-10 shrink-0 rounded-lg object-cover border border-ink-100"
                         />
@@ -2681,9 +2681,16 @@ function Checkout({
         </h2>
         <ul className="mt-4 divide-y divide-ink-100">
           {cartItems.map((it) => (
-            <li key={it.id} className="flex items-center justify-between py-3 text-sm">
-              <span className="font-semibold text-ink-900">{it.name}</span>
-              <span className="text-ink-600">{it.quantity} {it.unit}</span>
+            <li key={it.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src={(it as { image_url?: string }).image_url || '/images/fresh-daily-hero.jpg'}
+                  alt={it.name}
+                  className="h-9 w-9 shrink-0 rounded-lg object-cover border border-ink-100"
+                />
+                <span className="truncate font-semibold text-ink-900">{it.name}</span>
+              </div>
+              <span className="shrink-0 text-ink-600">{it.quantity} {it.unit}</span>
             </li>
           ))}
         </ul>
