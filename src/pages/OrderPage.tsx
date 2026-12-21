@@ -1471,7 +1471,7 @@ function CategoryGroup({
       <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink-950">
         <Icon className="h-5 w-5 text-brand-600" /> {title}
       </h2>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
         {products.map((p) => {
           const selectable = isSelectable(p);
           const qty = cart[p.id] ?? 0;
