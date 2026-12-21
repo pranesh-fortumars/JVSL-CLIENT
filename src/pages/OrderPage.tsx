@@ -704,6 +704,17 @@ export function OrderPage() {
                           >
                             Recipe Ready Kits
                           </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setStep('checkout');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#064E35] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-emerald-900 transition-colors"
+                          >
+                            <ShoppingBasket className="h-3.5 w-3.5" />
+                            <span>Basket ({itemCount})</span>
+                          </button>
                         </div>
                         <CategoryGroup
                           icon={Leaf}
@@ -1304,15 +1315,32 @@ export function OrderPage() {
               </div>
 
               {itemCount === 0 ? (
-                <p className="mt-5 text-sm text-ink-500">
-                  Pick products from the catalogue to add them here.
-                </p>
+                <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-emerald-100 bg-emerald-50/40 p-6 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-[#064E35] animate-bounce">
+                    <ShoppingBasket className="h-6 w-6" />
+                  </div>
+                  <p className="mt-3 text-sm font-bold text-ink-900">Your basket is empty</p>
+                  <p className="mt-1 text-xs text-ink-500">Pick fresh vegetables, fruits or dairy to get started.</p>
+                  <button
+                    type="button"
+                    onClick={() => setStep('browse')}
+                    className="mt-3 rounded-xl bg-[#064E35] px-4 py-2 text-xs font-bold text-white hover:bg-emerald-900 transition-colors"
+                  >
+                    Browse Fresh Produce →
+                  </button>
+                </div>
               ) : (
                 <ul className="mt-4 max-h-72 space-y-3 overflow-y-auto pr-1">
                   {cartItems.map((it) => (
                     <li key={it.id} className="flex items-start justify-between gap-3 text-sm">
-                      <div className="min-w-0">
-                        <p className="truncate font-semibold text-ink-900">{it.name}</p>
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <img
+                          src={products.find((p) => p.id === it.id)?.image_url || '/images/fresh-daily-hero.jpg'}
+                          alt={it.name}
+                          className="h-10 w-10 shrink-0 rounded-lg object-cover border border-ink-100"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold text-ink-900">{it.name}</p>
                         <p className="text-xs text-ink-500">
                           {it.quantity} {it.unit}
                         </p>
@@ -1323,6 +1351,7 @@ export function OrderPage() {
                               : `Cut: ${it.cut_preference.cut_size?.replace('_', ' ')} (${it.cut_preference.pack_size || '250g'})`}
                           </div>
                         )}
+                      </div>
                       </div>
                       <button
                         onClick={() => setQty(it.id, 0)}
