@@ -654,7 +654,7 @@ export function OrderPage() {
                       <div className="lg:col-span-9 space-y-6">
                         {/* Today's Fresh Deals Strip (Greenli Basket inspired) */}
                         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-emerald-50 px-4 py-3 text-xs shadow-2xs">
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <span className="rounded-full bg-amber-600 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
                               Today&apos;s Fresh Deals
                             </span>
@@ -1595,7 +1595,7 @@ function CategoryGroup({
                 {selectable ? (
                   <div className="mt-3 space-y-2">
                     {/* Weight Stepper */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <div className="flex items-center rounded-lg border border-ink-200 bg-white shadow-xs">
                         <button
                           type="button"
