@@ -117,6 +117,41 @@ export function SurveyPage() {
   const [showReview, setShowReview] = useState(false);
   const [wizardStep, setWizardStep] = useState<number>(1);
 
+  // Auto-save draft to localStorage
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('jvlsd_survey_draft');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.info) setInfo((prev) => ({ ...prev, ...parsed.info }));
+        if (parsed.selections) setSelections(parsed.selections);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('jvlsd_survey_draft', JSON.stringify({ info, selections }));
+    } catch {
+      // ignore storage errors
+    }
+  }, [info, selections]);
+
+  const prefillDailyStaples = () => {
+    const next: Record<string, { quantity: string; frequency: Freq }> = { ...selections };
+    for (const p of products) {
+      const n = p.name.toLowerCase();
+      if (n.includes('tomato') || n.includes('onion') || n.includes('potato') || n.includes('spinach') || n.includes('milk')) {
+        if (!next[p.id] || Number(next[p.id].quantity) <= 0) {
+          next[p.id] = { quantity: '1', frequency: n.includes('milk') ? 'daily' : 'weekly' };
+        }
+      }
+    }
+    setSelections(next);
+  };
+
   const goToWizardStep = (stepNum: number) => {
     const clamped = Math.max(1, Math.min(10, stepNum));
     setWizardStep(clamped);
@@ -386,7 +421,7 @@ export function SurveyPage() {
               <div className="mb-6 rounded-2xl border border-emerald-200 bg-white p-4 shadow-soft space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
-                    Step {wizardStep} of 10
+                    Step {wizardStep} of 10 <span className="ml-2 text-[10px] font-semibold text-emerald-600">✓ Draft saved</span>
                   </span>
                   <div className="flex items-center gap-2">
                     <button
@@ -940,6 +975,13 @@ export function SurveyPage() {
                     {cat.label}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={prefillDailyStaples}
+                  className="ml-auto rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition-colors"
+                >
+                  ✨ Pre-fill Daily Staples
+                </button>
               </div>
 
               {/* Vegetables */}
@@ -1023,6 +1065,9 @@ export function SurveyPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-100 bg-white p-3.5 shadow-soft">
                   <p className="text-sm text-ink-600">
                     <span className="font-bold text-ink-900">{selectedCount}</span> product{selectedCount === 1 ? '' : 's'} selected
+                    <span className="hidden sm:inline ml-2 text-xs text-emerald-700 font-semibold">
+                      · Budget: ₹{monthlyBudget.toLocaleString('en-IN')}/mo
+                    </span>
                   </p>
                   <div className="flex items-center gap-2">
                     <button
