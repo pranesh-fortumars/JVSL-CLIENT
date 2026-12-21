@@ -92,7 +92,21 @@ export function OrderPage() {
 
   const [mode, setMode] = useState<OrderMode>('next_day');
   const [cart, setCart] = useState<Cart>({});
-  const [step, setStep] = useState<'browse' | 'checkout' | 'done'>('browse');
+  const [step, setStep] = useState<'browse' | 'checkout' | 'done'>(() => {
+    const q = window.location.hash.split('?')[1] ?? window.location.search;
+    return new URLSearchParams(q).get('view') === 'cart' ? 'checkout' : 'browse';
+  });
+
+  useEffect(() => {
+    const onHash = () => {
+      const q = window.location.hash.split('?')[1] ?? window.location.search;
+      if (new URLSearchParams(q).get('view') === 'cart') {
+        setStep('checkout');
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'vegetable' | 'fruit' | 'milk'>('all');

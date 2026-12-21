@@ -118,10 +118,18 @@ export function Navbar() {
               <UserRound className="h-4 w-4" /> {accountLabel}
             </button>
           </li>
-          <li>
+          <li className="flex items-center gap-2 ml-2">
+            <button
+              onClick={() => go(`${PATHS.order}?view=cart`)}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-[#064E35] hover:bg-emerald-100 transition-colors"
+              title="View Cart / Basket"
+              aria-label="View Cart"
+            >
+              <ShoppingBasket className="h-4 w-4" />
+            </button>
             <button
               onClick={() => go(PATHS.order)}
-              className="btn-primary ml-2 px-4 py-2"
+              className="btn-primary px-4 py-2 whitespace-nowrap"
             >
               <ShoppingBasket className="h-4 w-4" /> Order Fresh
             </button>
