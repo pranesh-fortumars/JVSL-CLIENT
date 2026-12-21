@@ -209,6 +209,7 @@ export function OrderPage() {
           name: productById[id]?.name ?? 'Item',
           unit: productById[id]?.unit ?? 'unit',
           price: productById[id]?.price,
+          image_url: productById[id]?.image_url ?? undefined,
           quantity: qty,
           cut_preference: cutVegConfigs[id],
         })),
