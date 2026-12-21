@@ -8,6 +8,7 @@ export function ProductDetailPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [packIdx, setPackIdx] = useState(0);
+  const [addedToast, setAddedToast] = useState<string | null>(null);
   const [productId, setProductId] = useState(() => {
     const q = window.location.hash.split('?')[1] ?? window.location.search;
     return new URLSearchParams(q).get('id') ?? '';
@@ -143,13 +144,39 @@ export function ProductDetailPage() {
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => navigate(PATHS.order)}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#064E35] px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-900 transition-colors"
-                >
-                  <ShoppingBasket className="h-4 w-4" /> Order on Fresh Daily →
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const qtyToAdd = packIdx === 0 ? 0.25 : packIdx === 1 ? 0.5 : 1;
+                      try {
+                        const raw = localStorage.getItem('jvlsd_cart');
+                        const cart = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+                        cart[product.id] = Math.round(((cart[product.id] ?? 0) + qtyToAdd) * 100) / 100;
+                        localStorage.setItem('jvlsd_cart', JSON.stringify(cart));
+                      } catch {
+                        // ignore storage errors
+                      }
+                      setAddedToast(`✓ Added ${packOptions[packIdx].label} ${product.name} to cart`);
+                      setTimeout(() => setAddedToast(null), 2200);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-[#064E35] px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-900 transition-colors"
+                  >
+                    <ShoppingBasket className="h-4 w-4" /> Add to Cart
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`${PATHS.order}?view=cart`)}
+                    className="inline-flex items-center gap-2 rounded-2xl border border-[#064E35]/25 bg-white px-5 py-3.5 text-sm font-bold text-[#064E35] hover:bg-emerald-50 transition-colors"
+                  >
+                    View Cart →
+                  </button>
+                </div>
+                {addedToast && (
+                  <p className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold text-[#064E35]">
+                    {addedToast}
+                  </p>
+                )}
 
                 <div className="grid gap-3 sm:grid-cols-2 pt-2">
                   <div className="flex items-center gap-2.5 rounded-2xl border border-ink-100 bg-white p-3 text-xs font-semibold text-ink-700">
