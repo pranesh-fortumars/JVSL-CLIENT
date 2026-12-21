@@ -766,7 +766,8 @@ export function OrderPage() {
                           <button
                             type="button"
                             onClick={() => {
-                              document.getElementById('checkout-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              setStep('checkout');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
                             className="rounded-full bg-gold-400 px-4 py-1.5 text-xs font-extrabold text-ink-950 hover:bg-gold-300 transition-colors shrink-0"
                           >
