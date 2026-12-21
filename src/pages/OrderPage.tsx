@@ -1532,16 +1532,6 @@ function CategoryGroup({
   if (products.length === 0) return null;
   return (
     <div>
-      {addedToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed top-20 right-4 z-50 rounded-full border border-emerald-300 bg-[#064E35] px-4 py-2 text-xs font-extrabold text-white shadow-xl animate-bounce"
-          style={{ animationDuration: '0.8s', animationIterationCount: 1 }}
-        >
-          {addedToast}
-        </div>
-      )}
       <h2 className="flex items-center gap-2 font-display text-xl font-bold text-ink-950">
         <Icon className="h-5 w-5 text-brand-600" /> {title}
       </h2>
