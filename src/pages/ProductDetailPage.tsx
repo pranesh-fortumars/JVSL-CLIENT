@@ -8,16 +8,36 @@ export function ProductDetailPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [packIdx, setPackIdx] = useState(0);
+  const [productId, setProductId] = useState(() => {
+    const q = window.location.hash.split('?')[1] ?? window.location.search;
+    return new URLSearchParams(q).get('id') ?? '';
+  });
 
-  const queryStr = window.location.hash.split('?')[1] ?? window.location.search;
-  const params = new URLSearchParams(queryStr);
-  const productId = params.get('id') ?? '';
+  useEffect(() => {
+    const onHash = () => {
+      const q = window.location.hash.split('?')[1] ?? window.location.search;
+      setProductId(new URLSearchParams(q).get('id') ?? '');
+      setPackIdx(0);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   useEffect(() => {
     let active = true;
     fetchProducts()
       .then((data) => {
-        if (active) setProducts(data);
+        if (!active) return;
+        const REQUIRED_DAIRY: Product[] = [
+          { id: 'dairy-buffalo-milk', name: 'Pure Farm Buffalo Milk (500ml Pouch)', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: '500ml pouch', price: 38, available_today: true, display_order: 29 },
+          { id: 'dairy-curd-chaas', name: 'Cultured Curd (Dahi) & Spiced Chaas', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: 'pack', price: 40, available_today: true, display_order: 30 },
+          { id: 'dairy-paneer-ghee', name: 'Fresh Malai Paneer & Desi Cow Ghee', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: 'pack', price: 95, available_today: true, display_order: 31 },
+        ];
+        const existingNames = new Set(data.map((p) => p.name.toLowerCase()));
+        const missingDairy = REQUIRED_DAIRY.filter(
+          (d) => !existingNames.has(d.name.toLowerCase()) && !data.some((p) => p.category === 'milk' && p.name.toLowerCase().includes(d.name.split(' ')[2].toLowerCase()))
+        );
+        setProducts([...data, ...missingDairy]);
       })
       .finally(() => {
         if (active) setLoading(false);
