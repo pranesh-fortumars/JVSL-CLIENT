@@ -87,52 +87,58 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-white/10 px-5 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-100 backdrop-blur-sm">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400 animate-ping" />
-          Launching Jan 2027 · Ahmedabad
+          Launching in Jan 2027 (Exact Date Soon) · Ahmedabad
         </span>
 
-        <p className="mt-5 text-lg sm:text-2xl font-extrabold uppercase tracking-[0.28em] text-emerald-100 animate-pulse">
-          The Wait Is Over!
+        <p className="mt-5 text-base sm:text-xl font-extrabold uppercase tracking-[0.22em] text-emerald-100 animate-pulse">
+          JVLSD-FD · Fresh Daily Direct Delivery
         </p>
 
         <h1
-          className="mt-2 font-display text-6xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight leading-none animate-bounce"
+          className="mt-2 font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight animate-bounce"
           style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)', animationDuration: '3.5s' }}
         >
-          <span className="text-white">WE ARE </span>
+          <span className="text-white">LAUNCHING IN </span>
           <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent animate-pulse">
-            LIVE!
+            JAN 2027
           </span>
         </h1>
 
-        <p className="mt-5 max-w-2xl text-base sm:text-xl text-emerald-50/95 leading-relaxed font-medium">
-          Freshness is just a click away. Discover farm-fresh vegetables, seasonal fruits &amp; official Amul dairy—delivered with love in zero-plastic breathable packs.
+        <p className="mt-4 max-w-2xl text-base sm:text-xl text-emerald-50/95 leading-relaxed font-medium">
+          Lush seasonal deliveries in your home town Ahmedabad — enjoy <strong className="text-amber-300">10% Launch Discount</strong> and more time for yourself &amp; family, with your planned kitchen at your service.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-extrabold text-amber-200">
-          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">✨ 15% Launch Cashback</span>
-          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">₹0 Hidden / Surge Fees</span>
-          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🌅 6–9 AM Silent Drop</span>
+          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🎁 10% Launch Discount</span>
+          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🤫 Silent Drop Preference</span>
+          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🌅 6–9 AM Planned Kitchen</span>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            onClick={handleExplore}
+            onClick={() => {
+              setClosing(true);
+              setTimeout(() => {
+                onDismiss();
+                navigate(PATHS.survey);
+              }, 220);
+            }}
             className="card-3d-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 px-8 py-4 text-base sm:text-lg font-extrabold text-[#032619] shadow-xl hover:scale-105 transition-transform"
           >
-            <Sparkles className="h-5 w-5" /> Explore Website <ArrowRight className="h-5 w-5" />
+            <Sparkles className="h-5 w-5" /> Take Kitchen Survey First <ArrowRight className="h-5 w-5" />
           </button>
           <button
             type="button"
-            onClick={handleShop}
+            onClick={handleExplore}
             className="card-3d-press inline-flex items-center gap-2 rounded-full border-2 border-white/35 bg-white/10 px-8 py-4 text-base sm:text-lg font-extrabold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
           >
-            Shop Now <ArrowRight className="h-5 w-5" />
+            Explore Website <ArrowRight className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="mt-6 text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-amber-200/95">
-          Fresh Choices · Happy Living · Zero-Plastic
+        <p className="mt-5 text-[11px] sm:text-xs font-semibold italic text-amber-200/90">
+          *JVLSD-FD service policy is applicable for any service &amp; all distance*
         </p>
       </div>
 
