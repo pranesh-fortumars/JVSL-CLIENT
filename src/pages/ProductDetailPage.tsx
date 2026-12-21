@@ -57,8 +57,15 @@ export function ProductDetailPage() {
         ) : (
           <>
             {/* Breadcrumb */}
-            <p className="text-xs text-ink-500">
-              Home / <span className="capitalize">{product.category}</span> /{' '}
+            <p className="flex items-center gap-1.5 text-xs text-ink-500">
+              <button type="button" onClick={() => navigate(PATHS.home)} className="hover:text-[#064E35] hover:underline font-medium">
+                Home
+              </button>
+              <span>/</span>
+              <button type="button" onClick={() => navigate(PATHS.order)} className="capitalize hover:text-[#064E35] hover:underline font-medium">
+                {product.category}
+              </button>
+              <span>/</span>
               <span className="font-semibold text-ink-900">{product.name}</span>
             </p>
 
