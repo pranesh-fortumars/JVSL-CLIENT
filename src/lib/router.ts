@@ -9,6 +9,7 @@ export type Route =
   | { name: 'survey' }
   | { name: 'launch' }
   | { name: 'bulk' }
+  | { name: 'product' }
   | { name: 'order' }
   | { name: 'contact' }
   | { name: 'login' }
@@ -32,6 +33,7 @@ const ROUTES: Record<string, Route> = {
   '/survey': { name: 'survey' },
   '/launch': { name: 'launch' },
   '/bulk': { name: 'bulk' },
+  '/product': { name: 'product' },
   '/order': { name: 'order' },
   '/contact': { name: 'contact' },
   '/login': { name: 'login' },
@@ -50,7 +52,8 @@ const ROUTES: Record<string, Route> = {
 
 export function parseHash(): Route {
   const hash = window.location.hash.replace(/^#/, '') || '/';
-  return ROUTES[hash] ?? { name: 'home' };
+  const path = hash.split('?')[0] || '/';
+  return ROUTES[path] ?? { name: 'home' };
 }
 
 export function navigate(path: string) {
@@ -82,6 +85,7 @@ export const PATHS = {
   survey: '/survey',
   launch: '/launch',
   bulk: '/bulk',
+  product: '/product',
   order: '/order',
   contact: '/contact',
   login: '/login',

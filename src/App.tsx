@@ -9,6 +9,7 @@ import { BitesPage } from '@/pages/BitesPage';
 import { SurveyPage } from '@/pages/SurveyPage';
 import { LaunchPage } from '@/pages/LaunchPage';
 import { BulkOrderPage } from '@/pages/BulkOrderPage';
+import { ProductDetailPage } from '@/pages/ProductDetailPage';
 import { OrderPage } from '@/pages/OrderPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { AdminPage } from '@/pages/AdminPage';
@@ -60,6 +61,7 @@ function AppRoutes() {
         {route.name === 'survey' && <SurveyPage />}
         {route.name === 'launch' && <LaunchPage />}
         {route.name === 'bulk' && <BulkOrderPage />}
+        {route.name === 'product' && <ProductDetailPage />}
         {route.name === 'order' && <OrderPage />}
         {route.name === 'contact' && <ContactPage />}
         {route.name === 'login' && <LoginPage />}

@@ -837,6 +837,17 @@ export function OrderPage() {
                               >
                                 Add to Basket ({cart[previewProduct.id] ?? 0} in cart)
                               </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const id = previewProduct.id;
+                                  setPreviewProduct(null);
+                                  navigate(`${PATHS.product}?id=${encodeURIComponent(id)}`);
+                                }}
+                                className="mt-2 w-full rounded-xl border border-emerald-200 bg-emerald-50/70 py-2 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
+                              >
+                                View Full Product Details →
+                              </button>
 
                               <div className="divide-y divide-ink-100 border-t border-ink-100 pt-2 text-xs">
                                 <details open className="py-2.5 group">
