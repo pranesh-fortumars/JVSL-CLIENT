@@ -1594,8 +1594,8 @@ function CategoryGroup({
 
                 {selectable ? (
                   <div className="mt-3 space-y-2">
-                    {/* Weight Stepper */}
-                    <div className="flex flex-wrap items-center gap-2">
+                    {/* Weight Stepper (single line on mobile & desktop) */}
+                    <div className="flex items-center justify-between gap-1 whitespace-nowrap">
                       <div className="flex items-center rounded-lg border border-ink-200 bg-white shadow-xs">
                         <button
                           type="button"
@@ -1626,11 +1626,6 @@ function CategoryGroup({
                         </button>
                       </div>
                       <span className="text-xs font-bold text-ink-700">{p.unit}</span>
-                      {qty > 0 && p.price && (
-                        <span className="ml-auto font-mono text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                          = ₹{(qty * p.price).toFixed(2)}
-                        </span>
-                      )}
                     </div>
 
                     {/* Quick unit chips for flexible weights */}
