@@ -10,6 +10,7 @@ import {
   Navigation,
   Truck,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { checkDeliveryEligibility, type DeliveryEligibilityResult } from '@/lib/serviceability';
 import {
@@ -49,11 +50,22 @@ export interface OnboardingRecord {
   completedAt: string;
 }
 
-interface MandatoryOnboardingModalProps {
-  onComplete: (record: OnboardingRecord) => void;
+export function getSavedOnboardingRecord(): OnboardingRecord | null {
+  try {
+    const raw = localStorage.getItem(ONBOARDING_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as OnboardingRecord;
+  } catch {
+    return null;
+  }
 }
 
-export function MandatoryOnboardingModal({ onComplete }: MandatoryOnboardingModalProps) {
+interface MandatoryOnboardingModalProps {
+  onComplete: (record: OnboardingRecord) => void;
+  onDismiss?: () => void;
+}
+
+export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnboardingModalProps) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   // Step 1: PIN Code
@@ -208,15 +220,28 @@ export function MandatoryOnboardingModal({ onComplete }: MandatoryOnboardingModa
               {step === 3 && 'Verify Mobile Number (OTP)'}
             </h2>
           </div>
-          <div className="flex gap-1.5">
-            {[1, 2, 3].map((s) => (
-              <span
-                key={s}
-                className={`h-2.5 w-8 rounded-full transition-colors ${
-                  s <= step ? 'bg-emerald-600' : 'bg-emerald-100'
-                }`}
-              />
-            ))}
+          <div className="flex items-center gap-3">
+            <div className="flex gap-1.5">
+              {[1, 2, 3].map((s) => (
+                <span
+                  key={s}
+                  className={`h-2.5 w-8 rounded-full transition-colors ${
+                    s <= step ? 'bg-emerald-600' : 'bg-emerald-100'
+                  }`}
+                />
+              ))}
+            </div>
+            {onDismiss && (
+              <button
+                type="button"
+                onClick={onDismiss}
+                aria-label="Close onboarding"
+                title="Close (required before placing an order)"
+                className="rounded-full p-1.5 text-ink-500 hover:bg-emerald-50 hover:text-ink-900 transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            )}
           </div>
         </div>
 

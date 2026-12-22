@@ -19,6 +19,7 @@ import { useAuth, type SignUpInput } from '@/lib/auth';
 import { navigate, PATHS } from '@/lib/router';
 import type { UserAddress } from '@/lib/firestoreService';
 import { MOCK_PROFILES, setMockModeActive } from '@/lib/mockData';
+import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
 
 type Mode = 'signin' | 'signup';
 
@@ -43,26 +44,28 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  const savedOnboarding = getSavedOnboardingRecord();
+
   // Sign Up Multi-step Registration States (P3 Requirements)
   const [step, setStep] = useState<1 | 2 | 3>(1); // 1: Personal & Vernacular, 2: Address & DIGIPIN, 3: Review & Confirm
   const [fullName, setFullName] = useState('');
   const [preferredLang, setPreferredLang] = useState<'en' | 'gu' | 'hi'>('en');
   const [countryCode, setCountryCode] = useState('+91');
-  const [mobile, setMobile] = useState('');
+  const [mobile, setMobile] = useState(savedOnboarding?.mobile ?? '');
   const [cityStdCode, setCityStdCode] = useState('');
   const [landline, setLandline] = useState('');
   const [regPassword, setRegPassword] = useState('');
 
   // Address Fields
-  const [addressLabel, setAddressLabel] = useState('Primary Household');
-  const [houseFlat, setHouseFlat] = useState('');
-  const [buildingSociety, setBuildingSociety] = useState('');
-  const [landmark, setLandmark] = useState('');
-  const [areaRoad, setAreaRoad] = useState('');
-  const [city, setCity] = useState('Ahmedabad');
-  const [state, setState] = useState('Gujarat');
-  const [country, setCountry] = useState('India');
-  const [pincode, setPincode] = useState('380009');
+  const [addressLabel, setAddressLabel] = useState<string>(savedOnboarding?.address.label ?? 'Primary Household');
+  const [houseFlat, setHouseFlat] = useState(savedOnboarding?.address.houseFlat ?? '');
+  const [buildingSociety, setBuildingSociety] = useState(savedOnboarding?.address.societyBldg ?? '');
+  const [landmark, setLandmark] = useState(savedOnboarding?.address.landmark ?? '');
+  const [areaRoad, setAreaRoad] = useState(savedOnboarding?.address.streetRoad ?? '');
+  const [city, setCity] = useState(savedOnboarding?.address.city ?? 'Ahmedabad');
+  const [state, setState] = useState(savedOnboarding?.address.state ?? 'Gujarat');
+  const [country, setCountry] = useState(savedOnboarding?.address.country ?? 'India');
+  const [pincode, setPincode] = useState(savedOnboarding?.pincode ?? '380009');
   const [digipin, setDigipin] = useState('');
 
   const [error, setError] = useState<string | null>(null);

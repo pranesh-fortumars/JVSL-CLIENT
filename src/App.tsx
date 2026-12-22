@@ -46,6 +46,7 @@ function AppRoutes() {
       return false;
     }
   });
+  const [onboardingDismissed, setOnboardingDismissed] = useState(false);
 
   if (route.name === 'admin') {
     return <AdminPage />;
@@ -60,8 +61,26 @@ function AppRoutes() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {!onboardingDone && !exemptFromOnboarding && (
-        <MandatoryOnboardingModal onComplete={() => setOnboardingDone(true)} />
+      {!onboardingDone && !onboardingDismissed && !exemptFromOnboarding && (
+        <MandatoryOnboardingModal
+          onComplete={() => {
+            setOnboardingDone(true);
+            setOnboardingDismissed(false);
+          }}
+          onDismiss={() => setOnboardingDismissed(true)}
+        />
+      )}
+      {!onboardingDone && onboardingDismissed && !exemptFromOnboarding && (
+        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-950 shadow-lg">
+          <span>PIN, address &amp; mobile OTP verification is required before placing an order.</span>
+          <button
+            type="button"
+            onClick={() => setOnboardingDismissed(false)}
+            className="shrink-0 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white hover:bg-emerald-800"
+          >
+            Complete Now
+          </button>
+        </div>
       )}
       <a
         href="#main"
