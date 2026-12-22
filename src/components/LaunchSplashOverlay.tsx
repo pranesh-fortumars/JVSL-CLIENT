@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Leaf, MapPin, Recycle, Scale, ShieldCheck, Sparkles, Sun } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
 import { Logo, MascotLiveStanding } from '@/components/Logo';
@@ -11,6 +11,27 @@ interface LaunchSplashOverlayProps {
 export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
   const [closing, setClosing] = useState(false);
   const [leftMascotFront, setLeftMascotFront] = useState(false);
+  const [mascotSparkle, setMascotSparkle] = useState(false);
+  const [householdCount, setHouseholdCount] = useState(980);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHouseholdCount((prev) => {
+        if (prev >= 1240) {
+          clearInterval(interval);
+          return 1240;
+        }
+        return prev + 13;
+      });
+    }, 35);
+    return () => clearInterval(interval);
+  }, []);
+
+  const triggerMascotClick = () => {
+    setLeftMascotFront((prev) => !prev);
+    setMascotSparkle(true);
+    setTimeout(() => setMascotSparkle(false), 900);
+  };
 
   const handleExplore = () => {
     setClosing(true);
@@ -79,15 +100,15 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
       {/* Center Hero with Side-by-Side Mascots */}
       <div className="relative z-10 mx-auto flex flex-col lg:flex-row w-full max-w-7xl items-center justify-center gap-6 px-4 sm:px-6 text-center">
-        {/* Left 2D Mascot (click to bring forward + bouncing speech bubble) */}
+        {/* Left 2D Mascot (click to bring forward + bouncing speech bubble + sparkle burst) */}
         <div
-          onClick={() => setLeftMascotFront((prev) => !prev)}
+          onClick={triggerMascotClick}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              setLeftMascotFront((prev) => !prev);
+              triggerMascotClick();
             }
           }}
           aria-label="Fresh Basket Mascot - click to bring forward"
@@ -103,11 +124,21 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           >
             💬 Harvested fresh at dawn, zero plastic!
           </div>
-          <img
-            src="/images/left-2d-mascot.png"
-            alt="JVLSD-FD 2D Fresh Basket Mascot"
-            className="h-48 w-48 object-contain"
-          />
+          <div className="relative">
+            {mascotSparkle && (
+              <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+                <span className="absolute -top-3 -left-3 text-lg animate-ping">✨</span>
+                <span className="absolute -top-4 right-0 text-lg animate-bounce">🍃</span>
+                <span className="absolute bottom-2 -left-4 text-lg animate-bounce">🌿</span>
+                <span className="absolute bottom-0 -right-3 text-lg animate-ping">✨</span>
+              </div>
+            )}
+            <img
+              src="/images/left-2d-mascot.png"
+              alt="JVLSD-FD 2D Fresh Basket Mascot"
+              className="h-48 w-48 object-contain"
+            />
+          </div>
           <div className="rounded-full bg-white px-4 py-1.5 text-xs font-extrabold text-[#064E35] shadow-md">
             <span className="text-emerald-500 mr-1">●</span> Fresh Basket <span className="font-semibold text-emerald-700">• Daily Harvest Hero</span>
           </div>
@@ -144,9 +175,40 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-extrabold text-amber-200">
-            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🎁 10% Launch Discount</span>
-            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🤫 Silent Drop Preference</span>
-            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🌅 6–9 AM Planned Kitchen</span>
+            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse hover:scale-105 hover:shadow-[0_0_20px_rgba(251,191,36,0.45)] transition-all duration-300 cursor-default">🎁 10% Launch Discount</span>
+            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse hover:scale-105 hover:shadow-[0_0_20px_rgba(251,191,36,0.45)] transition-all duration-300 cursor-default">🤫 Silent Drop Preference</span>
+            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse hover:scale-105 hover:shadow-[0_0_20px_rgba(251,191,36,0.45)] transition-all duration-300 cursor-default">🌅 6–9 AM Planned Kitchen</span>
+          </div>
+
+          {/* Interactive Harvest-to-Doorstep Timeline Strip */}
+          <div className="mt-5 w-full max-w-xl rounded-2xl border border-white/15 bg-black/25 px-4 py-2.5 backdrop-blur-sm">
+            <div className="relative flex items-center justify-between text-[10px] sm:text-xs font-bold text-emerald-100">
+              <div className="absolute left-4 right-4 top-2.5 h-0.5 bg-emerald-400/30">
+                <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-amber-300 to-emerald-300 animate-pulse" />
+              </div>
+              <div className="relative z-10 flex flex-col items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]" />
+                <span>4:00 AM Pick</span>
+              </div>
+              <div className="relative z-10 flex flex-col items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+                <span>5:15 AM Pack</span>
+              </div>
+              <div className="relative z-10 flex flex-col items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+                <span>6:00 AM Dispatch</span>
+              </div>
+              <div className="relative z-10 flex flex-col items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-full bg-lime-300 animate-ping" />
+                <span>6:30 AM Drop</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Live Ahmedabad Demand Counter */}
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-950/50 px-4 py-1 text-xs font-bold text-emerald-200">
+            <span className="h-2 w-2 rounded-full bg-lime-400 animate-ping" />
+            🌱 {householdCount.toLocaleString()}+ Ahmedabad Households Planned
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

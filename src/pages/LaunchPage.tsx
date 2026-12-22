@@ -44,6 +44,13 @@ export function LaunchPage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [introLoading, setIntroLoading] = useState(true);
   const [autoScroll, setAutoScroll] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setIntroLoading(false), 900);
@@ -95,8 +102,36 @@ export function LaunchPage() {
     : null;
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (
-    <div className="min-h-screen bg-[#FAF8F2] text-ink-950">
+    <div className="relative min-h-screen bg-[#FAF8F2] text-ink-950 overflow-x-hidden">
       {introLoading && <BrandedLoadingScreen />}
+
+      {/* Subtle Parallax Floating Produce Accents */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-20">
+        <span
+          className="absolute left-[4%] top-[22%] text-3xl transition-transform duration-75"
+          style={{ transform: `translateY(${scrollY * 0.08}px)` }}
+        >
+          🥬
+        </span>
+        <span
+          className="absolute right-[5%] top-[35%] text-3xl transition-transform duration-75"
+          style={{ transform: `translateY(${-scrollY * 0.06}px)` }}
+        >
+          🍅
+        </span>
+        <span
+          className="absolute left-[8%] bottom-[18%] text-3xl transition-transform duration-75"
+          style={{ transform: `translateY(${-scrollY * 0.05}px)` }}
+        >
+          🥕
+        </span>
+        <span
+          className="absolute right-[7%] bottom-[24%] text-3xl transition-transform duration-75"
+          style={{ transform: `translateY(${scrollY * 0.07}px)` }}
+        >
+          🌿
+        </span>
+      </div>
 
       {/* Centered Round Auto-Scroll Symbol */}
       <button
