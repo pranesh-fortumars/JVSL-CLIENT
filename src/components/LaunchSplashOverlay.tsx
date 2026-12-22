@@ -28,9 +28,8 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
   return (
     <div
-      className={`relative flex min-h-screen flex-col justify-between overflow-hidden bg-gradient-to-br from-[#032619] via-[#064E35] to-[#0A6847] text-white transition-opacity duration-300 ${
-        closing ? 'opacity-0' : 'opacity-100'
-      }`}
+      className={`relative flex min-h-screen flex-col justify-between overflow-hidden bg-gradient-to-br from-[#032619] via-[#064E35] to-[#0A6847] text-white transition-opacity duration-300 ${closing ? 'opacity-0' : 'opacity-100'
+        }`}
     >
       {/* Three.js 3D Particle & Geometric Orbs Background */}
       <ThreeLaunchCanvas />
@@ -77,74 +76,91 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
         </button>
       </div>
 
-      {/* Center Hero */}
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
-        <div className="flex items-center gap-4 mb-5">
-          <div className="card-3d flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/80 bg-white/95 p-2 shadow-2xl">
+      {/* Center Hero with Side-by-Side Mascots */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-center gap-6 px-6 text-center">
+        {/* Left 2D Mascot (dynamic popping speech bubble + floating animation) */}
+        <div className="hidden lg:flex shrink-0 flex-col items-center gap-4">
+          <div className="relative z-20 rounded-full bg-amber-600 px-4 py-1.5 text-xs font-extrabold text-white shadow-md animate-pulse">
+            💬 Harvested fresh at dawn, zero plastic!
+          </div>
+          <img
+            src="/images/left-2d-mascot.png"
+            alt="JVLSD-FD 2D Fresh Basket Mascot"
+            className="h-48 w-48 object-contain"
+          />
+          <div className="rounded-full bg-white px-4 py-1.5 text-xs font-extrabold text-[#064E35] shadow-md">
+            <span className="text-emerald-500 mr-1">●</span> Fresh Basket <span className="font-semibold text-emerald-700">• Daily Harvest Hero</span>
+          </div>
+        </div>
+
+        <div className="flex max-w-3xl flex-col items-center">
+          <div className="card-3d mb-5 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/80 bg-white/95 p-2 shadow-2xl">
             <div className="scale-125">
               <Logo />
             </div>
           </div>
-          <div className="hidden sm:block scale-90">
-            <MascotLiveStanding />
-          </div>
-        </div>
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-white/10 px-5 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-100 backdrop-blur-sm">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400 animate-ping" />
-          Launching in Jan 2027 (Exact Date Soon) · Ahmedabad
-        </span>
-
-        <p className="mt-5 text-base sm:text-xl font-extrabold uppercase tracking-[0.22em] text-emerald-100 animate-pulse">
-          JVLSD-FD · Fresh Daily Direct Delivery
-        </p>
-
-        <h1
-          className="mt-2 font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight animate-bounce"
-          style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)', animationDuration: '3.5s' }}
-        >
-          <span className="text-white">LAUNCHING IN </span>
-          <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent animate-pulse">
-            JAN 2027
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-white/10 px-5 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-emerald-100 backdrop-blur-sm">
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-400 animate-ping" />
+            Launching in Jan 2027 (Exact Date Soon) · Ahmedabad
           </span>
-        </h1>
 
-        <p className="mt-4 max-w-2xl text-base sm:text-xl text-emerald-50/95 leading-relaxed font-medium">
-          Lush seasonal deliveries in your home town Ahmedabad — enjoy <strong className="text-amber-300">10% Launch Discount</strong> and more time for yourself &amp; family, with your planned kitchen at your service.
-        </p>
+          <p className="mt-5 text-base sm:text-xl font-extrabold uppercase tracking-[0.22em] text-emerald-100 animate-pulse">
+            JVLSD-FD · Fresh Daily Direct Delivery
+          </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-extrabold text-amber-200">
-          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🎁 10% Launch Discount</span>
-          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🤫 Silent Drop Preference</span>
-          <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🌅 6–9 AM Planned Kitchen</span>
+          <h1
+            className="mt-2 font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight animate-bounce"
+            style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)', animationDuration: '3.5s' }}
+          >
+            <span className="text-white">LAUNCHING IN </span>
+            <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent animate-pulse">
+              JAN 2027
+            </span>
+          </h1>
+
+          <p className="mt-4 max-w-2xl text-base sm:text-xl text-emerald-50/95 leading-relaxed font-medium">
+            Lush seasonal deliveries in your home town Ahmedabad — enjoy <strong className="text-amber-300">10% Launch Discount</strong> and more time for yourself &amp; family, with your planned kitchen at your service.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-extrabold text-amber-200">
+            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🎁 10% Launch Discount</span>
+            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🤫 Silent Drop Preference</span>
+            <span className="rounded-full border border-amber-300/40 bg-white/10 px-4 py-1.5 animate-pulse">🌅 6–9 AM Planned Kitchen</span>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                setClosing(true);
+                setTimeout(() => {
+                  onDismiss();
+                  navigate(PATHS.survey);
+                }, 220);
+              }}
+              className="card-3d-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 px-8 py-4 text-base sm:text-lg font-extrabold text-[#032619] shadow-xl hover:scale-105 transition-transform"
+            >
+              <Sparkles className="h-5 w-5" /> Take Kitchen Survey First <ArrowRight className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleExplore}
+              className="card-3d-press inline-flex items-center gap-2 rounded-full border-2 border-white/35 bg-white/10 px-8 py-4 text-base sm:text-lg font-extrabold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+            >
+              Explore Website <ArrowRight className="h-5 w-5" />
+            </button>
+          </div>
+
+          <p className="mt-5 text-[11px] sm:text-xs font-semibold italic text-amber-200/90">
+            *JVLSD-FD service policy is applicable for any service &amp; all distance*
+          </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => {
-              setClosing(true);
-              setTimeout(() => {
-                onDismiss();
-                navigate(PATHS.survey);
-              }, 220);
-            }}
-            className="card-3d-press inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 px-8 py-4 text-base sm:text-lg font-extrabold text-[#032619] shadow-xl hover:scale-105 transition-transform"
-          >
-            <Sparkles className="h-5 w-5" /> Take Kitchen Survey First <ArrowRight className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={handleExplore}
-            className="card-3d-press inline-flex items-center gap-2 rounded-full border-2 border-white/35 bg-white/10 px-8 py-4 text-base sm:text-lg font-extrabold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
-          >
-            Explore Website <ArrowRight className="h-5 w-5" />
-          </button>
+        {/* Right Mascot (different mascot beside hero) */}
+        <div className="hidden lg:block shrink-0 scale-90">
+          <MascotLiveStanding />
         </div>
-
-        <p className="mt-5 text-[11px] sm:text-xs font-semibold italic text-amber-200/90">
-          *JVLSD-FD service policy is applicable for any service &amp; all distance*
-        </p>
       </div>
 
       {/* Horizontally Running Marquee Ticker with Crisp Vector Icons */}
