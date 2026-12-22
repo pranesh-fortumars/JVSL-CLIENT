@@ -581,6 +581,60 @@ export const INITIAL_PRODUCTS: Omit<Product, 'id'>[] = [
  * 1. Checks Firestore (and seeds if empty)
  * 2. If configured and available, can also sync/check Supabase
  */
+export type CustomerAddress = {
+  id?: string;
+  customer_id: string;
+  label: string;
+  flat_no: string;
+  block_no?: string;
+  tower_name?: string;
+  wing?: string;
+  floor_no?: string;
+  society_name: string;
+  street_road: string;
+  landmark?: string;
+  locality?: string;
+  city: string;
+  state: string;
+  country: string;
+  pincode: string;
+  lat?: number;
+  lng?: number;
+  is_default?: boolean;
+  first_delivery_confirmed?: boolean;
+  confirmed_by?: 'customer' | 'delivery_person';
+  confirmed_at?: unknown;
+  created_at?: unknown;
+};
+
+export async function saveCustomerAddress(addr: Omit<CustomerAddress, 'id' | 'created_at'>): Promise<string> {
+  const ref = await addDoc(collection(db, 'customer_addresses'), {
+    ...addr,
+    first_delivery_confirmed: addr.first_delivery_confirmed ?? false,
+    created_at: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+export async function fetchCustomerAddresses(customerId: string): Promise<CustomerAddress[]> {
+  const q = query(collection(db, 'customer_addresses'), orderBy('created_at', 'desc'));
+  const snap = await getDocs(q);
+  return snap.docs
+    .map((d) => ({ id: d.id, ...(d.data() as Omit<CustomerAddress, 'id'>) }))
+    .filter((a) => a.customer_id === customerId);
+}
+
+export async function confirmFirstDeliveryLocation(
+  addressId: string,
+  confirmedBy: 'customer' | 'delivery_person'
+): Promise<void> {
+  await updateDoc(doc(db, 'customer_addresses', addressId), {
+    first_delivery_confirmed: true,
+    confirmed_by: confirmedBy,
+    confirmed_at: serverTimestamp(),
+  });
+}
+
 export async function addProduct(input: Omit<Product, 'id'>): Promise<Product> {
   const colRef = collection(db, 'products');
   const docRef = await addDoc(colRef, {

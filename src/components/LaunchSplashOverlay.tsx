@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Leaf, MapPin, Recycle, Scale, ShieldCheck, Sparkles, Sun } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
-import { Logo } from '@/components/Logo';
+import { Logo, MascotLiveStanding } from '@/components/Logo';
 import { ThreeLaunchCanvas } from '@/components/ThreeLaunchCanvas';
 
 interface LaunchSplashOverlayProps {
@@ -79,9 +79,14 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
       {/* Center Hero */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
-        <div className="card-3d mb-5 flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/80 bg-white/95 p-2 shadow-2xl">
-          <div className="scale-125">
-            <Logo />
+        <div className="flex items-center gap-4 mb-5">
+          <div className="card-3d flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300/80 bg-white/95 p-2 shadow-2xl">
+            <div className="scale-125">
+              <Logo />
+            </div>
+          </div>
+          <div className="hidden sm:block scale-90">
+            <MascotLiveStanding />
           </div>
         </div>
 
