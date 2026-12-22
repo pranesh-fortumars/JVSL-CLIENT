@@ -902,10 +902,28 @@ export function SurveyPage() {
                     </div>
 
                     {/* Fresh-Cut & Ready-to-Cook */}
-                    <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">Fresh-Cut &amp; Ready-to-Cook</p>
+                    <div className="rounded-2xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-soft space-y-3">
+                      <div className="flex items-center justify-between border-b border-emerald-100 pb-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 text-sm">
+                            🥗
+                          </span>
+                          <div>
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                              Fresh-Cut &amp; Ready-to-Cook
+                            </p>
+                            <p className="text-[10px] text-ink-500 font-medium">Zero-plastic hygienic prep</p>
+                          </div>
+                        </div>
+                      </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {['Whole Only', 'Washed', 'Peeled', 'Chopped', 'Mixed Packs'].map((prep) => (
+                        {[
+                          { label: 'Whole Only', icon: '🥬' },
+                          { label: 'Washed', icon: '💧' },
+                          { label: 'Peeled', icon: '🔪' },
+                          { label: 'Chopped', icon: '🥗' },
+                          { label: 'Mixed Packs', icon: '📦' },
+                        ].map(({ label: prep, icon }) => (
                           <button
                             key={prep}
                             type="button"
@@ -914,43 +932,75 @@ export function SurveyPage() {
                                 prev.includes(prep) ? prev.filter((p) => p !== prep) : [...prev, prep]
                               )
                             }
-                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition-all hover:scale-[1.02] ${
                               freshCutPrep.includes(prep)
-                                ? 'border-emerald-700 bg-emerald-700 text-white'
-                                : 'border-ink-200 bg-white text-ink-700'
+                                ? 'border-emerald-700 bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/25'
+                                : 'border-emerald-100 bg-stone-50/70 text-ink-700 hover:bg-emerald-50'
                             }`}
                           >
-                            {prep}
+                            <span>{icon}</span> {prep}
                           </button>
                         ))}
                       </div>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {['Chopped Onion', 'Diced Tomato', 'Peeled Garlic', 'Peeled Ginger', 'Curry Base Pack', 'Salad Pack'].map((item) => (
-                          <button
-                            key={item}
-                            type="button"
-                            onClick={() =>
-                              setFreshCutItems((prev) =>
-                                prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
-                              )
-                            }
-                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
-                              freshCutItems.includes(item)
-                                ? 'border-amber-600 bg-amber-600 text-white'
-                                : 'border-ink-200 bg-white text-ink-700'
-                            }`}
-                          >
-                            {item}
-                          </button>
-                        ))}
+                      <div className="pt-1">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500 mb-1.5">
+                          Common Kitchen Prep Items
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {[
+                            { label: 'Chopped Onion', icon: '🧅' },
+                            { label: 'Diced Tomato', icon: '🍅' },
+                            { label: 'Peeled Garlic', icon: '🧄' },
+                            { label: 'Peeled Ginger', icon: '🫚' },
+                            { label: 'Curry Base Pack', icon: '🍛' },
+                            { label: 'Salad Pack', icon: '🥗' },
+                          ].map(({ label: item, icon }) => (
+                            <button
+                              key={item}
+                              type="button"
+                              onClick={() =>
+                                setFreshCutItems((prev) =>
+                                  prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+                                )
+                              }
+                              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition-all hover:scale-[1.02] ${
+                                freshCutItems.includes(item)
+                                  ? 'border-amber-600 bg-gradient-to-r from-amber-600 to-amber-500 text-white shadow-sm ring-2 ring-amber-500/25'
+                                  : 'border-ink-200/80 bg-white text-ink-700 hover:bg-amber-50'
+                              }`}
+                            >
+                              <span>{icon}</span> {item}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
                     {/* Festival & Guest Planning */}
-                    <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">Festival &amp; Guest Planning</p>
+                    <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50/30 p-4 sm:p-5 shadow-soft space-y-3">
+                      <div className="flex items-center justify-between border-b border-amber-100 pb-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-800 text-sm">
+                            🪔
+                          </span>
+                          <div>
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                              Festival &amp; Guest Planning
+                            </p>
+                            <p className="text-[10px] text-ink-500 font-medium">Celebrate stress-free with pre-planned baskets</p>
+                          </div>
+                        </div>
+                      </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {['Uttarayan', 'Holi', 'Navratri', 'Diwali', 'Janmashtami', 'Ganesh Chaturthi', 'Other'].map((fest) => (
+                        {[
+                          { label: 'Uttarayan', icon: '🪁' },
+                          { label: 'Holi', icon: '🎨' },
+                          { label: 'Navratri', icon: '🪔' },
+                          { label: 'Diwali', icon: '✨' },
+                          { label: 'Janmashtami', icon: '🦚' },
+                          { label: 'Ganesh Chaturthi', icon: '🙏' },
+                          { label: 'Other', icon: '🎉' },
+                        ].map(({ label: fest, icon }) => (
                           <button
                             key={fest}
                             type="button"
@@ -959,28 +1009,32 @@ export function SurveyPage() {
                                 prev.includes(fest) ? prev.filter((f) => f !== fest) : [...prev, fest]
                               )
                             }
-                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition-all hover:scale-[1.02] ${
                               festivals.includes(fest)
-                                ? 'border-emerald-700 bg-emerald-700 text-white'
-                                : 'border-ink-200 bg-white text-ink-700'
+                                ? 'border-emerald-700 bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/25'
+                                : 'border-amber-200/70 bg-white text-ink-700 hover:bg-amber-50'
                             }`}
                           >
-                            {fest}
+                            <span>{icon}</span> {fest}
                           </button>
                         ))}
                       </div>
-                      <div className="grid grid-cols-2 gap-2 pt-1">
-                        <div>
-                          <label className="block text-[10px] font-bold text-ink-600 mb-0.5">Guest Visits / Mo</label>
-                          <select value={guestVisits} onChange={(e) => setGuestVisits(e.target.value)} className="input w-full text-xs">
+                      <div className="grid grid-cols-2 gap-2.5 pt-1">
+                        <div className="rounded-xl border border-ink-100 bg-white p-2.5">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mb-1">
+                            👥 Guest Visits / Mo
+                          </label>
+                          <select value={guestVisits} onChange={(e) => setGuestVisits(e.target.value)} className="w-full bg-transparent text-xs font-bold text-ink-900 focus:outline-none">
                             <option>1–2</option>
                             <option>3–4</option>
                             <option>5+</option>
                           </select>
                         </div>
-                        <div>
-                          <label className="block text-[10px] font-bold text-ink-600 mb-0.5">Advance Reminder</label>
-                          <select value={advanceReminder} onChange={(e) => setAdvanceReminder(e.target.value)} className="input w-full text-xs">
+                        <div className="rounded-xl border border-ink-100 bg-white p-2.5">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mb-1">
+                            ⏰ Advance Reminder
+                          </label>
+                          <select value={advanceReminder} onChange={(e) => setAdvanceReminder(e.target.value)} className="w-full bg-transparent text-xs font-bold text-ink-900 focus:outline-none">
                             <option>3 days</option>
                             <option>7 days</option>
                             <option>15 days</option>
