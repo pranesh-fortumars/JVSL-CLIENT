@@ -78,7 +78,7 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
       </div>
 
       {/* Center Hero with Side-by-Side Mascots */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-center gap-6 px-6 text-center">
+      <div className="relative z-10 mx-auto flex flex-col lg:flex-row w-full max-w-7xl items-center justify-center gap-6 px-4 sm:px-6 text-center">
         {/* Left 2D Mascot (click to bring forward + bouncing speech bubble) */}
         <div
           onClick={() => setLeftMascotFront((prev) => !prev)}
@@ -91,7 +91,7 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
             }
           }}
           aria-label="Fresh Basket Mascot - click to bring forward"
-          className={`hidden lg:flex shrink-0 flex-col items-center gap-4 cursor-pointer select-none transition-all duration-300 ${
+          className={`flex order-2 lg:order-1 shrink-0 flex-col items-center gap-4 cursor-pointer select-none transition-all duration-300 scale-90 sm:scale-100 ${
             leftMascotFront
               ? 'relative z-40 scale-115 -translate-y-2 drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)]'
               : 'relative z-20 hover:scale-105'
@@ -113,7 +113,7 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           </div>
         </div>
 
-        <div className="flex max-w-3xl flex-col items-center">
+        <div className="flex order-1 lg:order-2 max-w-3xl flex-col items-center">
           <div className="card-3d mb-5 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/80 bg-white/95 p-2 shadow-2xl">
             <div className="scale-125">
               <Logo />
@@ -178,7 +178,7 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
         </div>
 
         {/* Right Mascot (different mascot beside hero) */}
-        <div className="hidden lg:block shrink-0 scale-90">
+        <div className="block order-3 lg:order-3 shrink-0 scale-90">
           <MascotLiveStanding />
         </div>
       </div>
