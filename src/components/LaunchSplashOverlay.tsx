@@ -181,27 +181,33 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
           </div>
 
           {/* Interactive Harvest-to-Doorstep Timeline Strip */}
-          <div className="mt-5 w-full max-w-xl rounded-2xl border border-white/15 bg-black/25 px-4 py-2.5 backdrop-blur-sm">
-            <div className="relative flex items-center justify-between text-[10px] sm:text-xs font-bold text-emerald-100">
-              <div className="absolute left-4 right-4 top-2.5 h-0.5 bg-emerald-400/30">
-                <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-amber-300 to-emerald-300 animate-pulse" />
-              </div>
-              <div className="relative z-10 flex flex-col items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d]" />
-                <span>4:00 AM Pick</span>
-              </div>
-              <div className="relative z-10 flex flex-col items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-                <span>5:15 AM Pack</span>
-              </div>
-              <div className="relative z-10 flex flex-col items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-                <span>6:00 AM Dispatch</span>
-              </div>
-              <div className="relative z-10 flex flex-col items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-lime-300 animate-ping" />
-                <span>6:30 AM Drop</span>
-              </div>
+          <div className="mt-5 w-full max-w-2xl rounded-2xl border border-emerald-300/25 bg-black/30 p-3 backdrop-blur-md shadow-lg">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
+              {[
+                { time: '4:00 AM', label: 'Farm Pick', icon: '🌱', active: true },
+                { time: '5:15 AM', label: 'Zero-Plastic Pack', icon: '📦', active: false },
+                { time: '6:00 AM', label: 'Hub Dispatch', icon: '🚚', active: false },
+                { time: '6:30 AM', label: 'Silent Drop', icon: '🏡', active: false, pulse: true },
+              ].map((stepItem) => (
+                <div
+                  key={stepItem.time}
+                  className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 transition-all ${
+                    stepItem.active
+                      ? 'border-amber-300/50 bg-amber-400/15 text-amber-100'
+                      : 'border-white/10 bg-white/5 text-emerald-100 hover:bg-white/10'
+                  }`}
+                >
+                  <span className={`text-base leading-none ${stepItem.pulse ? 'animate-bounce' : ''}`}>
+                    {stepItem.icon}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                      {stepItem.time}
+                    </p>
+                    <p className="truncate text-xs font-bold text-white">{stepItem.label}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
