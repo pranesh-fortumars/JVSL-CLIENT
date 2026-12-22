@@ -26,6 +26,7 @@ import { navigate, PATHS } from '@/lib/router';
 
 import { LaunchSplashOverlay } from '@/components/LaunchSplashOverlay';
 import { BrandedLoadingScreen } from '@/components/BrandedLoading';
+import { checkDeliveryEligibility } from '@/lib/serviceability';
 
 const LAUNCH_PINS: Record<string, string> = {
   '380052': 'Memnagar / Gurukul — Priority Launch Zone (Free Delivery up to 5 km)',
@@ -86,7 +87,12 @@ export function LaunchPage() {
     return () => clearInterval(t);
   }, [heroSlides.length]);
 
-  const pinStatus = LAUNCH_PINS[pinInput.trim()];
+  const eligibility = checkDeliveryEligibility(pinInput);
+  const pinStatus = eligibility.isAhmedabadRegular
+    ? eligibility.regularZoneName
+    : eligibility.isPorterEligible
+    ? `Porter 10km Veg & Fruit Eligible (${eligibility.porterDistanceKm} km · Est. ₹${eligibility.porterEstimatedFee})`
+    : null;
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (
     <div className="min-h-screen bg-[#FAF8F2] text-ink-950">

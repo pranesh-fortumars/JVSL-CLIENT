@@ -1,5 +1,10 @@
+import { useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import {
+  MandatoryOnboardingModal,
+  ONBOARDING_STORAGE_KEY,
+} from '@/components/MandatoryOnboardingModal';
 import { useRoute, navigate, PATHS } from '@/lib/router';
 import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
@@ -34,6 +39,13 @@ function App() {
 
 function AppRoutes() {
   const route = useRoute();
+  const [onboardingDone, setOnboardingDone] = useState<boolean>(() => {
+    try {
+      return Boolean(localStorage.getItem(ONBOARDING_STORAGE_KEY));
+    } catch {
+      return false;
+    }
+  });
 
   if (route.name === 'admin') {
     return <AdminPage />;
@@ -43,8 +55,14 @@ function AppRoutes() {
     return <AdminLoginPage />;
   }
 
+  const exemptFromOnboarding =
+    route.name === 'launch' || route.name === 'privacy' || route.name === 'terms';
+
   return (
     <div className="flex min-h-screen flex-col">
+      {!onboardingDone && !exemptFromOnboarding && (
+        <MandatoryOnboardingModal onComplete={() => setOnboardingDone(true)} />
+      )}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
