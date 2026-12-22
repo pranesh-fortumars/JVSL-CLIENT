@@ -417,7 +417,9 @@ export type SurveySubmission = {
   kitchen_challenges?: { challenges: string[]; other_text?: string };
   recipe_interests?: string[];
   pack_preferences?: { pack_size: string; serving_size: string };
-  delivery_preferences?: { morning_slot: string; doorstep_drop: string };
+  delivery_preferences?: { morning_slot: string; doorstep_drop: string; dnd_from?: string; dnd_to?: string };
+  fresh_cut_preferences?: { prep_styles: string[]; common_items: string[] };
+  festival_planning?: { festivals: string[]; guest_visits: string; advance_reminder: string };
   subscription_preference?: string;
   monthly_kitchen_budget?: number;
 };

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
 import {
   Leaf,
   Apple,
@@ -112,20 +113,54 @@ export function SurveyPage() {
   const [servingSizePref, setServingSizePref] = useState('Regular');
   const [morningSlotPref, setMorningSlotPref] = useState('7:00 AM – 8:00 AM');
   const [doorstepDropPref, setDoorstepDropPref] = useState('Silent bag drop – No bell');
+  const [dndFrom, setDndFrom] = useState('');
+  const [dndTo, setDndTo] = useState('');
+  const [freshCutPrep, setFreshCutPrep] = useState<string[]>(['Whole Only']);
+  const [freshCutItems, setFreshCutItems] = useState<string[]>([]);
+  const [festivals, setFestivals] = useState<string[]>([]);
+  const [guestVisits, setGuestVisits] = useState('1–2');
+  const [advanceReminder, setAdvanceReminder] = useState('3 days');
   const [subscriptionPref, setSubscriptionPref] = useState('One-time orders');
   const [monthlyBudget, setMonthlyBudget] = useState<number>(5000);
   const [showReview, setShowReview] = useState(false);
   const [wizardStep, setWizardStep] = useState<number>(1);
 
-  // Auto-save draft to localStorage
+  // Auto-save draft to localStorage & prefill from mandatory onboarding
   useEffect(() => {
     try {
+      const onboarding = getSavedOnboardingRecord();
       const raw = localStorage.getItem('jvlsd_survey_draft');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.info) setInfo((prev) => ({ ...prev, ...parsed.info }));
-        if (parsed.selections) setSelections(parsed.selections);
-      }
+      const parsed = raw ? JSON.parse(raw) : {};
+      setInfo((prev) => ({
+        ...prev,
+        ...(onboarding
+          ? {
+              mobile: prev.mobile || onboarding.mobile || '',
+              postal_code: prev.postal_code || onboarding.pincode || '',
+              city: prev.city || onboarding.address.city || '',
+              state: prev.state || onboarding.address.state || '',
+              address_line:
+                prev.address_line ||
+                [
+                  onboarding.address.houseFlat,
+                  onboarding.address.blockWing,
+                  onboarding.address.societyBldg,
+                  onboarding.address.streetRoad,
+                ]
+                  .filter(Boolean)
+                  .join(', '),
+            }
+          : {}),
+        ...(parsed.info || {}),
+      }));
+      if (parsed.selections) setSelections(parsed.selections);
+      if (parsed.freshCutPrep) setFreshCutPrep(parsed.freshCutPrep);
+      if (parsed.freshCutItems) setFreshCutItems(parsed.freshCutItems);
+      if (parsed.festivals) setFestivals(parsed.festivals);
+      if (parsed.guestVisits) setGuestVisits(parsed.guestVisits);
+      if (parsed.advanceReminder) setAdvanceReminder(parsed.advanceReminder);
+      if (parsed.dndFrom) setDndFrom(parsed.dndFrom);
+      if (parsed.dndTo) setDndTo(parsed.dndTo);
     } catch {
       // ignore storage errors
     }
@@ -133,11 +168,24 @@ export function SurveyPage() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('jvlsd_survey_draft', JSON.stringify({ info, selections }));
+      localStorage.setItem(
+        'jvlsd_survey_draft',
+        JSON.stringify({
+          info,
+          selections,
+          freshCutPrep,
+          freshCutItems,
+          festivals,
+          guestVisits,
+          advanceReminder,
+          dndFrom,
+          dndTo,
+        })
+      );
     } catch {
       // ignore storage errors
     }
-  }, [info, selections]);
+  }, [info, selections, freshCutPrep, freshCutItems, festivals, guestVisits, advanceReminder, dndFrom, dndTo]);
 
   const prefillDailyStaples = () => {
     const next: Record<string, { quantity: string; frequency: Freq }> = { ...selections };
@@ -313,7 +361,21 @@ export function SurveyPage() {
         },
         recipe_interests: recipeInterests,
         pack_preferences: { pack_size: packSizePref, serving_size: servingSizePref },
-        delivery_preferences: { morning_slot: morningSlotPref, doorstep_drop: doorstepDropPref },
+        delivery_preferences: {
+          morning_slot: morningSlotPref,
+          doorstep_drop: doorstepDropPref,
+          dnd_from: dndFrom || undefined,
+          dnd_to: dndTo || undefined,
+        },
+        fresh_cut_preferences: {
+          prep_styles: freshCutPrep,
+          common_items: freshCutItems,
+        },
+        festival_planning: {
+          festivals,
+          guest_visits: guestVisits,
+          advance_reminder: advanceReminder,
+        },
         subscription_preference: subscriptionPref,
         monthly_kitchen_budget: monthlyBudget,
       });
@@ -812,6 +874,119 @@ export function SurveyPage() {
                         <option>Ring bell / Direct handover</option>
                         <option>Leave with security</option>
                       </select>
+                      <div className="rounded-xl border border-emerald-200/70 bg-white p-2.5 space-y-1.5">
+                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
+                          No-Delivery / Do Not Disturb (Optional)
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <label className="flex items-center gap-1.5 rounded-lg border border-ink-200 bg-stone-50/70 px-2.5 py-1.5 text-xs">
+                            <span className="font-bold text-ink-500">From</span>
+                            <input
+                              type="time"
+                              value={dndFrom}
+                              onChange={(e) => setDndFrom(e.target.value)}
+                              className="w-full bg-transparent text-xs font-semibold text-ink-900 focus:outline-none"
+                            />
+                          </label>
+                          <label className="flex items-center gap-1.5 rounded-lg border border-ink-200 bg-stone-50/70 px-2.5 py-1.5 text-xs">
+                            <span className="font-bold text-ink-500">To</span>
+                            <input
+                              type="time"
+                              value={dndTo}
+                              onChange={(e) => setDndTo(e.target.value)}
+                              className="w-full bg-transparent text-xs font-semibold text-ink-900 focus:outline-none"
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Fresh-Cut & Ready-to-Cook */}
+                    <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">Fresh-Cut &amp; Ready-to-Cook</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Whole Only', 'Washed', 'Peeled', 'Chopped', 'Mixed Packs'].map((prep) => (
+                          <button
+                            key={prep}
+                            type="button"
+                            onClick={() =>
+                              setFreshCutPrep((prev) =>
+                                prev.includes(prep) ? prev.filter((p) => p !== prep) : [...prev, prep]
+                              )
+                            }
+                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                              freshCutPrep.includes(prep)
+                                ? 'border-emerald-700 bg-emerald-700 text-white'
+                                : 'border-ink-200 bg-white text-ink-700'
+                            }`}
+                          >
+                            {prep}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {['Chopped Onion', 'Diced Tomato', 'Peeled Garlic', 'Peeled Ginger', 'Curry Base Pack', 'Salad Pack'].map((item) => (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() =>
+                              setFreshCutItems((prev) =>
+                                prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]
+                              )
+                            }
+                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                              freshCutItems.includes(item)
+                                ? 'border-amber-600 bg-amber-600 text-white'
+                                : 'border-ink-200 bg-white text-ink-700'
+                            }`}
+                          >
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Festival & Guest Planning */}
+                    <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">Festival &amp; Guest Planning</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Uttarayan', 'Holi', 'Navratri', 'Diwali', 'Janmashtami', 'Ganesh Chaturthi', 'Other'].map((fest) => (
+                          <button
+                            key={fest}
+                            type="button"
+                            onClick={() =>
+                              setFestivals((prev) =>
+                                prev.includes(fest) ? prev.filter((f) => f !== fest) : [...prev, fest]
+                              )
+                            }
+                            className={`rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                              festivals.includes(fest)
+                                ? 'border-emerald-700 bg-emerald-700 text-white'
+                                : 'border-ink-200 bg-white text-ink-700'
+                            }`}
+                          >
+                            {fest}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <div>
+                          <label className="block text-[10px] font-bold text-ink-600 mb-0.5">Guest Visits / Mo</label>
+                          <select value={guestVisits} onChange={(e) => setGuestVisits(e.target.value)} className="input w-full text-xs">
+                            <option>1–2</option>
+                            <option>3–4</option>
+                            <option>5+</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-ink-600 mb-0.5">Advance Reminder</label>
+                          <select value={advanceReminder} onChange={(e) => setAdvanceReminder(e.target.value)} className="input w-full text-xs">
+                            <option>3 days</option>
+                            <option>7 days</option>
+                            <option>15 days</option>
+                          </select>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
