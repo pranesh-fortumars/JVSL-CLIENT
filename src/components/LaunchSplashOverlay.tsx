@@ -10,6 +10,7 @@ interface LaunchSplashOverlayProps {
 
 export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
   const [closing, setClosing] = useState(false);
+  const [leftMascotFront, setLeftMascotFront] = useState(false);
 
   const handleExplore = () => {
     setClosing(true);
@@ -78,9 +79,28 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
 
       {/* Center Hero with Side-by-Side Mascots */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-center gap-6 px-6 text-center">
-        {/* Left 2D Mascot (dynamic popping speech bubble + floating animation) */}
-        <div className="hidden lg:flex shrink-0 flex-col items-center gap-4">
-          <div className="relative z-20 rounded-full bg-amber-600 px-4 py-1.5 text-xs font-extrabold text-white shadow-md animate-pulse">
+        {/* Left 2D Mascot (click to bring forward + bouncing speech bubble) */}
+        <div
+          onClick={() => setLeftMascotFront((prev) => !prev)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setLeftMascotFront((prev) => !prev);
+            }
+          }}
+          aria-label="Fresh Basket Mascot - click to bring forward"
+          className={`hidden lg:flex shrink-0 flex-col items-center gap-4 cursor-pointer select-none transition-all duration-300 ${
+            leftMascotFront
+              ? 'relative z-40 scale-115 -translate-y-2 drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)]'
+              : 'relative z-20 hover:scale-105'
+          }`}
+        >
+          <div
+            className="relative z-20 rounded-full bg-amber-600 px-4 py-1.5 text-xs font-extrabold text-white shadow-md animate-bounce"
+            style={{ animationDuration: '2.4s' }}
+          >
             💬 Harvested fresh at dawn, zero plastic!
           </div>
           <img
