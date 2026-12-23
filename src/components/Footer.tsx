@@ -5,10 +5,13 @@ import { COMPANY_CONFIG } from '@/data/companyConfig';
 
 export function Footer() {
   return (
-    <footer className="bg-[#064E35] text-[#EAF5E9]">
+    <footer className="relative overflow-hidden border-t-2 border-amber-400/40 bg-gradient-to-b from-[#0B6646] via-[#085338] to-[#06412B] text-[#EAF5E9]">
+      {/* Subtle ambient glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-emerald-400/10 blur-3xl" />
+
       {/* Top Banner: Sustainability and Franchisee Clarity */}
-      <div className="border-b border-white/10 bg-[#043b28] py-4 px-4">
-        <div className="container-page flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+      <div className="relative z-10 border-b border-white/10 bg-black/15 py-4 px-4 backdrop-blur-sm">
+        <div className="container-page flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
           <div className="flex items-center gap-2 text-emerald-300 font-semibold text-center md:text-left">
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
               🌱
@@ -22,13 +25,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-page py-16">
-        <div className="grid gap-12 lg:grid-cols-4">
+      <div className="container-page py-12 sm:py-16">
+        <div className="rounded-3xl border border-white/15 bg-white/5 p-6 sm:p-10 backdrop-blur-md shadow-2xl">
+          <div className="grid gap-10 lg:grid-cols-4 text-[#FFFFFF]">
           <div className="lg:col-span-1">
             <div className="inline-block py-1">
               <Wordmark dark />
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-ink-300 max-w-xs">
+            <p className="mt-5 text-base leading-relaxed text-white max-w-xs">
               Jagatpati Vigneshwara LSD LLP — building a trusted network of fresh,
               everyday essentials delivered with care through Shakhwala.
             </p>
@@ -39,21 +43,21 @@ export function Footer() {
             </div>
 
             <div className="mt-6 flex gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-gold-300" aria-hidden>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold-300 shadow-xs hover:bg-white/10 transition-colors" aria-hidden>
                 <Leaf className="h-4 w-4" />
               </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-gold-300" aria-hidden>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold-300 shadow-xs hover:bg-white/10 transition-colors" aria-hidden>
                 <Sprout className="h-4 w-4" />
               </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-gold-300" aria-hidden>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold-300 shadow-xs hover:bg-white/10 transition-colors" aria-hidden>
                 <Milk className="h-4 w-4" />
               </span>
             </div>
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Explore</h3>
-            <ul className="mt-4 space-y-3 text-sm">
+            <h3 className="font-display text-base font-bold uppercase tracking-wider text-white">Explore</h3>
+            <ul className="mt-4 space-y-3 text-base">
               {[
                 { label: 'Home', path: PATHS.home },
                 { label: 'About JVLSD', path: PATHS.about },
@@ -68,7 +72,7 @@ export function Footer() {
                 <li key={l.path}>
                   <button
                     onClick={() => navigate(l.path)}
-                    className="text-ink-300 hover:text-white transition-colors"
+                    className="text-white hover:text-amber-200 transition-colors"
                   >
                     {l.label}
                   </button>
@@ -79,7 +83,7 @@ export function Footer() {
 
           <div>
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Fresh Daily</h3>
-            <ul className="mt-4 space-y-3 text-sm text-ink-300">
+            <ul className="mt-4 space-y-3 text-sm text-white">
               <li>Fresh vegetables</li>
               <li>Seasonal fruits</li>
               <li>Farm milk</li>
@@ -92,9 +96,9 @@ export function Footer() {
               <p className="font-bold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
                 <Award className="h-3.5 w-3.5" /> Compliance &amp; Certifications
               </p>
-              <p className="text-[11px] text-ink-300 font-sans">{COMPANY_CONFIG.certifications.cinLlp}</p>
-              <p className="text-[11px] text-ink-300 font-sans">{COMPANY_CONFIG.certifications.fssaiLicense}</p>
-              <p className="text-[11px] text-ink-300 font-sans">{COMPANY_CONFIG.certifications.gstin}</p>
+              <p className="text-[11px] text-white font-sans">{COMPANY_CONFIG.certifications.cinLlp}</p>
+              <p className="text-[11px] text-white font-sans">{COMPANY_CONFIG.certifications.fssaiLicense}</p>
+              <p className="text-[11px] text-white font-sans">{COMPANY_CONFIG.certifications.gstin}</p>
               <p className="text-[11px] text-emerald-400 text-[10px]">{COMPANY_CONFIG.certifications.organicTrustNote}</p>
             </div>
           </div>
@@ -104,14 +108,14 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 text-gold-300 shrink-0" />
-                <span className="text-ink-300 leading-relaxed text-xs">
+                <span className="text-white leading-relaxed text-xs">
                   <strong className="text-white font-semibold">{COMPANY_CONFIG.legalName}</strong><br />
                   {COMPANY_CONFIG.registeredOffice.fullFormatted}
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-gold-300 shrink-0" />
-                <div className="flex flex-col text-xs text-ink-300 font-mono">
+                <div className="flex flex-col text-xs text-white font-mono">
                   <a
                     href={`tel:${COMPANY_CONFIG.phones.allFormatted[0].replace(/\D/g, '')}`}
                     className="hover:text-white transition-colors"
@@ -122,15 +126,16 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-gold-300 shrink-0" />
-                <a href={`mailto:${COMPANY_CONFIG.emails.official}`} className="text-ink-300 hover:text-white transition-colors text-xs font-mono">
+                <a href={`mailto:${COMPANY_CONFIG.emails.official}`} className="text-white hover:text-amber-200 transition-colors text-xs font-mono">
                   {COMPANY_CONFIG.emails.official}
                 </a>
               </li>
             </ul>
           </div>
         </div>
+        </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 text-xs font-medium text-white sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Jagatpati Vigneshwara LSD LLP (JVLSD). All rights reserved. Authorized Franchisee of Shakhwala.com</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <button onClick={() => navigate(PATHS.privacy)} className="hover:text-white transition-colors">Privacy Policy</button>
