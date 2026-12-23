@@ -74,9 +74,18 @@ export function Navbar() {
             </div>
           </div>
         ) : (
-          <div className="container-page flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap py-0.5 text-emerald-50 font-semibold transition-opacity duration-300">
-            <span className="truncate">
-              <strong className="text-amber-300">🎁 Launch Offer:</strong> 10% Loyalty Discount • 🚚 FREE Delivery ≤5 km (₹500+ anchor, ₹250+ next) • 📍 &gt;5 km: Porter • 💳 Wallet: ₹1,000 + ₹200/₹500/₹1,000
+          <div className="container-page flex items-center justify-between gap-2 overflow-hidden whitespace-nowrap py-0.5 text-emerald-50 font-semibold animate-fade-in">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/40 bg-amber-400/15 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-amber-200 shadow-xs animate-pulse">
+              🎁 Launch Offer: 10% Loyalty Discount
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] sm:text-[11px] truncate">
+              🚚 FREE Delivery ≤5 km (₹500+ anchor, ₹250+ next)
+            </span>
+            <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] sm:text-[11px] truncate">
+              📍 &gt;5 km: Actual Porter Charges
+            </span>
+            <span className="hidden lg:inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] sm:text-[11px] truncate">
+              💳 Wallet: ₹1,000 + ₹200 / ₹500 / ₹1,000
             </span>
           </div>
         )}
