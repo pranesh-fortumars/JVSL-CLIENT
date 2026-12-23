@@ -186,10 +186,14 @@ export function DeliveryInstructionsAndRefundCard({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-2xl border border-emerald-200 bg-white p-5 space-y-2">
           <div className="flex items-center gap-2 font-bold text-sm text-[#064E35]">
-            <Leaf className="h-4 w-4 text-emerald-700" /> Freshness Delivered with Care
+            <Leaf className="h-4 w-4 text-emerald-700" /> Freshness Delivered with Care · No Additional Charge for Packing Materials
+            <PolicyTooltip topic="noPackagingCharge" />
           </div>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            Your JVLSD-FD order is handled with neighbour-level care and delivered using eco-friendly, biodegradable and reusable bags, with suitable cool bags to help protect freshness during transit.
+            Your order is packed with care using suitable eco-friendly, biodegradable and reusable packaging materials, including appropriate cool bags. <strong>No separate additional packing-material charge will be collected.</strong>
+          </p>
+          <p className="text-xs font-extrabold text-emerald-800 pt-1">
+            Delivered as Promised &amp; Expected.
           </p>
         </div>
 

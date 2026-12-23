@@ -20,6 +20,8 @@ export const POLICY_TOOLTIPS = {
   dairyContainers: 'Keep a clean, suitable steel or food-grade container ready matching your ordered milk/dairy quantity.',
   produceBags: 'Keep a clean, spacious reusable produce bag ready at your doorstep for Silent Drop orders.',
   lockedDoor: 'If locked/unavailable, a Door Locked sticker is placed with timestamped photo proof and goods return to office.',
+  rainSurge: 'A temporary surcharge may apply during heavy rainfall, shown transparently before order confirmation.',
+  noPackagingCharge: 'Eco-friendly, biodegradable & reusable bags (with cool bags) are included at ₹0 extra charge.',
 } as const;
 
 export type PolicyTooltipKey = keyof typeof POLICY_TOOLTIPS;

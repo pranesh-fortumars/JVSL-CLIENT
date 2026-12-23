@@ -48,7 +48,39 @@ export const JVLSD_LOYALTY_POLICY = {
   carryForwardLoyaltyPoints: true,
   resetTimezone: 'Asia/Kolkata',
   policyVersion: '2027.01-5km',
+  noPackagingCharge: true,
 } as const;
+
+export interface RainSurgeConfig {
+  enabled: boolean;
+  amount: number;
+  reason: string;
+  porterIncludesWeatherSurcharge: boolean;
+}
+
+export const DEFAULT_RAIN_SURGE_CONFIG: RainSurgeConfig = {
+  enabled: false,
+  amount: 25,
+  reason: 'Heavy rainfall or exceptional weather conditions in your area',
+  porterIncludesWeatherSurcharge: false,
+};
+
+export function calculateRainSurgeCharge(
+  config: RainSurgeConfig,
+  isPorterOrder: boolean
+): { applied: boolean; amount: number; message: string | null } {
+  if (!config.enabled || config.amount <= 0) {
+    return { applied: false, amount: 0, message: null };
+  }
+  if (isPorterOrder && config.porterIncludesWeatherSurcharge) {
+    return { applied: false, amount: 0, message: null };
+  }
+  return {
+    applied: true,
+    amount: config.amount,
+    message: `Due to heavy rainfall or exceptional delivery conditions in your area, a temporary delivery surcharge of ₹${config.amount} applies.`,
+  };
+}
 
 export interface SeparateFinancialLedgers {
   customerWalletBalance: number; // Never expires, never reset

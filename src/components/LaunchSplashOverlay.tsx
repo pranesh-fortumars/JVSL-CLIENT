@@ -164,11 +164,18 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
             className="mt-2 font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight animate-bounce"
             style={{ textShadow: '0 10px 30px rgba(0, 0, 0, 0.45)', animationDuration: '3.5s' }}
           >
-            <span className="text-white">LAUNCHING IN </span>
+            <span className="text-white">JANUARY </span>
             <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent animate-pulse">
-              JAN 2027
+              2027
             </span>
           </h1>
+
+          <p className="mt-2 text-lg sm:text-2xl font-extrabold text-amber-200">
+            A Helping Hand, Coming to Your Neighbourhood
+          </p>
+          <p className="mt-1 text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-200">
+            Delivered as Promised &amp; Expected.
+          </p>
 
           <p className="mt-4 max-w-2xl text-base sm:text-xl text-emerald-50/95 leading-relaxed font-medium">
             Lush seasonal deliveries in your home town Ahmedabad — enjoy <strong className="text-amber-300">10% Launch Discount</strong> and more time for yourself &amp; family, with your planned kitchen at your service.
