@@ -27,6 +27,14 @@ export function Navbar() {
   const accountLabel = user ? (isStaffOrSuper ? 'Admin Dashboard' : 'My account') : 'Sign in';
   const accountActive = route.name === 'account' || route.name === 'admin' || route.name === 'login';
   const [open, setOpen] = useState(false);
+  const [bannerIndex, setBannerIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setBannerIndex((prev) => (prev === 0 ? 1 : 0));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -53,17 +61,25 @@ export function Navbar() {
           : 'bg-[#FFF9F0]/90 backdrop-blur-sm border-b border-[#064E35]/5'
       }`}
     >
-      {/* Top Statement Bar: Sustainability & Franchisee Clarification */}
+      {/* Top Statement Bar: Alternating Sustainability & Launch Offer */}
       <div className="bg-[#064E35] text-gold-200 text-[11px] sm:text-xs py-1 px-3 border-b border-gold-400/20">
-        <div className="container-page flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-0.5">
-          <div className="flex items-center gap-1.5 text-emerald-100 font-medium">
-            <span className="text-emerald-300 font-bold">🌱 Eco-Friendly Packaging:</span>
-            <span>Zero-plastic approach with almost zero kitchen produce wastage.</span>
+        {bannerIndex === 0 ? (
+          <div className="container-page flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap scrollbar-none py-0.5 transition-opacity duration-300">
+            <div className="flex items-center gap-1.5 text-emerald-100 font-medium">
+              <span className="text-emerald-300 font-bold">🌱 Eco-Friendly Packaging:</span>
+              <span>Zero-plastic approach with almost zero kitchen produce wastage.</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-gold-300 font-semibold shrink-0">
+              <span>JVLSD-FD: Authorized Franchisee Partner of Shakhwala.com</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5 text-gold-300 font-semibold shrink-0">
-            <span>JVLSD-FD: Authorized Franchisee Partner of Shakhwala.com</span>
+        ) : (
+          <div className="container-page flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap py-0.5 text-emerald-50 font-semibold transition-opacity duration-300">
+            <span className="truncate">
+              <strong className="text-amber-300">🎁 Launch Offer:</strong> 10% Loyalty Discount • 🚚 FREE Delivery ≤5 km (₹500+ anchor, ₹250+ next) • 📍 &gt;5 km: Porter • 💳 Wallet: ₹1,000 + ₹200/₹500/₹1,000
+            </span>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Onboarding & Monthly 20% Timeline Banner */}

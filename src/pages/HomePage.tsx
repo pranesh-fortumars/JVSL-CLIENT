@@ -46,11 +46,6 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Slim Top Promotional Strip */}
-      <div className="bg-[#064E35] px-4 py-2 text-center text-[11px] sm:text-xs font-semibold text-emerald-50">
-        <span className="font-extrabold text-amber-300">Launch Offer:</span> Flat 10% Loyalty Wallet Discount • FREE Delivery up to 5 km (₹500+ monthly first order, then ₹250+ orders) • Beyond 5 km: All are welcome! Same plan conditions + actual Porter charges • Wallet Top-Ups: ₹1,000 initial, then ₹200 / ₹500 / ₹1,000.
-      </div>
-
       {/* Top Lifestyle Family Kitchen Banner (Full-Page Blended Banner) */}
       <section className="relative min-h-[88vh] flex items-center overflow-hidden border-b border-[#064E35]/10 bg-[#FFF9F0]">
         {/* Full-bleed background image blended smoothly into warm cream */}
