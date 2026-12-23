@@ -71,12 +71,12 @@ function AppRoutes() {
         />
       )}
       {!onboardingDone && onboardingDismissed && !exemptFromOnboarding && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-950 shadow-lg">
-          <span>PIN, address &amp; mobile OTP verification is required before placing an order.</span>
+        <div className="fixed bottom-3 left-14 right-3 sm:left-auto sm:bottom-4 sm:right-4 sm:max-w-md z-50 flex items-center justify-between gap-2 rounded-full border border-amber-300 bg-amber-50/95 px-3 py-1.5 text-[10px] sm:text-xs font-semibold text-amber-950 shadow-md backdrop-blur-sm">
+          <span className="truncate">PIN, address &amp; OTP required before order.</span>
           <button
             type="button"
             onClick={() => setOnboardingDismissed(false)}
-            className="shrink-0 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white hover:bg-emerald-800"
+            className="shrink-0 rounded-full bg-emerald-700 px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold text-white hover:bg-emerald-800"
           >
             Complete Now
           </button>
