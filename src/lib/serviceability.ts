@@ -65,6 +65,58 @@ export const DEFAULT_RAIN_SURGE_CONFIG: RainSurgeConfig = {
   porterIncludesWeatherSurcharge: false,
 };
 
+export interface PlatformFeeConfig {
+  enabled: boolean;
+  amount: number;
+  reason: string;
+}
+
+export const DEFAULT_PLATFORM_FEE_CONFIG: PlatformFeeConfig = {
+  enabled: false,
+  amount: 0,
+  reason: 'Platform technology & order-processing fee',
+};
+
+export interface PaymentMethodOption {
+  id: string;
+  label: string;
+  group: 'upi' | 'cards' | 'other';
+  convenienceFee: number;
+  badge?: string;
+}
+
+export const SUPPORTED_PAYMENT_METHODS: PaymentMethodOption[] = [
+  {
+    id: 'upi_zero',
+    label: 'Standard Bank-to-Bank UPI',
+    group: 'upi',
+    convenienceFee: 0,
+    badge: '₹0 Convenience Charge',
+  },
+  { id: 'card_rupay', label: 'RuPay Credit / Debit', group: 'cards', convenienceFee: 0 },
+  { id: 'card_visa', label: 'Visa Credit / Debit', group: 'cards', convenienceFee: 0 },
+  { id: 'card_mastercard', label: 'Mastercard Credit / Debit', group: 'cards', convenienceFee: 0 },
+  { id: 'card_corporate', label: 'Corporate / Business Cards', group: 'cards', convenienceFee: 0 },
+  { id: 'card_insta_emi', label: 'Instant / Insta & EMI Cards', group: 'cards', convenienceFee: 0 },
+  { id: 'card_amex_diners', label: 'American Express / Diners Club', group: 'cards', convenienceFee: 0 },
+  { id: 'netbanking', label: 'Net Banking', group: 'other', convenienceFee: 0 },
+  { id: 'bank_wallets', label: 'Bank Wallets', group: 'other', convenienceFee: 0 },
+  { id: 'sodexo', label: 'Sodexo (Eligible Grocery Category)', group: 'other', convenienceFee: 0 },
+];
+
+export const ELIGIBLE_CATEGORY_SECTORS = [
+  'Education',
+  'Government',
+  'Utilities',
+  'Insurance',
+  'Groceries and Supermarkets',
+  'NGOs and Charities',
+] as const;
+
+export function calculatePlatformFee(config: PlatformFeeConfig): number {
+  return config.enabled && config.amount > 0 ? config.amount : 0;
+}
+
 export function calculateRainSurgeCharge(
   config: RainSurgeConfig,
   isPorterOrder: boolean

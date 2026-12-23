@@ -22,6 +22,8 @@ export const POLICY_TOOLTIPS = {
   lockedDoor: 'If locked/unavailable, a Door Locked sticker is placed with timestamped photo proof and goods return to office.',
   rainSurge: 'A temporary surcharge may apply during heavy rainfall, shown transparently before order confirmation.',
   noPackagingCharge: 'Eco-friendly, biodegradable & reusable bags (with cool bags) are included at ₹0 extra charge.',
+  upiZeroCharge: 'Eligible Standard Bank-to-Bank UPI payments carry ₹0 convenience charge.',
+  platformFee: 'Any applicable platform fee is shown as a separate line item before payment confirmation (₹0 if not applicable).',
 } as const;
 
 export type PolicyTooltipKey = keyof typeof POLICY_TOOLTIPS;
