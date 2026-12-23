@@ -471,25 +471,48 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Offer banner */}
-      <section className="pb-20 sm:pb-24">
-        <div className="container-page">
-          <Reveal className="overflow-hidden rounded-3xl bg-gradient-to-br from-gold-500 to-gold-600 p-8 sm:p-12 shadow-lift">
-            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-ink-950/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink-950">
-                  <Star className="h-3.5 w-3.5 fill-ink-950 text-ink-950" /> Volume Discounts
-                </span>
-                <h2 className="mt-4 font-display text-3xl font-extrabold text-ink-950 sm:text-4xl">
-                  Up to 30% off with regular monthly orders.
-                </h2>
-                <p className="mt-2 max-w-lg text-ink-900/80">
-                  20% discount on 2+ orders/month, and 30% discount on 4+ orders/month. Helping households plan ahead and reduce fresh produce waste.
-                </p>
+      {/* Offer banner (Full-width animated) */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#FAF0D7] via-[#F5E4B8] to-[#EDD493] py-10 sm:py-14 shadow-soft">
+        {/* Subtle animated background accents */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-10 -top-10 h-44 w-44 rounded-full bg-white/20 blur-2xl animate-pulse" />
+          <div className="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-emerald-900/10 blur-2xl animate-pulse" />
+          <span className="absolute right-[12%] top-4 text-xl opacity-60 animate-bounce" style={{ animationDuration: '3s' }}>✨</span>
+          <span className="absolute left-[46%] bottom-3 text-lg opacity-50 animate-bounce" style={{ animationDuration: '3.8s' }}>🌿</span>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+            <div className="lg:col-span-6 space-y-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-950/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-ink-950 animate-pulse">
+                <Star className="h-3.5 w-3.5 fill-ink-950 text-ink-950" /> JVLSD-FD Standard Plan
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-950 leading-tight">
+                Flat 10% Loyalty Wallet Discount
+              </h2>
+              <p className="text-sm sm:text-base text-ink-950/85 font-medium leading-relaxed">
+                Start each month with a ₹500+ fresh produce anchor, then enjoy 10% off qualifying ₹250+ orders (up to ₹100/month) + FREE delivery within 5 km.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+              <div className="grid grid-cols-3 gap-2.5 flex-1">
+                <div className="rounded-2xl bg-white/95 px-3 py-3 text-center shadow-sm transition-transform duration-300 hover:scale-105 animate-bounce" style={{ animationDuration: '4.2s' }}>
+                  <p className="text-base sm:text-xl font-extrabold text-[#064E35]">₹500+</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-ink-600">Monthly Anchor</p>
+                </div>
+                <div className="rounded-2xl bg-white/95 px-3 py-3 text-center shadow-sm transition-transform duration-300 hover:scale-105 animate-bounce" style={{ animationDuration: '4.6s' }}>
+                  <p className="text-base sm:text-xl font-extrabold text-[#064E35]">10% Off</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-ink-600">₹250+ Orders</p>
+                </div>
+                <div className="rounded-2xl bg-white/95 px-3 py-3 text-center shadow-sm transition-transform duration-300 hover:scale-105 animate-bounce" style={{ animationDuration: '5.0s' }}>
+                  <p className="text-base sm:text-xl font-extrabold text-[#064E35]">≤ 5 km</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-ink-600">Free Delivery</p>
+                </div>
               </div>
               <button
                 onClick={() => navigate(PATHS.order)}
-                className="btn bg-ink-950 text-white hover:bg-ink-900 px-6 py-3 text-base shadow-lift"
+                className="btn shrink-0 bg-ink-950 text-white hover:bg-ink-900 hover:scale-105 px-7 py-4 text-sm sm:text-base font-extrabold shadow-lift transition-all duration-300"
               >
                 Order now <ArrowRight className="h-4 w-4" />
               </button>
