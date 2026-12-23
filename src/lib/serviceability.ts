@@ -37,6 +37,7 @@ export const PORTER_MAX_DISTANCE_KM = 5;
 export const JVLSD_LOYALTY_POLICY = {
   freeDeliveryRadiusKm: 5,
   monthlyAnchorAmount: 500,
+  singleOrderAnchorRequired: true, // A single ₹500+ produce order completes the monthly anchor
   subsequentOrderMin: 250,
   loyaltyDiscountPercent: 10,
   monthlyDiscountCap: 100,
@@ -44,8 +45,20 @@ export const JVLSD_LOYALTY_POLICY = {
   optionalTopUps: [200, 500, 1000] as const,
   loyaltyUnlockThreshold: 300,
   loyaltyCashbackUnlock: 100,
+  carryForwardLoyaltyPoints: true,
+  resetTimezone: 'Asia/Kolkata',
   policyVersion: '2027.01-5km',
 } as const;
+
+export interface SeparateFinancialLedgers {
+  customerWalletBalance: number; // Never expires, never reset
+  earnedLoyaltyPoints: number; // Carries forward across calendar months
+  loyaltyCashbackBalance: number; // Separate configurable cashback ledger
+  monthlyAnchorCompleted: boolean; // Resets each calendar month (IST)
+  monthlyDiscountRedeemed: number; // Resets each calendar month, capped at ₹100
+  porterDeliveryCharge: number; // Payable to Porter without double-charging wallet
+  failedDeliveryCharge: number; // Actual verified charge only
+}
 
 export function calculateLoyaltyDiscount(
   eligibleProduceTotal: number,

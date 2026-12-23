@@ -1,4 +1,5 @@
-import { BellOff, BellRing, ShieldAlert, Milk, ShoppingBag, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { BellOff, BellRing, ShieldAlert, Milk, ShoppingBag, CheckCircle2, AlertTriangle, ShieldCheck, Leaf, Lock } from 'lucide-react';
+import { PolicyTooltip } from '@/components/PolicyTooltip';
 
 export type DeliveryMethodPref = 'Silent bag drop – No bell' | 'Ring bell / Direct handover' | 'Leave with security' | string;
 
@@ -102,12 +103,13 @@ export function DeliveryInstructionsAndRefundCard({
           ) : (
             <BellRing className="h-5 w-5 text-emerald-700" />
           )}
-          <h4 className="font-bold text-base text-[#064E35]">
+          <h4 className="font-bold text-base text-[#064E35] flex items-center gap-1.5">
             {isSilent
               ? 'Your Delivery Preference: Silent Drop'
               : isSecurity
               ? 'Your Delivery Preference: Leave with Security'
               : 'Your Delivery Preference: Doorstep Handover'}
+            <PolicyTooltip topic={isSilent ? 'silentDrop' : 'doorstepHandover'} />
           </h4>
         </div>
         <p className="text-sm text-ink-700 leading-relaxed">
@@ -154,6 +156,7 @@ export function DeliveryInstructionsAndRefundCard({
       <div className="rounded-2xl border border-emerald-200 bg-white p-5 space-y-4">
         <div className="flex items-center gap-2 font-bold text-base text-[#064E35]">
           <ShieldCheck className="h-5 w-5 text-emerald-700" /> Refunds, Replacements &amp; Delivery Care
+          <PolicyTooltip topic="refundPolicy" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
           <div className="space-y-1.5">
@@ -176,6 +179,28 @@ export function DeliveryInstructionsAndRefundCard({
               <li>Improper storage or mishandling after receipt.</li>
             </ul>
           </div>
+        </div>
+      </div>
+
+      {/* Eco-Friendly Packaging & Locked-Door SOP */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-2xl border border-emerald-200 bg-white p-5 space-y-2">
+          <div className="flex items-center gap-2 font-bold text-sm text-[#064E35]">
+            <Leaf className="h-4 w-4 text-emerald-700" /> Freshness Delivered with Care
+          </div>
+          <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+            Your JVLSD-FD order is handled with neighbour-level care and delivered using eco-friendly, biodegradable and reusable bags, with suitable cool bags to help protect freshness during transit.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-amber-200 bg-white p-5 space-y-2">
+          <div className="flex items-center gap-2 font-bold text-sm text-amber-950">
+            <Lock className="h-4 w-4 text-amber-700" /> Locked Door / Unavailable SOP
+            <PolicyTooltip topic="lockedDoor" />
+          </div>
+          <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+            If the door is locked and safe placement is unavailable, our partner places a <strong>JVLSD-FD Delivery Attempted</strong> sticker, captures timestamped photo proof, and returns goods to our dispatch office.
+          </p>
         </div>
       </div>
     </section>
