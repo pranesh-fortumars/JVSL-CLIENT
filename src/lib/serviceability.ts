@@ -32,7 +32,41 @@ export const JVLSD_HUB_ORIGIN = {
   lng: 72.5318,
 };
 
-export const PORTER_MAX_DISTANCE_KM = 10;
+export const PORTER_MAX_DISTANCE_KM = 5;
+
+export const JVLSD_LOYALTY_POLICY = {
+  freeDeliveryRadiusKm: 5,
+  monthlyAnchorAmount: 500,
+  subsequentOrderMin: 250,
+  loyaltyDiscountPercent: 10,
+  monthlyDiscountCap: 100,
+  initialWalletRecharge: 1000,
+  optionalTopUps: [200, 500, 1000] as const,
+  loyaltyUnlockThreshold: 300,
+  loyaltyCashbackUnlock: 100,
+  policyVersion: '2027.01-5km',
+} as const;
+
+export function calculateLoyaltyDiscount(
+  eligibleProduceTotal: number,
+  monthlyAnchorCompleted: boolean,
+  monthlyRedeemedSoFar: number
+): { discount: number; remainingCap: number; qualifies: boolean } {
+  const remainingCap = Math.max(0, JVLSD_LOYALTY_POLICY.monthlyDiscountCap - monthlyRedeemedSoFar);
+  const qualifies =
+    monthlyAnchorCompleted &&
+    eligibleProduceTotal >= JVLSD_LOYALTY_POLICY.subsequentOrderMin &&
+    remainingCap > 0;
+  if (!qualifies) {
+    return { discount: 0, remainingCap, qualifies: false };
+  }
+  const raw = Math.round((eligibleProduceTotal * JVLSD_LOYALTY_POLICY.loyaltyDiscountPercent) / 100);
+  return {
+    discount: Math.min(raw, remainingCap),
+    remainingCap,
+    qualifies: true,
+  };
+}
 
 // Configurable Ahmedabad Regular Serviceable PIN codes
 export const AHMEDABAD_REGULAR_PINS: Record<string, PincodeGeoInfo & { zoneName: string }> = {

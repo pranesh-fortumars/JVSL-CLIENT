@@ -1425,6 +1425,21 @@ export function OrderPage() {
                 </div>
               )}
 
+              {/* Dynamic 5km & Monthly Anchor Progress Message */}
+              {subtotal < 250 ? (
+                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/90 p-3 text-[11px] leading-relaxed text-amber-950">
+                  Orders under ₹250 do not qualify for loyalty discounts and carry actual Porter delivery charges. Add fresh vegetables or fruits to reach <strong>₹250</strong> and unlock the applicable benefits within the 5 km delivery area!
+                </div>
+              ) : subtotal < 500 ? (
+                <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/90 p-3 text-[11px] leading-relaxed text-emerald-950">
+                  Your monthly fresh-produce anchor is <strong>₹500</strong>. Add <strong>₹{500 - subtotal}</strong> more in eligible vegetables and fruits to activate your monthly 10% loyalty benefits.
+                </div>
+              ) : (
+                <div className="mt-4 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-[11px] leading-relaxed text-emerald-950">
+                  <strong>Your monthly anchor is complete!</strong> Enjoy 10% loyalty discount on qualifying ₹250+ vegetable and fruit orders, subject to your remaining monthly ₹100 redemption limit.
+                </div>
+              )}
+
               <button
                 onClick={() => setStep('checkout')}
                 disabled={itemCount === 0 || minQtyViolations.length > 0}

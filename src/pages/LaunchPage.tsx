@@ -98,7 +98,7 @@ export function LaunchPage() {
   const pinStatus = eligibility.isAhmedabadRegular
     ? eligibility.regularZoneName
     : eligibility.isPorterEligible
-    ? `Porter 10km Veg & Fruit Eligible (${eligibility.porterDistanceKm} km · Est. ₹${eligibility.porterEstimatedFee})`
+    ? `5 km Free-Delivery / Porter Veg & Fruit Zone (${eligibility.porterDistanceKm} km · Est. ₹${eligibility.porterEstimatedFee})`
     : null;
   const monthlySavings = Math.round(weeklySpend * 4 * 0.15 + 4 * 35);
   return (

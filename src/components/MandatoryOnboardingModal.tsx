@@ -249,7 +249,7 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
         {step === 1 && (
           <div className="mt-5 space-y-4">
             <p className="text-sm text-ink-700">
-              Enter your 6-digit PIN code to check regular Ahmedabad delivery &amp; Porter 10 km vegetable/fruit eligibility.
+              Enter your 6-digit PIN code to check regular Ahmedabad delivery &amp; 5 km free-delivery / Porter eligibility.
               <strong> Everyone can participate in our survey regardless of location.</strong>
             </p>
 
