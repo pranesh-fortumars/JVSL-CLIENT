@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
+import { DeliveryInstructionsAndRefundCard } from '@/components/DeliveryInstructionsAndRefundCard';
 import {
   Leaf,
   Apple,
@@ -1041,6 +1042,11 @@ export function SurveyPage() {
                           </select>
                         </div>
                       </div>
+                    </div>
+
+                    {/* Delivery & Collection Instructions */}
+                    <div className="pt-2">
+                      <DeliveryInstructionsAndRefundCard deliveryMethod={doorstepDropPref} />
                     </div>
 
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">

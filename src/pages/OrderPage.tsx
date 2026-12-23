@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { DeliveryInstructionsAndRefundCard } from '@/components/DeliveryInstructionsAndRefundCard';
 import { navigate, PATHS } from '@/lib/router';
 import { ProductSkeleton } from '@/components/BrandedLoading';
 import {
@@ -1439,6 +1440,10 @@ export function OrderPage() {
                   <strong>Your monthly anchor is complete!</strong> Enjoy 10% loyalty discount on qualifying ₹250+ vegetable and fruit orders, subject to your remaining monthly ₹100 redemption limit.
                 </div>
               )}
+
+              <div className="mt-4">
+                <DeliveryInstructionsAndRefundCard compact />
+              </div>
 
               <button
                 onClick={() => setStep('checkout')}
