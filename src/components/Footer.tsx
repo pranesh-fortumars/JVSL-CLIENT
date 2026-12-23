@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Sprout, Leaf, Milk, ShieldCheck, Award } from 'lucide-react';
+import { Phone, Mail, MapPin, Sprout, Leaf, Milk, ShieldCheck, Award, CalendarClock, Truck } from 'lucide-react';
 import { Wordmark, JvlsdAuthenticitySeal } from './Logo';
 import { navigate, PATHS } from '@/lib/router';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
@@ -82,13 +82,26 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Fresh Daily</h3>
-            <ul className="mt-4 space-y-3 text-sm text-white">
-              <li>Fresh vegetables</li>
-              <li>Seasonal fruits</li>
-              <li>Farm milk</li>
-              <li>Next-day pre-order</li>
-              <li>Same-day delivery (within 3 km)</li>
+            <h3 className="font-display text-base font-bold uppercase tracking-wider text-white">Fresh Daily</h3>
+            <ul className="mt-4 space-y-3 text-base text-white">
+              {[
+                { label: 'Fresh vegetables', Icon: Leaf, path: PATHS.order },
+                { label: 'Seasonal fruits', Icon: Sprout, path: PATHS.order },
+                { label: 'Farm milk', Icon: Milk, path: PATHS.order },
+                { label: 'Next-day pre-order', Icon: CalendarClock, path: PATHS.freshDaily },
+                { label: 'Same-day delivery (within 5 km)', Icon: Truck, path: PATHS.order },
+              ].map(({ label, Icon, path }) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(path)}
+                    className="inline-flex items-center gap-2.5 text-left text-white hover:text-amber-200 transition-colors"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-gold-400" />
+                    <span>{label}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
 
             {/* Certifications & Regulatory compliance display */}
