@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Sprout, Leaf, Milk, ShieldCheck, Award, CalendarClock, Truck } from 'lucide-react';
+import { Phone, Mail, MapPin, Sprout, Leaf, Milk, ShieldCheck, Award, CalendarClock, Truck, Home, Info, Store, Sun, Sparkles, Cookie, ClipboardList, ShoppingBasket, MessageSquare } from 'lucide-react';
 import { Wordmark, JvlsdAuthenticitySeal } from './Logo';
 import { navigate, PATHS } from '@/lib/router';
 import { COMPANY_CONFIG } from '@/data/companyConfig';
@@ -59,22 +59,23 @@ export function Footer() {
             <h3 className="font-display text-base font-bold uppercase tracking-wider text-white">Explore</h3>
             <ul className="mt-4 space-y-3 text-base">
               {[
-                { label: 'Home', path: PATHS.home },
-                { label: 'About JVLSD', path: PATHS.about },
-                { label: 'Shakhwala', path: PATHS.shakhwala },
-                { label: 'Fresh Daily', path: PATHS.freshDaily },
-                { label: '✨ Scan & Save 20%', path: PATHS.scan },
-                { label: 'Bites & Beyond', path: PATHS.bites },
-                { label: 'Survey', path: PATHS.survey },
-                { label: 'Order Now', path: PATHS.order },
-                { label: 'Contact', path: PATHS.contact },
-              ].map((l) => (
-                <li key={l.path}>
+                { label: 'Home', Icon: Home, path: PATHS.home },
+                { label: 'About JVLSD', Icon: Info, path: PATHS.about },
+                { label: 'Shakhwala', Icon: Store, path: PATHS.shakhwala },
+                { label: 'Fresh Daily', Icon: Sun, path: PATHS.freshDaily },
+                { label: 'Scan & Save 20%', Icon: Sparkles, path: PATHS.scan },
+                { label: 'Bites & Beyond', Icon: Cookie, path: PATHS.bites },
+                { label: 'Survey', Icon: ClipboardList, path: PATHS.survey },
+                { label: 'Order Now', Icon: ShoppingBasket, path: PATHS.order },
+                { label: 'Contact', Icon: MessageSquare, path: PATHS.contact },
+              ].map(({ label, Icon, path }) => (
+                <li key={path}>
                   <button
-                    onClick={() => navigate(l.path)}
-                    className="text-white hover:text-amber-200 transition-colors"
+                    onClick={() => navigate(path)}
+                    className="inline-flex items-center gap-2.5 text-white hover:text-amber-200 transition-colors"
                   >
-                    {l.label}
+                    <Icon className="h-4 w-4 shrink-0 text-gold-400" />
+                    <span>{label}</span>
                   </button>
                 </li>
               ))}
