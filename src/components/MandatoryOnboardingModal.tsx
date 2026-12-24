@@ -16,6 +16,7 @@ import { checkDeliveryEligibility, type DeliveryEligibilityResult } from '@/lib/
 import {
   ADDRESS_LABELS,
   ADDRESS_LIMITS,
+  toUpperAddress,
   validateAddressField,
   type AddressLabel,
 } from '@/lib/addressValidation';
@@ -66,30 +67,35 @@ interface MandatoryOnboardingModalProps {
 }
 
 export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnboardingModalProps) {
+  const saved = getSavedOnboardingRecord();
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
   // Step 1: PIN Code
-  const [pincode, setPincode] = useState('');
-  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
-  const [eligibility, setEligibility] = useState<DeliveryEligibilityResult | null>(null);
+  const [pincode, setPincode] = useState(saved?.pincode ?? '');
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(
+    saved?.address?.lat && saved?.address?.lng
+      ? { lat: saved.address.lat, lng: saved.address.lng }
+      : null
+  );
+  const [eligibility, setEligibility] = useState<DeliveryEligibilityResult | null>(saved?.eligibility ?? null);
   const [pinError, setPinError] = useState<string | null>(null);
 
-  // Step 2: Detailed Address
-  const [addrLabel, setAddrLabel] = useState<AddressLabel>('Home');
-  const [houseFlat, setHouseFlat] = useState('');
-  const [blockWing, setBlockWing] = useState('');
-  const [floor, setFloor] = useState('');
-  const [societyBldg, setSocietyBldg] = useState('');
-  const [streetRoad, setStreetRoad] = useState('');
-  const [landmark, setLandmark] = useState('');
-  const [locality, setLocality] = useState('');
-  const [city, setCity] = useState('Ahmedabad');
-  const [stateName, setStateName] = useState('Gujarat');
+  // Step 2: Detailed Address (restored from saved record & always uppercase)
+  const [addrLabel, setAddrLabel] = useState<AddressLabel>(saved?.address?.label ?? 'Home');
+  const [houseFlat, setHouseFlat] = useState(toUpperAddress(saved?.address?.houseFlat ?? ''));
+  const [blockWing, setBlockWing] = useState(toUpperAddress(saved?.address?.blockWing ?? ''));
+  const [floor, setFloor] = useState(toUpperAddress(saved?.address?.floor ?? ''));
+  const [societyBldg, setSocietyBldg] = useState(toUpperAddress(saved?.address?.societyBldg ?? ''));
+  const [streetRoad, setStreetRoad] = useState(toUpperAddress(saved?.address?.streetRoad ?? ''));
+  const [landmark, setLandmark] = useState(toUpperAddress(saved?.address?.landmark ?? ''));
+  const [locality, setLocality] = useState(toUpperAddress(saved?.address?.locality ?? ''));
+  const [city, setCity] = useState(toUpperAddress(saved?.address?.city ?? 'AHMEDABAD'));
+  const [stateName, setStateName] = useState(toUpperAddress(saved?.address?.state ?? 'GUJARAT'));
   const [addrErrors, setAddrErrors] = useState<Record<string, string>>({});
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
 
   // Step 3: Mobile OTP
-  const [mobile, setMobile] = useState('');
+  const [mobile, setMobile] = useState(saved?.mobile ?? '');
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [otpError, setOtpError] = useState<string | null>(null);
@@ -173,19 +179,19 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
       eligibility,
       address: {
         label: addrLabel,
-        houseFlat: houseFlat.trim(),
-        blockWing: blockWing.trim(),
-        floor: floor.trim(),
-        societyBldg: societyBldg.trim(),
-        streetRoad: streetRoad.trim(),
-        landmark: landmark.trim(),
-        locality: locality.trim(),
-        town: eligibility.geo?.town || city,
-        city: city.trim(),
-        taluka: eligibility.geo?.taluka || '',
-        district: eligibility.geo?.district || city,
-        state: stateName.trim(),
-        country: eligibility.geo?.country || 'India',
+        houseFlat: toUpperAddress(houseFlat.trim()),
+        blockWing: toUpperAddress(blockWing.trim()),
+        floor: toUpperAddress(floor.trim()),
+        societyBldg: toUpperAddress(societyBldg.trim()),
+        streetRoad: toUpperAddress(streetRoad.trim()),
+        landmark: toUpperAddress(landmark.trim()),
+        locality: toUpperAddress(locality.trim()),
+        town: toUpperAddress(eligibility.geo?.town || city),
+        city: toUpperAddress(city.trim()),
+        taluka: toUpperAddress(eligibility.geo?.taluka || ''),
+        district: toUpperAddress(eligibility.geo?.district || city),
+        state: toUpperAddress(stateName.trim()),
+        country: toUpperAddress(eligibility.geo?.country || 'INDIA'),
         lat: coords?.lat,
         lng: coords?.lng,
       },

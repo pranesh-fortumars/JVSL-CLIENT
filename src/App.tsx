@@ -28,12 +28,15 @@ import { QrOnboardingPage } from '@/pages/QrOnboardingPage';
 import { StandeePreviewPage } from '@/pages/StandeePreviewPage';
 import { SuperAppHubPage } from '@/pages/SuperAppHubPage';
 import { AuthProvider } from '@/lib/auth';
+import { LanguageProvider } from '@/lib/i18n';
 
 function App() {
   return (
-    <AuthProvider>
-      <AppRoutes />
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 

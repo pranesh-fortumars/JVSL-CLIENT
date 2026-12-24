@@ -19,8 +19,13 @@ export const ADDRESS_LABELS = [
 
 export type AddressLabel = (typeof ADDRESS_LABELS)[number];
 
-// Allows letters, numbers, spaces, and standard Indian address punctuation (/ - , . #)
-const ALLOWED_ADDR_REGEX = /^[a-zA-Z0-9\s/\-,.#]*$/;
+// Converts English/Latin letters to uppercase while preserving Gujarati, Hindi & other Indian scripts
+export function toUpperAddress(value: string): string {
+  return value.replace(/[a-z]+/g, (m) => m.toUpperCase());
+}
+
+// Allows Unicode letters/marks (English + Indian scripts), numbers, spaces, and standard Indian address punctuation (/ - , . #)
+const ALLOWED_ADDR_REGEX = /^[\p{L}\p{M}0-9\s/\-,.#]*$/u;
 
 export function validateAddressField(
   value: string,
@@ -34,8 +39,50 @@ export function validateAddressField(
     return `${rule.label} cannot exceed ${rule.max} characters.`;
   }
   if (!ALLOWED_ADDR_REGEX.test(trimmed)) {
-    const badChars = Array.from(new Set(trimmed.replace(/[a-zA-Z0-9\s/\-,.#]/g, '').split(''))).join(' ');
+    const badChars = Array.from(
+      new Set(trimmed.replace(/[\p{L}\p{M}0-9\s/\-,.#]/gu, '').split(''))
+    ).join(' ');
     return `Some special characters (${badChars}) are not supported in ${rule.label}. Please review the highlighted text before saving.`;
+  }
+  return null;
+}
+
+export function validateCustomerName(name: string): string | null {
+  const trimmed = name.trim();
+  if (trimmed.length < 2) return 'Customer name must be at least 2 characters.';
+  if (!/^[\p{L}\p{M}\s.'-]+$/u.test(trimmed)) {
+    return 'Customer name may only contain letters, spaces, and standard punctuation (. \' -).';
+  }
+  return null;
+}
+
+export function validateMobileNumber(mobile: string): string | null {
+  const digits = mobile.replace(/\D/g, '');
+  if (!/^[6-9][0-9]{9}$/.test(digits)) {
+    return 'Please enter a valid 10-digit Indian mobile number.';
+  }
+  return null;
+}
+
+export function validatePincode(pincode: string): string | null {
+  if (!/^[1-9][0-9]{5}$/.test(pincode.trim())) {
+    return 'Please enter a valid 6-digit numeric PIN code.';
+  }
+  return null;
+}
+
+export function validateEmail(email: string): string | null {
+  const trimmed = email.trim();
+  if (!trimmed) return null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+    return 'Please enter a valid email address.';
+  }
+  return null;
+}
+
+export function validateOtp(otp: string): string | null {
+  if (!/^[0-9]{4,6}$/.test(otp.trim())) {
+    return 'OTP must contain 4 to 6 digits only.';
   }
   return null;
 }
