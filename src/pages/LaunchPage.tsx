@@ -196,9 +196,14 @@ export function LaunchPage() {
                 </li>
               </ul>
 
-              <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-100/80 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#064E35] shadow-xs">
-                <Sparkles className="h-4 w-4 shrink-0 text-emerald-700" />
-                <span>Zero prep worries: planned, sorted, cleaned, and cut for your recipe.</span>
+              <div className="inline-flex items-center gap-3 rounded-2xl border border-emerald-200/90 border-l-4 border-l-emerald-600 bg-white/90 px-4 py-2.5 text-xs sm:text-sm text-[#173D30] shadow-soft backdrop-blur-sm">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800">
+                  <Scissors className="h-4 w-4" />
+                </span>
+                <span>
+                  <strong className="font-extrabold text-[#064E35]">Zero prep worries:</strong>{' '}
+                  planned, sorted, cleaned, and cut for your recipe.
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
