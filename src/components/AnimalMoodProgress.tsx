@@ -26,7 +26,7 @@ function getWalletMood(percent: number): { mood: AnimalMood; label: string; barC
 
 function getSurveyMood(percent: number): { mood: AnimalMood; label: string; barColor: string; bgTone: string } {
   if (percent < 20) {
-    return { mood: 'frustrated', label: 'Just Started', barColor: 'bg-rose-400', bgTone: 'border-rose-200 bg-rose-50/60 text-rose-950' };
+    return { mood: 'curious', label: 'Just Started', barColor: 'bg-emerald-500', bgTone: 'border-emerald-200 bg-emerald-50/60 text-[#064E35]' };
   }
   if (percent < 50) {
     return { mood: 'curious', label: 'Exploring...', barColor: 'bg-amber-500', bgTone: 'border-amber-200 bg-amber-50/70 text-amber-950' };
