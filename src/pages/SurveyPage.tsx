@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
+import {
+  CUTTING_STYLES,
+  SERVING_PACK_SIZES,
+  READY_TO_COOK_OPTIONS,
+  getUpcomingFestivals,
+} from '@/lib/surveyPlanning';
 import { DeliveryInstructionsAndRefundCard } from '@/components/DeliveryInstructionsAndRefundCard';
 import {
   Leaf,
@@ -118,6 +124,10 @@ export function SurveyPage() {
   const [dndTo, setDndTo] = useState('');
   const [freshCutPrep, setFreshCutPrep] = useState<string[]>(['Whole Only']);
   const [freshCutItems, setFreshCutItems] = useState<string[]>([]);
+  const [cuttingStyles, setCuttingStyles] = useState<string[]>([]);
+  const [freshCutPackSize, setFreshCutPackSize] = useState<string>('500 g');
+  const [readyToCookPref, setReadyToCookPref] = useState<string>(READY_TO_COOK_OPTIONS[0]);
+  const [allFestivals, setAllFestivals] = useState<boolean>(false);
   const [festivals, setFestivals] = useState<string[]>([]);
   const [guestVisits, setGuestVisits] = useState('1–2');
   const [advanceReminder, setAdvanceReminder] = useState('3 days');
@@ -858,7 +868,7 @@ export function SurveyPage() {
                   </div>
 
                   {/* Integrated Morning Slot, Subscription Interest & Monthly Budget */}
-                  <div id="survey-step-8" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-3 gap-4">
+                  <div id="survey-step-8" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-3 items-start gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
                       <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                         <Clock className="h-4 w-4 text-emerald-600" />
@@ -903,7 +913,7 @@ export function SurveyPage() {
                     </div>
 
                     {/* Fresh-Cut & Ready-to-Cook */}
-                    <div className="rounded-2xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-soft space-y-3">
+                    <div className="sm:col-span-3 rounded-2xl border border-emerald-200/80 bg-white p-4 sm:p-5 shadow-soft space-y-3">
                       <div className="flex items-center justify-between border-b border-emerald-100 pb-2.5">
                         <div className="flex items-center gap-2">
                           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 text-sm">
@@ -975,6 +985,66 @@ export function SurveyPage() {
                           ))}
                         </div>
                       </div>
+
+                      <div className="pt-2 space-y-2">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                          Cutting Styles (Select all that apply)
+                        </p>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                          {CUTTING_STYLES.map((cs) => (
+                            <button
+                              key={cs.id}
+                              type="button"
+                              onClick={() =>
+                                setCuttingStyles((prev) =>
+                                  prev.includes(cs.label) ? prev.filter((c) => c !== cs.label) : [...prev, cs.label]
+                                )
+                              }
+                              className={`rounded-xl border p-2 text-left transition-all ${
+                                cuttingStyles.includes(cs.label)
+                                  ? 'border-emerald-700 bg-emerald-50 ring-1 ring-emerald-600'
+                                  : 'border-ink-200/80 bg-white hover:bg-emerald-50/40'
+                              }`}
+                            >
+                              <p className="text-[11px] font-bold text-[#064E35] flex items-center gap-1">
+                                <span>{cs.icon}</span> {cs.label}
+                              </p>
+                              <p className="text-[9px] text-ink-500 mt-0.5">{cs.example}</p>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        <div className="rounded-xl border border-ink-100 bg-stone-50/70 p-2.5">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mb-1">
+                            Convenient Pack Size
+                          </label>
+                          <select
+                            value={freshCutPackSize}
+                            onChange={(e) => setFreshCutPackSize(e.target.value)}
+                            className="w-full bg-transparent text-xs font-bold text-ink-900 focus:outline-none"
+                          >
+                            {SERVING_PACK_SIZES.map((sz) => (
+                              <option key={sz}>{sz}</option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="rounded-xl border border-ink-100 bg-stone-50/70 p-2.5">
+                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mb-1">
+                            Ready-to-Cook Preference
+                          </label>
+                          <select
+                            value={readyToCookPref}
+                            onChange={(e) => setReadyToCookPref(e.target.value)}
+                            className="w-full bg-transparent text-xs font-bold text-ink-900 focus:outline-none"
+                          >
+                            {READY_TO_COOK_OPTIONS.map((opt) => (
+                              <option key={opt}>{opt}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
                     </div>
 
                     {/* Festival & Guest Planning */}
@@ -992,31 +1062,47 @@ export function SurveyPage() {
                           </div>
                         </div>
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {[
-                          { label: 'Uttarayan', icon: '🪁' },
-                          { label: 'Holi', icon: '🎨' },
-                          { label: 'Navratri', icon: '🪔' },
-                          { label: 'Diwali', icon: '✨' },
-                          { label: 'Janmashtami', icon: '🦚' },
-                          { label: 'Ganesh Chaturthi', icon: '🙏' },
-                          { label: 'Other', icon: '🎉' },
-                        ].map(({ label: fest, icon }) => (
-                          <button
-                            key={fest}
-                            type="button"
-                            onClick={() =>
-                              setFestivals((prev) =>
-                                prev.includes(fest) ? prev.filter((f) => f !== fest) : [...prev, fest]
-                              )
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                          Upcoming 3-Month Regional Festivals ({info.city || info.state || 'India'})
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = !allFestivals;
+                            setAllFestivals(next);
+                            if (next) {
+                              setFestivals(getUpcomingFestivals(`${info.city} ${info.state}`).map((f) => f.name));
                             }
+                          }}
+                          className={`rounded-full px-3 py-1 text-[10px] font-extrabold border transition-colors ${
+                            allFestivals
+                              ? 'border-amber-600 bg-amber-600 text-white'
+                              : 'border-amber-300 bg-white text-amber-900'
+                          }`}
+                        >
+                          {allFestivals ? '✓ All Festivals Selected' : 'Select All Festivals'}
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {getUpcomingFestivals(`${info.city} ${info.state}`).map((fest) => (
+                          <button
+                            key={fest.id}
+                            type="button"
+                            onClick={() => {
+                              setAllFestivals(false);
+                              setFestivals((prev) =>
+                                prev.includes(fest.name) ? prev.filter((f) => f !== fest.name) : [...prev, fest.name]
+                              );
+                            }}
+                            title={fest.description}
                             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold border transition-all hover:scale-[1.02] ${
-                              festivals.includes(fest)
+                              festivals.includes(fest.name)
                                 ? 'border-emerald-700 bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/25'
                                 : 'border-amber-200/70 bg-white text-ink-700 hover:bg-amber-50'
                             }`}
                           >
-                            <span>{icon}</span> {fest}
+                            <span>{fest.icon}</span> {fest.name}
                           </button>
                         ))}
                       </div>
@@ -1044,9 +1130,18 @@ export function SurveyPage() {
                       </div>
                     </div>
 
-                    {/* Delivery & Collection Instructions */}
-                    <div className="pt-2">
-                      <DeliveryInstructionsAndRefundCard deliveryMethod={doorstepDropPref} />
+                    {/* Delivery & Collection Instructions (Compact Summary) */}
+                    <div className="pt-2 space-y-1.5">
+                      <DeliveryInstructionsAndRefundCard deliveryMethod={doorstepDropPref} compact />
+                      <div className="text-right">
+                        <button
+                          type="button"
+                          onClick={() => navigate(PATHS.terms)}
+                          className="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950"
+                        >
+                          Read Full Delivery &amp; Refund Policy →
+                        </button>
+                      </div>
                     </div>
 
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
