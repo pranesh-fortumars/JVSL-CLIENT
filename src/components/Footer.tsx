@@ -33,8 +33,9 @@ export function Footer() {
               <Wordmark dark />
             </div>
             <p className="mt-5 text-base leading-relaxed text-white max-w-xs">
-              Jagatpati Vigneshwara LSD LLP — building a trusted network of fresh,
-              everyday essentials delivered with care through Shakhwala.
+              Fresh, everyday essentials delivered directly with care through{' '}
+              <span className="font-semibold text-amber-300 underline underline-offset-2">Shakhwala.com</span>{' '}
+              — backed by JVLSD&apos;s promise of Trust, Quality &amp; Fairness across every venture.
             </p>
 
             {/* JVLSD Authenticity Seal in Footer */}

@@ -417,13 +417,23 @@ export function JvlsdAuthenticitySeal({
         </div>
       </div>
       <div className="flex flex-col text-left">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between gap-2">
           <span className="font-sans font-bold text-xs uppercase tracking-wider text-gold-400">
-            JVLSD Authenticity Seal
+            THE JVLSD PROMISE
           </span>
-          <span className="rounded bg-gold-400/20 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase text-gold-300 border border-gold-400/40">
-            100% Genuine
+          <span className="rounded bg-gold-400/20 px-1.5 py-0.5 font-sans text-[9px] font-bold uppercase text-gold-300 border border-gold-400/40 text-right leading-tight">
+            Quality &amp; Fairness Assured
           </span>
+        </div>
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          {['100% Trust', '100% Quality', '100% Fairness'].map((pill) => (
+            <span
+              key={pill}
+              className="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-extrabold text-[#064E35]"
+            >
+              {pill}
+            </span>
+          ))}
         </div>
         <p className="font-sans text-[11px] text-ink-300 leading-snug mt-1">
           Jagatpati Vigneshwara LSD LLP · FSSAI No. 10724999000452
