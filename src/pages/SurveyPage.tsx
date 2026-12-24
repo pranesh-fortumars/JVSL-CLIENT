@@ -1045,6 +1045,15 @@ export function SurveyPage() {
                           </select>
                         </div>
                       </div>
+                      <div className="pt-1 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => navigate(PATHS.order)}
+                          className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 underline hover:text-emerald-950"
+                        >
+                          Explore Ready-to-Cook Options →
+                        </button>
+                      </div>
                     </div>
 
                     {/* Festival & Guest Planning */}

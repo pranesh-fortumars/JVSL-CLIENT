@@ -27,6 +27,7 @@ export function Navbar() {
   const accountLabel = user ? (isStaffOrSuper ? 'Admin Dashboard' : 'My account') : 'Sign in';
   const accountActive = route.name === 'account' || route.name === 'admin' || route.name === 'login';
   const [open, setOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
   const [bannerIndex, setBannerIndex] = useState(0);
 
   useEffect(() => {
@@ -132,6 +133,44 @@ export function Navbar() {
               </li>
             );
           })}
+          <li
+            className="relative"
+            onMouseEnter={() => setExploreOpen(true)}
+            onMouseLeave={() => setExploreOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setExploreOpen((v) => !v)}
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-ink-700 hover:text-brand-700 transition-colors"
+            >
+              <span>Explore</span>
+              <span className="text-[10px] leading-none">▾</span>
+            </button>
+            {exploreOpen && (
+              <div className="absolute left-0 top-full z-50 w-60 rounded-2xl border border-emerald-200 bg-white p-2 shadow-xl">
+                {[
+                  { label: '🥬 Fresh Vegetables', path: PATHS.order },
+                  { label: '🍎 Fresh Fruits', path: PATHS.order },
+                  { label: '🥛 Milk Basket & Dairy', path: PATHS.freshDaily },
+                  { label: '🥗 Fresh-Cut & Ready-to-Cook', path: PATHS.order },
+                  { label: '🧺 Kitchen Essentials', path: PATHS.order },
+                  { label: '🪔 Festival & Guest Baskets', path: PATHS.order },
+                ].map((cat) => (
+                  <button
+                    key={cat.label}
+                    type="button"
+                    onClick={() => {
+                      setExploreOpen(false);
+                      go(cat.path);
+                    }}
+                    className="block w-full rounded-xl px-3 py-2 text-left text-xs font-bold text-ink-800 hover:bg-emerald-50 hover:text-[#064E35] transition-colors"
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </li>
           <li>
             <button
               onClick={() => go(accountPath)}

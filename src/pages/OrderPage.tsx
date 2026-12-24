@@ -234,6 +234,7 @@ export function OrderPage() {
 
   const itemCount = cartItems.length;
   const totalQty = cartItems.reduce((s, i) => s + i.quantity, 0);
+  const subtotal = cartItems.reduce((s, i) => s + (i.price || 0) * i.quantity, 0);
 
   // Minimum Order Delivery Quantity Violations Check
   const minQtyViolations = useMemo(() => {
