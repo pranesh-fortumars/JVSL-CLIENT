@@ -1,40 +1,60 @@
-import { Scale, FileText, CheckCircle, ArrowLeft } from 'lucide-react';
+import { Scale, ArrowLeft, ShieldCheck, Truck, CreditCard, Clock, CheckCircle2, MapPin, Percent, Building2, Users, Bell, Briefcase } from 'lucide-react';
 import { navigate, PATHS } from '@/lib/router';
 
 export function TermsPage() {
   return (
-    <div className="pt-[calc(var(--header-h)+5rem)] pb-20">
+    <div className="pt-6 pb-16 bg-[#FAF8F2]">
       <div className="container-page max-w-4xl">
         <button
           type="button"
           onClick={() => navigate(PATHS.home)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 hover:text-brand-700"
+          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#064E35] shadow-2xs hover:bg-emerald-50 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Home
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
         </button>
 
-        <div className="mt-6 rounded-3xl border border-ink-100 bg-white p-6 sm:p-10 shadow-soft">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-50 text-gold-700">
-              <Scale className="h-6 w-6" />
-            </span>
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-gold-800">
-                Jagatpati Vigneshwara LSD LLP
+        <div className="mt-4 overflow-hidden rounded-3xl border border-emerald-200/80 bg-white shadow-lift">
+          <div className="bg-gradient-to-r from-[#064E35] via-[#0B6646] to-[#085338] p-6 sm:p-8 text-white">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-300/40 bg-white/10 text-amber-300 backdrop-blur-sm">
+                <Scale className="h-6 w-6" />
               </span>
-              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-ink-950">
-                Terms of Service
-              </h1>
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
+                  Jagatpati Vigneshwara LSD LLP
+                </span>
+                <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                  Terms of Service &amp; Delivery Policies
+                </h1>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-emerald-100">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-amber-300" /> Transparent Policies
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1">
+                <Truck className="h-3.5 w-3.5 text-amber-300" /> 5 km Free Delivery Rules
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1">
+                <CreditCard className="h-3.5 w-3.5 text-amber-300" /> ₹0 UPI Convenience Fee
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1">
+                <Clock className="h-3.5 w-3.5 text-amber-300" /> Silent Drop &amp; Handover SOP
+              </span>
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-ink-500">
+          <div className="p-6 sm:p-8">
+
+          <p className="text-xs font-semibold text-ink-500">
             Effective Date: November 2026 · Governing Jurisdiction: Ahmedabad, Gujarat, India.
           </p>
 
-          <div className="mt-8 space-y-6 text-sm text-ink-700 leading-relaxed border-t border-ink-100 pt-6">
-            <section>
-              <h2 className="font-display text-lg font-bold text-ink-900">1. Acceptance of Terms</h2>
+          <div className="mt-4 space-y-3 text-base text-ink-900 leading-relaxed border-t border-emerald-100 pt-4">
+            <section className="rounded-2xl border border-emerald-100 bg-stone-50/50 p-5">
+              <h2 className="font-display text-lg font-bold text-[#064E35] flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> 1. Acceptance of Terms
+              </h2>
               <p className="mt-2">
                 By registering an account, placing pre-orders, subscribing, or participating in the family hub with Jagatpati Vigneshwara LSD LLP ("JVLSD", "Company"), you agree to abide by these Terms of Service.
               </p>
@@ -45,7 +65,7 @@ export function TermsPage() {
               <p className="mt-2">
                 JVLSD operates the Fresh Daily (JVLSD-FD) delivery framework as an authorized franchisee partner of Shakhwala.com. Delivery dispatch adheres strictly to <strong>DIGIPIN as the 1st preferred navigation mode</strong> (precision 4m x 4m geo-grid), with Google Maps as a secondary fallback. Delivery fees, time windows, and zones are defined as follows:
               </p>
-              <ul className="mt-2 list-disc pl-5 space-y-1.5 text-ink-600">
+              <ul className="mt-2 list-disc pl-5 space-y-3 text-ink-900">
                 <li><strong>Pre-Order Delivery:</strong> Delivered between 8:00–9:00 AM. Free cancellation is permitted up to 10:00 PM sameday prior to morning dispatch.</li>
                 <li><strong>0–3 km Radius:</strong> Pre-order only = Next day 0–3 km Same-day delivery. Delivery fee: ₹0 (Free delivery). Delivery window: 30 minutes to 1 hour.</li>
                 <li><strong>3–10 km Radius:</strong> Same-day delivery with perishables only. Flat delivery charge of ₹75. Delivery window: 1 to 2 hours.</li>
@@ -59,7 +79,7 @@ export function TermsPage() {
 
             <section>
               <h2 className="font-display text-lg font-bold text-ink-900">3. Non-Availability, Undelivered Returns &amp; Cancellation Policy</h2>
-              <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
+              <ul className="mt-2 list-disc pl-5 space-y-3 text-ink-900">
                 <li><strong>Doorstep Non-Availability &amp; Return:</strong> In case of customer non-availability, no response to telephone calls, and no instructions left regarding where to deliver (such as next door or security desk), the order is returned to the hub, and an immediate status update is dispatched via WhatsApp. Perishable goods returned under these circumstances are non-exchangeable and non-refundable.</li>
                 <li><strong>Strict Non-Cancellable Policy for Cut Vegetables &amp; Fruits:</strong> Orders to be delivered in cut format <u>cannot be cancelled nor amount refunded once placed &amp; paid</u>. This applies strictly to:
                   <ul className="list-circle pl-5 mt-1 space-y-0.5 text-xs text-ink-700">
@@ -87,7 +107,7 @@ export function TermsPage() {
               <p className="mt-2 text-ink-600">
                 Payment gateway fees are passed through transparently:
               </p>
-              <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
+              <ul className="mt-2 list-disc pl-5 space-y-3 text-ink-900">
                 <li><strong>UPI &amp; RuPay Debit Cards:</strong> 0% (Free digital payment).</li>
                 <li><strong>Credit Cards &amp; Net Banking:</strong> 1.8% to 2.0% pass-through convenience fee, disclosed on the checkout summary and itemized on the invoice.</li>
               </ul>
@@ -98,7 +118,7 @@ export function TermsPage() {
               <p className="mt-2 text-ink-600">
                 Every franchisee store unit functions as an independent Revenue - Cost - Expense - Profit Center. Scaled across multiple pincodes, cities, and states Pan-India, net profits are distributed <strong>60% to JVLSD-FD 1st Unit</strong> (Parent) and <strong>40% to the franchisee operator</strong> running the unit.
               </p>
-              <ul className="mt-2 list-disc pl-5 space-y-1.5 text-ink-600">
+              <ul className="mt-2 list-disc pl-5 space-y-3 text-ink-900">
                 <li><strong>Apartment Complex &amp; Township Declaration:</strong> The unit operator formally declares initially which apartment complexes, societies, and townships they cover, specifying the exact number of flats in each along with the sub-locality and pincode for Master Franchisee records.</li>
                 <li><strong>Flat ₹1 Monthly Royalty:</strong> Master Franchisee royalty is accounted at a <strong>flat ₹1 after declaration &amp; coverage confirmation end of every month for every covered apartment complex / township</strong>, paid out at every month-end.</li>
                 <li><strong>Granular Cost &amp; Loss Accounting:</strong> Back-end ledger accounts for produce procurement, inventory batches, deliveries, preparation wastage, customer returns, refund write-offs, volume discount absorption, and dedicated compostable packaging materials on a locality-by-locality and product-by-product basis.</li>
@@ -110,7 +130,7 @@ export function TermsPage() {
               <p className="mt-2">
                 Primary household creators (Master) govern permissions for all linked accounts:
               </p>
-              <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
+              <ul className="mt-2 list-disc pl-5 space-y-3 text-ink-900">
                 <li><strong>Family Members:</strong> Have full access to shared family wallet balance, saved payment methods, and can select or add new delivery addresses.</li>
                 <li><strong>Family Support Staff (Driver, Housemaid, Helper, Caretaker, Security, Household Manager):</strong> When logged in under the household group, their delivery address is strictly locked to the registered household doorstep. They cannot utilize family wallet credits or loyalty points without Master approval. When support staff register/login using their personal credentials, they default to their personal delivery address and use their own wallet/payment methods without access to household funds.</li>
               </ul>
@@ -128,16 +148,18 @@ export function TermsPage() {
               <p className="mt-2 text-ink-600">
                 Commercial cart vendors and regional resellers operate under dedicated verified credentials:
               </p>
-              <ul className="mt-2 list-disc pl-5 space-y-1 text-ink-600">
+              <ul className="mt-2 list-disc pl-5 space-y-3 text-ink-900">
                 <li><strong>Mandatory Verification:</strong> Vendor registration requires formal submission and validation of Trade Name, Official Registration/License Number, Delivery Address Proof (Electricity Bill, Municipal Property Tax, or Rent Agreement), Authorized Contact Details, PAN, Aadhar, and full settlement Bank Account credentials (Bank Name, Account Number, IFSC, and Branch Address).</li>
                 <li><strong>Dual-Role Capability:</strong> Registered vendors can switch seamlessly between Vendor Mode (bulk procurement, commercial delivery slots, margin settlements) and Customer Mode. When switched to Customer Mode, the vendor account enjoys the standard household volume discount benefits (such as 20% discount on orders above ₹100 post a ₹500 qualifying order) and residential delivery.</li>
                 <li><strong>Separation of Business Vendor Data &amp; Compliance Auditing:</strong> All vendor expenditure and supply records are maintained under dedicated isolated ledgers segregated by Category: Packaging Materials, Farm Product Varieties, Label Printing &amp; Branding, and Logistics / Courier. Scanned invoices (PDF or photo) are automatically captured, analyzed for GST and line-item accuracy, and categorized with pending compliance notifications until fully verified.</li>
               </ul>
             </section>
 
-            <section id="delivery-preferences">
-              <h2 className="font-display text-lg font-bold text-ink-900">9. Delivery Preferences, Preferred Timing &amp; Handover Instructions</h2>
-              <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-ink-600">
+            <section id="delivery-preferences" className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
+              <h2 className="font-display text-lg font-bold text-[#064E35] flex items-center gap-2">
+                <Truck className="h-5 w-5 text-emerald-700 shrink-0" /> 9. Delivery Preferences, Preferred Timing &amp; Handover Instructions
+              </h2>
+              <ol className="mt-3 list-decimal pl-5 space-y-2.5 text-ink-700">
                 <li>Customers can select <strong>Silent Drop</strong>, <strong>Ring Bell / Handover</strong>, or <strong>Leave with Security</strong>.</li>
                 <li>Customers can select their preferred delivery timing from the available options.</li>
                 <li>Survey preferences are automatically carried into checkout for the selected address.</li>
@@ -149,6 +171,7 @@ export function TermsPage() {
                 <li>Any exception, unsuccessful delivery or change in delivery arrangements must follow the disclosed failed-delivery and refund policies.</li>
               </ol>
             </section>
+          </div>
           </div>
         </div>
       </div>
