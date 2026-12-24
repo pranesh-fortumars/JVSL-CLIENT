@@ -134,6 +134,21 @@ export function TermsPage() {
                 <li><strong>Separation of Business Vendor Data &amp; Compliance Auditing:</strong> All vendor expenditure and supply records are maintained under dedicated isolated ledgers segregated by Category: Packaging Materials, Farm Product Varieties, Label Printing &amp; Branding, and Logistics / Courier. Scanned invoices (PDF or photo) are automatically captured, analyzed for GST and line-item accuracy, and categorized with pending compliance notifications until fully verified.</li>
               </ul>
             </section>
+
+            <section id="delivery-preferences">
+              <h2 className="font-display text-lg font-bold text-ink-900">9. Delivery Preferences, Preferred Timing &amp; Handover Instructions</h2>
+              <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-ink-600">
+                <li>Customers can select <strong>Silent Drop</strong>, <strong>Ring Bell / Handover</strong>, or <strong>Leave with Security</strong>.</li>
+                <li>Customers can select their preferred delivery timing from the available options.</li>
+                <li>Survey preferences are automatically carried into checkout for the selected address.</li>
+                <li>Customers can review and modify their delivery instructions before placing an order.</li>
+                <li>The delivery team will follow the confirmed order-specific instructions, subject to safety, access and operational feasibility.</li>
+                <li>If the selected timing or delivery method becomes unavailable, the customer will be informed and an alternative arrangement will be requested.</li>
+                <li>For <strong>Silent Drop</strong>, customers are responsible for collecting the order promptly and protecting it from pets, weather or other external conditions after successful delivery.</li>
+                <li>For <strong>Leave with Security</strong>, customers must ensure that the designated security personnel are authorised to receive the order.</li>
+                <li>Any exception, unsuccessful delivery or change in delivery arrangements must follow the disclosed failed-delivery and refund policies.</li>
+              </ol>
+            </section>
           </div>
         </div>
       </div>

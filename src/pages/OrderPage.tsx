@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DeliveryInstructionsAndRefundCard } from '@/components/DeliveryInstructionsAndRefundCard';
+import { CheckoutDeliveryPreferenceCard } from '@/components/CheckoutDeliveryPreferenceCard';
 import { navigate, PATHS } from '@/lib/router';
 import { ProductSkeleton } from '@/components/BrandedLoading';
 import {
@@ -1441,7 +1442,8 @@ export function OrderPage() {
                 </div>
               )}
 
-              <div className="mt-4">
+              <div className="mt-4 space-y-4">
+                <CheckoutDeliveryPreferenceCard />
                 <DeliveryInstructionsAndRefundCard compact />
               </div>
 
