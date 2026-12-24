@@ -1368,7 +1368,7 @@ export function SurveyPage() {
                 title="Anything else?"
                 desc="Optional notes about preferences, packaging, or delivery instructions."
               >
-                <Field label="Notes (Default: NA · Letters, digits, . / - only in CAPS)" className="sm:col-span-2">
+                <Field label="Notes" className="sm:col-span-2">
                   <div className="space-y-2">
                     <select
                       aria-label="Quick Notes Preset"
