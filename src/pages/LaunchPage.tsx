@@ -159,7 +159,7 @@ export function LaunchPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#064E35]/15 pb-4">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-widest text-[#0B6B49]">
-                JVLSD-FD · Fresh Daily Direct · Franchisee of Shakhwala.com
+                JVLSD-FD · Fresh Daily Direct Delivery · Franchisee of Shakhwala.com
               </p>
               <p className="mt-1 text-sm text-[#173D30]">
                 Planned Kitchen. Healthier Homes. Happier Lives.
@@ -193,6 +193,10 @@ export function LaunchPage() {
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
                   <span>Transparent mandi-beating prices with ₹0 hidden or surge fees</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <span>Zero prep worries: planned, sorted, cleaned, and cut for your recipe.</span>
                 </li>
               </ul>
 
