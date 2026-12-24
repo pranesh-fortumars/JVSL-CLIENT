@@ -194,11 +194,12 @@ export function LaunchPage() {
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
                   <span>Transparent mandi-beating prices with ₹0 hidden or surge fees</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
-                  <span>Zero prep worries: planned, sorted, cleaned, and cut for your recipe.</span>
-                </li>
               </ul>
+
+              <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-100/80 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#064E35] shadow-xs">
+                <Sparkles className="h-4 w-4 shrink-0 text-emerald-700" />
+                <span>Zero prep worries: planned, sorted, cleaned, and cut for your recipe.</span>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-[#064E35]/15 px-3.5 py-1.5 text-xs font-bold text-[#064E35]">
