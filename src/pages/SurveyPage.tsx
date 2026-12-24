@@ -1368,14 +1368,51 @@ export function SurveyPage() {
                 title="Anything else?"
                 desc="Optional notes about preferences, packaging, or delivery instructions."
               >
-                <Field label="Notes" className="sm:col-span-2">
-                  <textarea
-                    rows={3}
-                    className="input-field resize-y"
-                    value={info.notes}
-                    onChange={(e) => updateInfo('notes', e.target.value)}
-                    placeholder="e.g. Please pack spinach separately. Prefer unripe bananas."
-                  />
+                <Field label="Notes (Default: NA · Letters, digits, . / - only in CAPS)" className="sm:col-span-2">
+                  <div className="space-y-2">
+                    <select
+                      aria-label="Quick Notes Preset"
+                      value={
+                        ['NA', 'PACK SPINACH SEPARATELY', 'PREFER UNRIPE BANANAS', 'CALL ON ARRIVAL'].includes(
+                          info.notes.trim().toUpperCase()
+                        )
+                          ? info.notes.trim().toUpperCase()
+                          : 'CUSTOM'
+                      }
+                      onChange={(e) => {
+                        if (e.target.value !== 'CUSTOM') {
+                          updateInfo('notes', e.target.value);
+                        }
+                      }}
+                      className="input-field text-xs font-bold"
+                    >
+                      <option value="NA">NA (Default – No extra notes)</option>
+                      <option value="PACK SPINACH SEPARATELY">PACK SPINACH SEPARATELY</option>
+                      <option value="PREFER UNRIPE BANANAS">PREFER UNRIPE BANANAS</option>
+                      <option value="CALL ON ARRIVAL">CALL ON ARRIVAL</option>
+                      <option value="CUSTOM">Custom Note (Type below)</option>
+                    </select>
+                    <textarea
+                      rows={3}
+                      className="input-field resize-y uppercase"
+                      value={info.notes}
+                      onChange={(e) => {
+                        // Allow only Unicode letters/marks, digits, spaces, and . / - ; convert Latin to UPPERCASE
+                        const cleaned = e.target.value
+                          .replace(/[^\p{L}\p{M}0-9\s./-]/gu, '')
+                          .replace(/[a-z]+/g, (m) => m.toUpperCase());
+                        updateInfo('notes', cleaned);
+                      }}
+                      onBlur={() => {
+                        const t = info.notes.trim();
+                        // Reject only-punctuation or meaningless repeated-letter gibberish (e.g. AAAA)
+                        if (!t || /^[^a-zA-Z0-9\p{L}]+$/u.test(t) || /^([A-Z])\1{3,}$/.test(t)) {
+                          updateInfo('notes', 'NA');
+                        }
+                      }}
+                      placeholder="NA (or type note using letters, numbers, . / -)"
+                    />
+                  </div>
                 </Field>
               </Section>
 
