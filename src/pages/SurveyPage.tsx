@@ -1781,7 +1781,7 @@ function ProductSection({
                       min={0}
                       step="0.5"
                       inputMode="decimal"
-                      className="h-9 w-14 border-x border-ink-200 text-center text-sm font-semibold text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                      className="h-8 w-10 sm:h-9 sm:w-14 border-x border-ink-200 text-center text-xs sm:text-sm font-semibold text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-200"
                       value={qty}
                       placeholder="0"
                       onChange={(e) => onQty(p.id, e.target.value)}
@@ -1790,13 +1790,15 @@ function ProductSection({
                     <button
                       type="button"
                       onClick={() => onStep(p.id, 0.5)}
-                      className="flex h-9 w-9 items-center justify-center text-ink-600 hover:bg-ink-50 rounded-r-lg"
+                      className="flex h-8 w-7 sm:h-9 sm:w-9 items-center justify-center text-ink-600 hover:bg-ink-50 rounded-r-lg"
                       aria-label={`Increase ${p.name} quantity`}
                     >
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </button>
                   </div>
-                  <span className="text-xs text-ink-500">{p.unit}</span>
+                  <span className="text-[11px] sm:text-xs font-medium text-ink-600 shrink-0">
+                    {p.unit === 'dozen' ? 'doz / pcs' : p.unit}
+                  </span>
                 </div>
 
                 {/* Frequency */}
