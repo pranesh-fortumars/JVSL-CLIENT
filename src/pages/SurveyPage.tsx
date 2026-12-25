@@ -414,8 +414,8 @@ export function SurveyPage() {
             <h1 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight">
               Plan Your Household Needs
             </h1>
-            <p className="mt-0.5 text-xs sm:text-sm text-emerald-100/90">
-              Share your daily/weekly produce, dairy &amp; delivery preferences for direct farm procurement.
+            <p className="mt-0.5 text-xs sm:text-sm text-emerald-100/90 max-w-2xl">
+              Share your daily/weekly produce, dairy &amp; delivery preferences for direct farm procurement—helping us plan zero-waste morning harvests, custom cuts, and festival baskets for your neighbourhood.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100 shrink-0">
@@ -427,6 +427,9 @@ export function SurveyPage() {
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
               <CalendarClock className="h-3 w-3 text-gold-300" /> ~2 Min
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-400/15 px-2.5 py-1 text-amber-200">
+              🎁 10% Loyalty Plan
             </span>
           </div>
         </div>
