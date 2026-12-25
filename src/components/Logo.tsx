@@ -293,8 +293,8 @@ export function MascotRotator({ className = 'max-w-md w-full' }: { className?: s
  * Based on the Mailchimp-style character reference: lively unboxed character with speech bubble,
  * dynamic drop-shadow, and smoothly rotating between the 3 official brand mascots.
  */
-export function MascotLiveStanding({ className = '' }: { className?: string }) {
-  const MASCOTS = [
+export function MascotLiveStanding({ className = '', excludeCaptain = false, activeIndex }: { className?: string; excludeCaptain?: boolean; activeIndex?: number }) {
+  const ALL_MASCOTS = [
     {
       id: 'gau_mata',
       name: 'Gau-Mata & Vegreenman',
@@ -323,6 +323,7 @@ export function MascotLiveStanding({ className = '' }: { className?: string }) {
       badgeColor: 'bg-emerald-800',
     },
   ];
+  const MASCOTS = excludeCaptain ? ALL_MASCOTS.filter((m) => m.id !== 'captain_fresh') : ALL_MASCOTS;
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -333,7 +334,8 @@ export function MascotLiveStanding({ className = '' }: { className?: string }) {
     return () => clearInterval(timer);
   }, [MASCOTS.length]);
 
-  const active = MASCOTS[currentIndex];
+  const activeIdx = activeIndex !== undefined ? activeIndex % MASCOTS.length : currentIndex;
+  const active = MASCOTS[activeIdx];
 
   return (
     <div className={`relative flex flex-col items-center select-none ${className}`}>

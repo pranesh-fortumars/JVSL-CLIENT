@@ -11,8 +11,16 @@ interface LaunchSplashOverlayProps {
 export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
   const [closing, setClosing] = useState(false);
   const [leftMascotFront, setLeftMascotFront] = useState(false);
+  const [leftMascotIdx, setLeftMascotIdx] = useState(0);
   const [mascotSparkle, setMascotSparkle] = useState(false);
   const [householdCount, setHouseholdCount] = useState(980);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setLeftMascotIdx((prev) => (prev === 0 ? 1 : 0));
+    }, 4500);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -112,7 +120,7 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
             }
           }}
           aria-label="Fresh Basket Mascot - click to bring forward"
-          className={`flex order-2 lg:order-1 shrink-0 flex-col items-center gap-4 cursor-pointer select-none transition-all duration-300 scale-90 sm:scale-100 ${
+          className={`flex order-2 lg:order-1 w-64 sm:w-72 shrink-0 flex-col items-center gap-4 cursor-pointer select-none transition-all duration-300 scale-90 sm:scale-100 ${
             leftMascotFront
               ? 'relative z-40 scale-115 -translate-y-2 drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)]'
               : 'relative z-20 hover:scale-105'
@@ -122,9 +130,11 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
             className="relative z-20 rounded-full bg-amber-600 px-4 py-1.5 text-xs font-extrabold text-white shadow-md animate-bounce"
             style={{ animationDuration: '2.4s' }}
           >
-            💬 Harvested fresh at dawn, zero plastic!
+            {leftMascotIdx === 0
+              ? '💬 Harvested fresh at dawn, zero plastic!'
+              : '💬 Speeding fresh harvest straight to your door!'}
           </div>
-          <div className="relative">
+          <div className="relative flex items-end justify-center">
             {mascotSparkle && (
               <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
                 <span className="absolute -top-3 -left-3 text-lg animate-ping">✨</span>
@@ -133,14 +143,27 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
                 <span className="absolute bottom-0 -right-3 text-lg animate-ping">✨</span>
               </div>
             )}
-            <img
-              src="/images/left-2d-mascot.png"
-              alt="JVLSD-FD 2D Fresh Basket Mascot"
-              className="h-48 w-48 object-contain"
-            />
+            {leftMascotIdx === 0 ? (
+              <img
+                src="/images/left-2d-mascot.png"
+                alt="JVLSD-FD 2D Fresh Basket Mascot"
+                className="h-48 w-48 object-contain"
+              />
+            ) : (
+              <img
+                src="/jvlsd-mascot-hero.png"
+                alt="Captain Fresh Boy Mascot"
+                className="h-48 w-48 object-contain"
+              />
+            )}
           </div>
           <div className="rounded-full bg-white px-4 py-1.5 text-xs font-extrabold text-[#064E35] shadow-md">
-            <span className="text-emerald-500 mr-1">●</span> Fresh Basket <span className="font-semibold text-emerald-700">• Daily Harvest Hero</span>
+            <span className="text-emerald-500 mr-1">●</span>{' '}
+            {leftMascotIdx === 0 ? (
+              <>Fresh Basket <span className="font-semibold text-emerald-700">• Daily Harvest Hero</span></>
+            ) : (
+              <>Captain Fresh <span className="font-semibold text-emerald-700">• Doorstep Delivery Hero</span></>
+            )}
           </div>
         </div>
 
@@ -253,8 +276,8 @@ export function LaunchSplashOverlay({ onDismiss }: LaunchSplashOverlayProps) {
         </div>
 
         {/* Right Mascot (different mascot beside hero) */}
-        <div className="block order-3 lg:order-3 shrink-0 scale-90">
-          <MascotLiveStanding />
+        <div className="flex order-3 lg:order-3 w-64 sm:w-72 justify-center shrink-0 scale-90">
+          <MascotLiveStanding excludeCaptain activeIndex={leftMascotIdx} />
         </div>
       </div>
 
