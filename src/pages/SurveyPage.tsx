@@ -1454,7 +1454,7 @@ export function SurveyPage() {
                       onClick={() => setShowReview(true)}
                       className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
                     >
-                      Review Answers
+                      Review Before Submitting
                     </button>
                     <button
                       type="submit"
@@ -1478,9 +1478,14 @@ export function SurveyPage() {
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
               <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between border-b border-ink-100 pb-3">
-                  <h3 className="font-display text-lg font-extrabold text-[#064E35]">
-                    Review Your 12-Section Kitchen Survey
-                  </h3>
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold text-[#064E35]">
+                      Review Your Survey Before Final Submission
+                    </h3>
+                    <p className="text-xs text-ink-500">
+                      Double-check your answers below, or click Edit / Close to make changes.
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setShowReview(false)}
