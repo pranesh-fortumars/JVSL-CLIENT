@@ -24,6 +24,11 @@ export function toUpperAddress(value: string): string {
   return value.replace(/[a-z]+/g, (m) => m.toUpperCase());
 }
 
+// Immediately strips unsupported special characters as the user types and uppercases Latin letters
+export function sanitizeAddressInput(value: string): string {
+  return toUpperAddress(value.replace(/[^\p{L}\p{M}0-9\s/\-,.#]/gu, ''));
+}
+
 // Allows Unicode letters/marks (English + Indian scripts), numbers, spaces, and standard Indian address punctuation (/ - , . #)
 const ALLOWED_ADDR_REGEX = /^[\p{L}\p{M}0-9\s/\-,.#]*$/u;
 

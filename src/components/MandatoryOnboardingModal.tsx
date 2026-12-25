@@ -16,6 +16,7 @@ import { checkDeliveryEligibility, type DeliveryEligibilityResult } from '@/lib/
 import {
   ADDRESS_LABELS,
   ADDRESS_LIMITS,
+  sanitizeAddressInput,
   toUpperAddress,
   validateAddressField,
   type AddressLabel,
@@ -350,7 +351,7 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
                   type="text"
                   maxLength={ADDRESS_LIMITS.flat_or_house.max}
                   value={houseFlat}
-                  onChange={(e) => setHouseFlat(e.target.value)}
+                  onChange={(e) => setHouseFlat(sanitizeAddressInput(e.target.value))}
                   placeholder="e.g. A-302"
                   className="w-full rounded-xl border border-emerald-200 px-3 py-2 text-sm"
                 />
@@ -367,7 +368,7 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
                   type="text"
                   maxLength={ADDRESS_LIMITS.block_or_wing.max}
                   value={blockWing}
-                  onChange={(e) => setBlockWing(e.target.value)}
+                  onChange={(e) => setBlockWing(sanitizeAddressInput(e.target.value))}
                   placeholder="e.g. Tower B"
                   className="w-full rounded-xl border border-emerald-200 px-3 py-2 text-sm"
                 />
@@ -384,7 +385,7 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
                   type="text"
                   maxLength={ADDRESS_LIMITS.floor_no.max}
                   value={floor}
-                  onChange={(e) => setFloor(e.target.value)}
+                  onChange={(e) => setFloor(sanitizeAddressInput(e.target.value))}
                   placeholder="e.g. 3rd Floor"
                   className="w-full rounded-xl border border-emerald-200 px-3 py-2 text-sm"
                 />
@@ -398,7 +399,7 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
                   type="text"
                   maxLength={ADDRESS_LIMITS.society_or_bldg.max}
                   value={societyBldg}
-                  onChange={(e) => setSocietyBldg(e.target.value)}
+                  onChange={(e) => setSocietyBldg(sanitizeAddressInput(e.target.value))}
                   placeholder="e.g. Shantiniketan Residency"
                   className="w-full rounded-xl border border-emerald-200 px-3 py-2 text-sm"
                 />
@@ -416,7 +417,7 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
                 type="text"
                 maxLength={ADDRESS_LIMITS.street_road.max}
                 value={streetRoad}
-                onChange={(e) => setStreetRoad(e.target.value)}
+                onChange={(e) => setStreetRoad(sanitizeAddressInput(e.target.value))}
                 placeholder="e.g. Near Gurukul Road"
                 className="w-full rounded-xl border border-emerald-200 px-3 py-2 text-sm"
               />
