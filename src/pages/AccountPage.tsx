@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { MyWalletLoyaltySaverCard } from '@/components/MyWalletLoyaltySaverCard';
 import {
   CalendarClock,
   Clock,
@@ -371,6 +372,17 @@ export function AccountPage() {
         {/* Tab 1: Financial & Visual Spend Dashboard */}
         {activeTab === 'overview' && (
           <div className="mt-8 space-y-6">
+            <MyWalletLoyaltySaverCard
+              prepaidBalance={realWallet}
+              loyaltyRewardBalance={0}
+              monthlyState={{
+                monthly_saver_unlocked: false,
+                monthly_produce_spend: 0,
+                monthly_savings_earned: 0,
+                monthly_cap: 250,
+                super_saver_unlocked: false,
+              }}
+            />
             {/* Wallet & LSD Discount Counters */}
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="wallet-card-3d rounded-3xl border border-emerald-200 bg-gradient-to-br from-white via-emerald-50/40 to-amber-50/30 p-5">
