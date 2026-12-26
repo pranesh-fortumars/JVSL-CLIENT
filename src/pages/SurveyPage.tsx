@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
+import { sanitizeAddressInput } from '@/lib/addressValidation';
 import {
   CUTTING_STYLES,
   SERVING_PACK_SIZES,
@@ -590,7 +591,7 @@ export function SurveyPage() {
                       type="text"
                       className="input-field uppercase tracking-wide"
                       value={info.address_line}
-                      onChange={(e) => updateInfo('address_line', e.target.value)}
+                      onChange={(e) => updateInfo('address_line', sanitizeAddressInput(e.target.value))}
                       aria-required="true"
                       aria-invalid={!!errors.address_line}
                       placeholder="B-402, SHIVAM RESIDENCY, SATELLITE ROAD"
@@ -603,7 +604,7 @@ export function SurveyPage() {
                         type="text"
                         className="input-field uppercase tracking-wide"
                         value={info.city}
-                        onChange={(e) => updateInfo('city', e.target.value)}
+                        onChange={(e) => updateInfo('city', sanitizeAddressInput(e.target.value))}
                       />
                     </Field>
                     <Field label="State" required>
@@ -611,7 +612,7 @@ export function SurveyPage() {
                         type="text"
                         className="input-field uppercase tracking-wide"
                         value={info.state}
-                        onChange={(e) => updateInfo('state', e.target.value)}
+                        onChange={(e) => updateInfo('state', sanitizeAddressInput(e.target.value))}
                       />
                     </Field>
                     <Field label="Postal PIN Code" required error={errors.postal_code}>
