@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { MyWalletLoyaltySaverCard } from '@/components/MyWalletLoyaltySaverCard';
+import { CustomerValueDashboardCard } from '@/components/CustomerValueDashboardCard';
 import {
   CalendarClock,
   Clock,
@@ -382,6 +383,16 @@ export function AccountPage() {
                 monthly_cap: 250,
                 super_saver_unlocked: false,
               }}
+            />
+            <CustomerValueDashboardCard
+              monthlySavings={0}
+              timeSavedHours={0}
+              plasticAvoidedGrams={0}
+              produceWasteReducedKg={0}
+              vegFruitSpend={0}
+              dairySpend={0}
+              deliverySpend={0}
+              orderCount={0}
             />
             {/* Wallet & LSD Discount Counters */}
             <div className="grid gap-4 sm:grid-cols-3">
