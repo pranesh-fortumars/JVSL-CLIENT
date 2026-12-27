@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
+import { VisualSelectionCard } from '@/components/VisualSelectionCard';
 import { sanitizeAddressInput } from '@/lib/addressValidation';
 import {
   CUTTING_STYLES,
@@ -1005,46 +1006,45 @@ export function SurveyPage() {
                         <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
                           Cutting Styles (Select all that apply)
                         </p>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                           {CUTTING_STYLES.map((cs) => (
-                            <button
+                            <VisualSelectionCard
                               key={cs.id}
-                              type="button"
-                              onClick={() =>
+                              label={cs.label}
+                              description={`${cs.example} · ${cs.description}`}
+                              visual={cs.icon}
+                              selected={cuttingStyles.includes(cs.label)}
+                              onSelect={() =>
                                 setCuttingStyles((prev) =>
                                   prev.includes(cs.label) ? prev.filter((c) => c !== cs.label) : [...prev, cs.label]
                                 )
                               }
-                              className={`rounded-xl border p-2 text-left transition-all ${
-                                cuttingStyles.includes(cs.label)
-                                  ? 'border-emerald-700 bg-emerald-50 ring-1 ring-emerald-600'
-                                  : 'border-ink-200/80 bg-white hover:bg-emerald-50/40'
-                              }`}
-                            >
-                              <p className="text-[11px] font-bold text-[#064E35] flex items-center gap-1">
-                                <span>{cs.icon}</span> {cs.label}
-                              </p>
-                              <p className="text-[9px] text-ink-500 mt-0.5">{cs.example}</p>
-                            </button>
+                            />
                           ))}
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                        <div className="rounded-xl border border-ink-100 bg-stone-50/70 p-2.5">
-                          <label className="block text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mb-1">
-                            Convenient Pack Size
-                          </label>
-                          <select
-                            value={freshCutPackSize}
-                            onChange={(e) => setFreshCutPackSize(e.target.value)}
-                            className="w-full bg-transparent text-xs font-bold text-ink-900 focus:outline-none"
-                          >
-                            {SERVING_PACK_SIZES.map((sz) => (
-                              <option key={sz}>{sz}</option>
-                            ))}
-                          </select>
+                      <div className="pt-2 space-y-2">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                          Single-Person Serving Packs
+                        </p>
+                        <div className="grid grid-cols-3 gap-2">
+                          {[
+                            { value: '250 g', desc: 'Smaller portion preference', icon: '🥗' },
+                            { value: '500 g', desc: 'Larger portion preference', icon: '🧺' },
+                            { value: 'Custom quantity', desc: 'Specify your own', icon: '⚖️' },
+                          ].map((pk) => (
+                            <VisualSelectionCard
+                              key={pk.value}
+                              label={pk.value}
+                              description={pk.desc}
+                              visual={pk.icon}
+                              selected={freshCutPackSize === pk.value}
+                              onSelect={() => setFreshCutPackSize(pk.value)}
+                            />
+                          ))}
                         </div>
+                      </div>
                         <div className="rounded-xl border border-ink-100 bg-stone-50/70 p-2.5">
                           <label className="block text-[10px] font-extrabold uppercase tracking-wider text-ink-500 mb-1">
                             Ready-to-Cook Preference
@@ -1059,7 +1059,6 @@ export function SurveyPage() {
                             ))}
                           </select>
                         </div>
-                      </div>
                       <div className="pt-1 flex justify-end">
                         <button
                           type="button"
