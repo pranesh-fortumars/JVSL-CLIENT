@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { DeliveryInstructionsAndRefundCard } from '@/components/DeliveryInstructionsAndRefundCard';
 import { CheckoutDeliveryPreferenceCard } from '@/components/CheckoutDeliveryPreferenceCard';
 import { navigate, PATHS } from '@/lib/router';
@@ -146,10 +147,20 @@ export function OrderPage() {
           { id: 'dairy-buffalo-milk', name: 'Pure Farm Buffalo Milk (500ml Pouch)', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: '500ml pouch', price: 38, available_today: true, display_order: 29 },
           { id: 'dairy-curd-chaas', name: 'Cultured Curd (Dahi) & Spiced Chaas', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: 'pack', price: 40, available_today: true, display_order: 30 },
           { id: 'dairy-paneer-ghee', name: 'Fresh Malai Paneer & Desi Cow Ghee', category: 'milk', image_url: '/categories/dairy-breakfast.jpg', unit: 'pack', price: 95, available_today: true, display_order: 31 },
+          ...AMUL_DAIRY_CATALOG.map((item, idx) => ({
+            id: item.id,
+            name: item.name,
+            category: 'milk' as const,
+            image_url: item.imageUrl,
+            unit: item.unit,
+            price: item.subcategory === 'Packet Milk' ? 30 : 45,
+            available_today: true,
+            display_order: 32 + idx,
+          })),
         ];
         const existingNames = new Set(data.map((p) => p.name.toLowerCase()));
         const missingDairy = REQUIRED_DAIRY.filter(
-          (d) => !existingNames.has(d.name.toLowerCase()) && !data.some((p) => p.category === 'milk' && p.name.toLowerCase().includes(d.name.split(' ')[2].toLowerCase()))
+          (d) => !existingNames.has(d.name.toLowerCase())
         );
         setProducts([...data, ...missingDairy]);
       } catch (e) {

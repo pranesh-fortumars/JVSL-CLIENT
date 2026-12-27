@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { MyWalletLoyaltySaverCard } from '@/components/MyWalletLoyaltySaverCard';
 import { CustomerValueDashboardCard } from '@/components/CustomerValueDashboardCard';
+import { AccountLifecycleCard } from '@/components/AccountLifecycleCard';
 import {
   CalendarClock,
   Clock,
@@ -393,6 +394,10 @@ export function AccountPage() {
               dairySpend={0}
               deliverySpend={0}
               orderCount={0}
+            />
+            <AccountLifecycleCard
+              prepaidBalance={realWallet}
+              loyaltyRewardBalance={0}
             />
             {/* Wallet & LSD Discount Counters */}
             <div className="grid gap-4 sm:grid-cols-3">
