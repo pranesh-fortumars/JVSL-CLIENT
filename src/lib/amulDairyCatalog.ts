@@ -35,7 +35,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-milk-pouch.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -58,7 +58,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-milk-pouch.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -81,7 +81,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-milk-pouch.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -104,7 +104,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-milk-pouch.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -127,7 +127,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-milk-pouch.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -150,7 +150,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-dahi.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -173,7 +173,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-chaas.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
@@ -196,7 +196,7 @@ export const AMUL_DAIRY_CATALOG: AmulDairyProductSpec[] = [
     soldBy: 'Jagatpati Vigneshwara LSD LLP (JVLSD-FD)',
     countryOfOrigin: 'India',
     storageConditions: 'Keep refrigerated at 4°C or below',
-    imageUrl: '/categories/dairy-breakfast.jpg',
+    imageUrl: '/images/amul-paneer.jpg',
     config: {
       showInCatalogue: true,
       showInSurvey: true,
