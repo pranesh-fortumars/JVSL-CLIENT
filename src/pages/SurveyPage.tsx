@@ -884,7 +884,7 @@ export function SurveyPage() {
                   </div>
 
                   {/* Integrated Morning Slot, Subscription Interest & Monthly Budget */}
-                  <div id="survey-step-8" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-3 items-start gap-4">
+                  <div id="survey-step-8" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-3 grid-flow-dense items-start gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
                       <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                         <Clock className="h-4 w-4 text-emerald-600" />
