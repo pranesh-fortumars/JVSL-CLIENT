@@ -23,6 +23,15 @@ export const DIETARY_LIFESTYLE_VISUALS: Record<string, string> = {
   'Mixed household': '/images/survey/dietary/mixed-household.jpg',
 };
 
+export const RECIPE_CUISINE_VISUALS: Record<string, string> = {
+  Gujarati: '/images/survey/dietary/vegetarian.jpg',
+  Kathiyawadi: '/images/survey/dietary/vegetarian.jpg',
+  Punjabi: '/images/survey/recipe-kits/punjabi.jpg',
+  'North Indian': '/images/survey/recipe-kits/north-indian.jpg',
+  'South Indian': '/images/survey/dietary/vegan.jpg',
+  'Jain cuisine': '/images/survey/dietary/jain.jpg',
+};
+
 export const DELIVERY_METHOD_VISUALS: Record<string, string> = {
   'Silent bag drop – No bell': svgUri(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" fill="none">

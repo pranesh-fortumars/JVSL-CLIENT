@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
 import { VisualSelectionCard } from '@/components/VisualSelectionCard';
-import { DIETARY_LIFESTYLE_VISUALS, HOUSEHOLD_MEMBER_VISUALS } from '@/data/surveyVisualAssets';
+import { DIETARY_LIFESTYLE_VISUALS, HOUSEHOLD_MEMBER_VISUALS, RECIPE_CUISINE_VISUALS } from '@/data/surveyVisualAssets';
 import { sanitizeAddressInput } from '@/lib/addressValidation';
 import {
   CUTTING_STYLES,
@@ -943,14 +943,22 @@ export function SurveyPage() {
                               key={cui.name}
                               type="button"
                               onClick={() => setRecipeInterests((prev) => (active ? prev.filter((x) => x !== cui.name) : [...prev, cui.name]))}
-                              className={`flex flex-col items-center rounded-xl p-2.5 text-center border transition-all ${
+                              className={`flex flex-col items-center rounded-xl p-2 text-center border transition-all overflow-hidden ${
                                 active
                                   ? 'bg-[#064E35] text-white border-[#064E35] shadow-sm'
                                   : 'bg-white text-ink-700 border-ink-200 hover:border-emerald-300'
                               }`}
                             >
-                              <span className="text-xl leading-none">{cui.icon}</span>
-                              <span className="mt-1.5 text-[11px] font-bold leading-tight">{cui.name}</span>
+                              <div className="relative mb-1.5 h-20 w-full overflow-hidden rounded-lg bg-stone-100">
+                                <img
+                                  src={RECIPE_CUISINE_VISUALS[cui.name] || '/images/survey/dietary/vegetarian.jpg'}
+                                  alt={cui.name}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover"
+                                />
+                                <span className="absolute bottom-1 right-1 rounded-full bg-white/90 px-1.5 py-0.5 text-xs shadow-xs">{cui.icon}</span>
+                              </div>
+                              <span className="text-[11px] font-bold leading-tight">{cui.name}</span>
                               <span className={`text-[10px] ${active ? 'text-emerald-200' : 'text-ink-400'}`}>{cui.sub}</span>
                             </button>
                           );
