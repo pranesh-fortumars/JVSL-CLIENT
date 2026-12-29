@@ -29,7 +29,7 @@ export function VisualSelectionCard({
       }`}
     >
       <span
-        className={`absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${
+        className={`absolute right-3.5 top-3.5 z-10 flex h-5 w-5 items-center justify-center rounded-full border shadow-xs transition-colors ${
           selected
             ? 'border-emerald-700 bg-emerald-700 text-white'
             : 'border-ink-300 bg-white/90 text-transparent'
@@ -39,7 +39,7 @@ export function VisualSelectionCard({
       </span>
 
       {imageUrl ? (
-        <div className="mb-2 h-20 w-full overflow-hidden rounded-xl bg-stone-100">
+        <div className="mb-2.5 h-32 sm:h-36 w-full overflow-hidden rounded-xl bg-stone-100">
           <img
             src={imageUrl}
             alt={label}

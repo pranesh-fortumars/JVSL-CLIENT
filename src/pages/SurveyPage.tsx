@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
 import { VisualSelectionCard } from '@/components/VisualSelectionCard';
+import { DIETARY_LIFESTYLE_VISUALS } from '@/data/surveyVisualAssets';
 import { sanitizeAddressInput } from '@/lib/addressValidation';
 import {
   CUTTING_STYLES,
@@ -137,7 +138,7 @@ export function SurveyPage() {
   const [subscriptionPref, setSubscriptionPref] = useState('One-time orders');
   const [monthlyBudget, setMonthlyBudget] = useState<number>(5000);
   const [showReview, setShowReview] = useState(false);
-  const [wizardStep, setWizardStep] = useState<number>(1);
+  const [wizardStep, setWizardStep] = useState<number>(0);
 
   // Auto-save draft to localStorage & prefill from mandatory onboarding
   useEffect(() => {
@@ -175,6 +176,23 @@ export function SurveyPage() {
       if (parsed.advanceReminder) setAdvanceReminder(parsed.advanceReminder);
       if (parsed.dndFrom) setDndFrom(parsed.dndFrom);
       if (parsed.dndTo) setDndTo(parsed.dndTo);
+      if (parsed.cuttingStyles) setCuttingStyles(parsed.cuttingStyles);
+      if (parsed.freshCutPackSize) setFreshCutPackSize(parsed.freshCutPackSize);
+      if (parsed.readyToCookPref) setReadyToCookPref(parsed.readyToCookPref);
+      if (parsed.householdProfile) setHouseholdProfile(parsed.householdProfile);
+      if (parsed.lifestyles) setLifestyles(parsed.lifestyles);
+      if (parsed.specialDiets) setSpecialDiets(parsed.specialDiets);
+      if (parsed.kitchenChallenges) setKitchenChallenges(parsed.kitchenChallenges);
+      if (parsed.recipeInterests) setRecipeInterests(parsed.recipeInterests);
+      if (parsed.packSizePref) setPackSizePref(parsed.packSizePref);
+      if (parsed.servingSizePref) setServingSizePref(parsed.servingSizePref);
+      if (parsed.morningSlotPref) setMorningSlotPref(parsed.morningSlotPref);
+      if (parsed.doorstepDropPref) setDoorstepDropPref(parsed.doorstepDropPref);
+      if (parsed.subscriptionPref) setSubscriptionPref(parsed.subscriptionPref);
+      if (typeof parsed.monthlyBudget === 'number') setMonthlyBudget(parsed.monthlyBudget);
+      if (typeof parsed.wizardStep === 'number' && parsed.wizardStep >= 0 && parsed.wizardStep <= 14) {
+        setWizardStep(parsed.wizardStep);
+      }
     } catch {
       // ignore storage errors
     }
@@ -189,17 +207,32 @@ export function SurveyPage() {
           selections,
           freshCutPrep,
           freshCutItems,
+          cuttingStyles,
+          freshCutPackSize,
+          readyToCookPref,
+          householdProfile,
+          lifestyles,
+          specialDiets,
+          kitchenChallenges,
+          recipeInterests,
+          packSizePref,
+          servingSizePref,
+          morningSlotPref,
+          doorstepDropPref,
+          subscriptionPref,
+          monthlyBudget,
           festivals,
           guestVisits,
           advanceReminder,
           dndFrom,
           dndTo,
+          wizardStep,
         })
       );
     } catch {
       // ignore storage errors
     }
-  }, [info, selections, freshCutPrep, freshCutItems, festivals, guestVisits, advanceReminder, dndFrom, dndTo]);
+  }, [info, selections, freshCutPrep, freshCutItems, cuttingStyles, freshCutPackSize, readyToCookPref, householdProfile, lifestyles, specialDiets, kitchenChallenges, recipeInterests, packSizePref, servingSizePref, morningSlotPref, doorstepDropPref, subscriptionPref, monthlyBudget, festivals, guestVisits, advanceReminder, dndFrom, dndTo, wizardStep]);
 
   const prefillDailyStaples = () => {
     const next: Record<string, { quantity: string; frequency: Freq }> = { ...selections };
@@ -222,10 +255,7 @@ export function SurveyPage() {
     else if (clamped === 5) setSurveyCategoryFilter('milk');
     else setSurveyCategoryFilter('all');
 
-    const el = document.getElementById(`survey-step-${clamped}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.scrollTo({ top: 140, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -394,6 +424,9 @@ export function SurveyPage() {
         fresh_cut_preferences: {
           prep_styles: freshCutPrep,
           common_items: freshCutItems,
+          cutting_styles: cuttingStyles,
+          pack_size: freshCutPackSize,
+          ready_to_cook_preference: readyToCookPref,
         },
         festival_planning: {
           festivals,
@@ -425,21 +458,18 @@ export function SurveyPage() {
               <ClipboardList className="h-3 w-3" /> Household Procurement Survey · JVLSD-FD
             </span>
             <h1 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight">
-              Plan Your Household Needs
+              A Few Simple Steps Towards a Better-Planned Kitchen
             </h1>
             <p className="mt-0.5 text-xs sm:text-sm text-emerald-100/90 max-w-2xl">
-              Share your daily/weekly produce, dairy &amp; delivery preferences for direct farm procurement—helping us plan zero-waste morning harvests, custom cuts, and festival baskets for your neighbourhood.
+              Complete the survey at your own pace. Save your progress and continue whenever convenient.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-emerald-100 shrink-0">
             <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
-              <Leaf className="h-3 w-3 text-gold-300" /> Zero-Plastic
+              <Leaf className="h-3 w-3 text-gold-300" /> Your Privacy Matters
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
-              <Truck className="h-3 w-3 text-gold-300" /> 6–9 AM Drop
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
-              <CalendarClock className="h-3 w-3 text-gold-300" /> ~2 Min
+              <Truck className="h-3 w-3 text-gold-300" /> Mobile OTP Protected
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-400/15 px-2.5 py-1 text-amber-200">
               🎁 10% Loyalty Plan
@@ -506,24 +536,79 @@ export function SurveyPage() {
                   </div>
                 );
               })()}
-              {/* 10-Step Guided Wizard Bar (matching client reference) */}
+              {/* Welcome Screen (Screen 0) */}
+              {wizardStep === 0 && (
+                <div className="mb-6 rounded-3xl border border-emerald-200 bg-white p-6 sm:p-8 shadow-soft space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-4">
+                    <div>
+                      <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
+                        JVLSD-FD · Fresh Daily Direct Delivery
+                      </p>
+                      <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#064E35]">
+                        Plan Your Household Kitchen Needs
+                      </h2>
+                      <p className="mt-1 text-xs font-semibold text-ink-600">
+                        Franchisee of Shakwala.com · Launching January 2027 in Your Neighbourhood
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-bold text-amber-900">
+                      🚀 Launching Jan 2027
+                    </span>
+                  </div>
+
+                  <p className="text-sm text-ink-700 leading-relaxed">
+                    Every morning begins in the kitchen. Help us understand your family&apos;s fresh vegetables, fruits, dairy,
+                    fresh-cut, and delivery preferences so we can plan fresher, zero-waste daily deliveries for your home.
+                  </p>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {[
+                      { icon: '🥬', title: 'Fresh Vegetables', sub: 'Farm-sourced daily' },
+                      { icon: '🍎', title: 'Fresh Fruits', sub: 'Seasonal & ripe' },
+                      { icon: '🥛', title: 'Amul & Dairy', sub: 'Morning essentials' },
+                      { icon: '🥗', title: 'Fresh-Cut & Kits', sub: 'Zero prep worries' },
+                    ].map((card) => (
+                      <div key={card.title} className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-3.5 text-center">
+                        <div className="text-2xl">{card.icon}</div>
+                        <p className="mt-1.5 text-xs font-bold text-[#064E35]">{card.title}</p>
+                        <p className="text-[11px] text-ink-500">{card.sub}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <p className="text-xs text-ink-500">
+                      🔒 100% Private &amp; Secure · OTP Protected · Takes ~3–5 minutes
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => goToWizardStep(1)}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#064E35] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-900 transition-colors"
+                    >
+                      {Object.keys(selections).length > 0 || info.customer_name ? 'Continue Survey →' : 'Start Survey →'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* 14-Step Guided Wizard Bar (matching client reference) */}
+              {wizardStep >= 1 && (
               <div className="mb-6 rounded-2xl border border-emerald-200 bg-white p-4 shadow-soft space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
-                    Step {wizardStep} of 10 <span className="ml-2 text-[10px] font-semibold text-emerald-600">✓ Draft saved</span>
+                    Step {wizardStep} of 14 <span className="ml-2 text-[10px] font-semibold text-emerald-600">✓ Draft saved</span>
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      disabled={wizardStep <= 1}
                       onClick={() => goToWizardStep(wizardStep - 1)}
-                      className="rounded-lg border border-ink-200 px-3 py-1 text-xs font-bold text-ink-700 disabled:opacity-40 hover:bg-ink-50"
+                      className="rounded-lg border border-ink-200 px-3 py-1 text-xs font-bold text-ink-700 hover:bg-ink-50"
                     >
                       ← Back
                     </button>
                     <button
                       type="button"
-                      disabled={wizardStep >= 10}
+                      disabled={wizardStep >= 14}
                       onClick={() => goToWizardStep(wizardStep + 1)}
                       className="rounded-lg bg-[#064E35] px-3 py-1 text-xs font-bold text-white disabled:opacity-40 hover:bg-emerald-900"
                     >
@@ -534,21 +619,25 @@ export function SurveyPage() {
                 <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-100">
                   <div
                     className="h-full rounded-full bg-[#16794B] transition-all duration-300"
-                    style={{ width: `${wizardStep * 10}%` }}
+                    style={{ width: `${Math.round((wizardStep / 14) * 100)}%` }}
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { n: 1, label: '1. Family' },
-                    { n: 2, label: '2. Challenges' },
-                    { n: 3, label: '3. Vegetables' },
-                    { n: 4, label: '4. Fruits' },
-                    { n: 5, label: '5. Dairy' },
-                    { n: 6, label: '6. Fresh-Cut' },
-                    { n: 7, label: '7. Recipes' },
-                    { n: 8, label: '8. Delivery' },
-                    { n: 9, label: '9. Budget' },
-                    { n: 10, label: '10. Submit' },
+                    { n: 2, label: '2. Lifestyle' },
+                    { n: 3, label: '3. Challenges' },
+                    { n: 4, label: '4. Vegetables' },
+                    { n: 5, label: '5. Fruits' },
+                    { n: 6, label: '6. Dairy' },
+                    { n: 7, label: '7. Fresh-Cut' },
+                    { n: 8, label: '8. Recipes' },
+                    { n: 9, label: '9. Pack Size' },
+                    { n: 10, label: '10. Festivals' },
+                    { n: 11, label: '11. Delivery' },
+                    { n: 12, label: '12. Budget' },
+                    { n: 13, label: '13. Notes' },
+                    { n: 14, label: '14. Review' },
                   ].map((st) => (
                     <button
                       key={st.n}
@@ -565,13 +654,36 @@ export function SurveyPage() {
                   ))}
                 </div>
               </div>
+              )}
 
-              {/* Customer information */}
+              {/* Customer information (Steps 1, 2, 3, 7, 8, 9, 10, 11, 12) */}
+              {(wizardStep === 1 || wizardStep === 2 || wizardStep === 3 || wizardStep === 7 || wizardStep === 8 || wizardStep === 9 || wizardStep === 10 || wizardStep === 11 || wizardStep === 12) && (
               <Section
-                step="1"
-                title="Your Information & Family Profile"
-                desc="Structured address & DIGIPIN capture (saved in capital letters as required for business billing and route planning)."
+                step={String(wizardStep)}
+                title={
+                  wizardStep === 1 ? 'Personal Information & Family Profile' :
+                  wizardStep === 2 ? 'Kitchen Lifestyle & Dietary Preferences' :
+                  wizardStep === 3 ? 'Daily Kitchen Challenges' :
+                  wizardStep === 7 ? 'Fresh-Cut & Preparation Preferences' :
+                  wizardStep === 8 ? 'Recipe-Ready Kits' :
+                  wizardStep === 9 ? 'Pack Size & Serving Preferences' :
+                  wizardStep === 10 ? 'Festival & Guest Planning' :
+                  wizardStep === 11 ? 'Delivery Preferences' :
+                  'Subscription & Monthly Budget'
+                }
+                desc={
+                  wizardStep === 1 ? 'Structured address & DIGIPIN capture (saved in capital letters as required for business billing and route planning).' :
+                  wizardStep === 2 ? 'Select your household dietary lifestyle, special diets, and Ayurvedic preferences.' :
+                  wizardStep === 3 ? 'Tell us which daily kitchen challenges your household faces.' :
+                  wizardStep === 7 ? 'Choose how you would like your vegetables and fruits prepared and cut.' :
+                  wizardStep === 8 ? 'Select your preferred cuisines and ready-to-cook recipe packs.' :
+                  wizardStep === 9 ? 'Choose your preferred pack sizes and serving portions.' :
+                  wizardStep === 10 ? 'Plan ahead for upcoming festivals, guests, and advance reminders.' :
+                  wizardStep === 11 ? 'Set your preferred morning delivery slot, doorstep drop method, and do-not-disturb window.' :
+                  'Select your subscription interest and comfortable monthly kitchen budget.'
+                }
               >
+                {wizardStep === 1 && (
                 <div className="sm:col-span-2 grid gap-5 sm:grid-cols-2">
                   <Field label="Full Name (Capital Letters)" required error={errors.customer_name}>
                     <input
@@ -700,27 +812,27 @@ export function SurveyPage() {
                       ))}
                     </div>
                   </div>
+                </div>
+                )}
 
-                  {/* Integrated Kitchen Lifestyle & Food Preferences */}
+                  {/* Integrated Kitchen Lifestyle & Food Preferences (Step 2) */}
+                  {wizardStep === 2 && (
                   <div className="sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
                     <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                       <Utensils className="h-4 w-4 text-emerald-600" />
                       Kitchen Lifestyle &amp; Food Preferences (Optional)
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {['Vegetarian', 'Jain', 'Vegan', 'Eggetarian', 'Non-Vegetarian', 'Mixed household'].map((opt) => {
                         const active = lifestyles.includes(opt);
                         return (
-                          <button
+                          <VisualSelectionCard
                             key={opt}
-                            type="button"
-                            onClick={() => setLifestyles((prev) => (active ? prev.filter((x) => x !== opt) : [...prev, opt]))}
-                            className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition-all ${
-                              active ? 'bg-[#064E35] text-white border-[#064E35]' : 'bg-white text-ink-700 border-ink-200'
-                            }`}
-                          >
-                            {active ? '✓ ' : ''}{opt}
-                          </button>
+                            label={opt}
+                            imageUrl={DIETARY_LIFESTYLE_VISUALS[opt]}
+                            selected={active}
+                            onSelect={() => setLifestyles((prev) => (active ? prev.filter((x) => x !== opt) : [...prev, opt]))}
+                          />
                         );
                       })}
                     </div>
@@ -752,8 +864,10 @@ export function SurveyPage() {
                       />
                     )}
                   </div>
+                  )}
 
                   {/* Integrated Key Kitchen Challenges */}
+                  {wizardStep === 3 && (
                   <div id="survey-step-2" className="scroll-mt-36 sm:col-span-2 rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-3">
                     <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
                       <AlertTriangle className="h-4 w-4 text-amber-600" />
@@ -796,8 +910,10 @@ export function SurveyPage() {
                       />
                     )}
                   </div>
+                  )}
 
                   {/* Integrated Recipe/Cuisine Interests & Pack/Serving Preference */}
+                  {(wizardStep === 8 || wizardStep === 9) && (
                   <div id="survey-step-7" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-2 gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2.5">
                       <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
@@ -882,8 +998,11 @@ export function SurveyPage() {
                       </div>
                     </div>
                   </div>
+                  )}
 
                   {/* Integrated Morning Slot, Subscription Interest & Monthly Budget */}
+                  {(wizardStep === 7 || wizardStep === 10 || wizardStep === 11 || wizardStep === 12) && (
+                  <>
                   <div id="survey-step-8" className="scroll-mt-36 sm:col-span-2 grid sm:grid-cols-3 grid-flow-dense items-start gap-4">
                     <div className="rounded-2xl bg-stone-50/80 p-4 border border-ink-100 space-y-2">
                       <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
@@ -1263,10 +1382,14 @@ export function SurveyPage() {
                       </select>
                     </div>
                   </div>
-                </div>
+                </>
+                )}
               </Section>
+              )}
 
-              {/* Seasonal Produces & Health Guidance Selection */}
+              {/* Seasonal Produces & Health Guidance Selection (Steps 4, 5, 6) */}
+              {(wizardStep === 4 || wizardStep === 5 || wizardStep === 6) && (
+              <>
               <div className="mt-10 rounded-3xl border border-gold-400/30 bg-gradient-to-r from-emerald-950 via-[#0e3321] to-[#071f14] p-5 text-white shadow-soft">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
@@ -1336,9 +1459,11 @@ export function SurveyPage() {
                   ✨ Pre-fill Daily Staples
                 </button>
               </div>
+              </>
+              )}
 
               {/* Vegetables */}
-              {(surveyCategoryFilter === 'all' || surveyCategoryFilter === 'vegetable') && (
+              {wizardStep === 4 && (
                 <ProductSection
                   step="2"
                   icon={Leaf}
@@ -1354,7 +1479,7 @@ export function SurveyPage() {
               )}
 
               {/* Fruits */}
-              {(surveyCategoryFilter === 'all' || surveyCategoryFilter === 'fruit') && (
+              {wizardStep === 5 && (
                 <ProductSection
                   step="3"
                   icon={Apple}
@@ -1370,7 +1495,7 @@ export function SurveyPage() {
               )}
 
               {/* Milk */}
-              {(surveyCategoryFilter === 'all' || surveyCategoryFilter === 'milk') && (
+              {wizardStep === 6 && (
                 <ProductSection
                   step="4"
                   icon={Milk}
@@ -1385,10 +1510,11 @@ export function SurveyPage() {
                 />
               )}
 
-              {/* Notes + submit */}
+              {/* Notes + Additional Requirements (Step 13) */}
+              {wizardStep === 13 && (
               <Section
-                step="5"
-                title="Anything else?"
+                step="13"
+                title="Additional Requirements"
                 desc="Optional notes about preferences, packaging, or delivery instructions."
               >
                 <Field label="Notes" className="sm:col-span-2">
@@ -1438,6 +1564,48 @@ export function SurveyPage() {
                   </div>
                 </Field>
               </Section>
+              )}
+
+              {/* Step 14 — Review & Submit */}
+              {wizardStep === 14 && (
+                <Section
+                  step="14"
+                  title="Review & Submit"
+                  desc="Review your responses across all sections. Click Edit on any section to update before submitting."
+                >
+                  <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
+                    {[
+                      { step: 1, title: '1. Personal Info & Family', value: `${info.customer_name || 'Not entered'} · ${info.family_members} members · ${info.postal_code || 'No PIN'}` },
+                      { step: 2, title: '2. Kitchen Lifestyle', value: `${lifestyles.length ? lifestyles.join(', ') : 'Vegetarian'}` },
+                      { step: 3, title: '3. Kitchen Challenges', value: `${kitchenChallenges.length} selected` },
+                      { step: 4, title: '4. Vegetables', value: `${grouped.vegetable.filter((p) => Boolean(selections[p.id]?.quantity)).length} selected` },
+                      { step: 5, title: '5. Fruits', value: `${grouped.fruit.filter((p) => Boolean(selections[p.id]?.quantity)).length} selected` },
+                      { step: 6, title: '6. Dairy & Essentials', value: `${grouped.milk.filter((p) => Boolean(selections[p.id]?.quantity)).length} selected` },
+                      { step: 7, title: '7. Fresh-Cut & Prep', value: `${freshCutPrep.join(', ') || 'Whole Only'}` },
+                      { step: 8, title: '8. Recipe-Ready Kits', value: `${recipeInterests.length ? recipeInterests.join(', ') : 'None selected'}` },
+                      { step: 9, title: '9. Pack Size & Serving', value: `${packSizePref} · ${servingSizePref} serving` },
+                      { step: 10, title: '10. Festival & Guest Planning', value: `${allFestivals ? 'All Festivals' : `${festivals.length} festivals`} · ${guestVisits} guests/mo` },
+                      { step: 11, title: '11. Delivery Preferences', value: `${morningSlotPref} · ${doorstepDropPref}` },
+                      { step: 12, title: '12. Subscription & Budget', value: `${subscriptionPref} · ₹${monthlyBudget.toLocaleString('en-IN')}/mo` },
+                      { step: 13, title: '13. Additional Requirements', value: info.notes ? info.notes : 'None' },
+                    ].map((row) => (
+                      <div key={row.step} className="flex items-start justify-between gap-2 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-3.5">
+                        <div className="min-w-0">
+                          <p className="text-xs font-extrabold text-[#064E35]">{row.title}</p>
+                          <p className="mt-0.5 text-xs text-ink-600 truncate">{row.value}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => goToWizardStep(row.step)}
+                          className="shrink-0 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#064E35] hover:bg-emerald-50"
+                        >
+                          Edit
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </Section>
+              )}
 
               {errors.selections && (
                 <p className="mb-4 rounded-2xl bg-red-50 p-4 text-sm text-red-700" role="alert">
@@ -1462,11 +1630,29 @@ export function SurveyPage() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setShowReview(true)}
-                      className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
+                      disabled={wizardStep <= 1}
+                      onClick={() => goToWizardStep(wizardStep - 1)}
+                      className="rounded-lg border border-ink-200 px-3 py-1 text-xs font-bold text-ink-700 disabled:opacity-40 hover:bg-ink-50"
                     >
-                      Review Before Submitting
+                      ← Back
                     </button>
+                    {wizardStep < 14 ? (
+                      <button
+                        type="button"
+                        onClick={() => goToWizardStep(wizardStep + 1)}
+                        className="rounded-lg bg-[#064E35] px-3.5 py-1 text-xs font-bold text-white hover:bg-emerald-900"
+                      >
+                        Next Step →
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setShowReview(true)}
+                        className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-bold text-[#064E35] hover:bg-emerald-100 transition-colors"
+                      >
+                        Review Before Submitting
+                      </button>
+                    )}
                     <button
                       type="submit"
                       className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#064E35] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-900 disabled:opacity-60 transition-colors"
