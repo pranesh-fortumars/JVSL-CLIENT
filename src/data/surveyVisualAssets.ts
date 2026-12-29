@@ -7,6 +7,13 @@
 const svgUri = (svg: string) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}`;
 
+export const HOUSEHOLD_MEMBER_VISUALS: Record<string, string> = {
+  adults: '/images/survey/household/adults.jpg',
+  children: '/images/survey/household/children.jpg',
+  teens: '/images/survey/household/teens.jpg',
+  elders: '/images/survey/household/elders.jpg',
+};
+
 export const DIETARY_LIFESTYLE_VISUALS: Record<string, string> = {
   Vegetarian: '/images/survey/dietary/vegetarian.jpg',
   Jain: '/images/survey/dietary/jain.jpg',

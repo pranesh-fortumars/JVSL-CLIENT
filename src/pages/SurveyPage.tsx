@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
 import { VisualSelectionCard } from '@/components/VisualSelectionCard';
-import { DIETARY_LIFESTYLE_VISUALS } from '@/data/surveyVisualAssets';
+import { DIETARY_LIFESTYLE_VISUALS, HOUSEHOLD_MEMBER_VISUALS } from '@/data/surveyVisualAssets';
 import { sanitizeAddressInput } from '@/lib/addressValidation';
 import {
   CUTTING_STYLES,
@@ -787,8 +787,16 @@ export function SurveyPage() {
                         ] as const
                       ).map((grp) => (
                         <div key={grp.key} className="rounded-xl bg-white p-3 border border-ink-100 text-center shadow-xs">
-                          <div className={`mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-full ${grp.color}`}>
-                            <grp.Icon className="h-4 w-4" />
+                          <div className="relative mb-2.5 h-36 w-full overflow-hidden rounded-lg bg-stone-100">
+                            <img
+                              src={HOUSEHOLD_MEMBER_VISUALS[grp.key]}
+                              alt={grp.label}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-[center_30%]"
+                            />
+                            <div className={`absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full shadow-xs ${grp.color}`}>
+                              <grp.Icon className="h-3.5 w-3.5" />
+                            </div>
                           </div>
                           <p className="text-[11px] font-bold text-ink-700">{grp.label}</p>
                           <div className="mt-2 flex items-center justify-center gap-2">
