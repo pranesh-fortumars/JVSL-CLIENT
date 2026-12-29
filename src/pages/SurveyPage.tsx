@@ -1436,22 +1436,24 @@ export function SurveyPage() {
                 </div>
               </div>
 
-              {/* Category Filter Pills (matching Order Page) */}
+              {/* Category Filter Pills (synced with Steps 4, 5, 6) */}
               <div className="mt-8 mb-2 flex flex-wrap items-center gap-2">
                 {(
                   [
-                    { id: 'all', label: 'All Items' },
-                    { id: 'vegetable', label: 'Vegetables' },
-                    { id: 'fruit', label: 'Fruits' },
-                    { id: 'milk', label: 'Milk & Dairy' },
+                    { id: 'vegetable', label: 'Vegetables', step: 4 },
+                    { id: 'fruit', label: 'Fruits', step: 5 },
+                    { id: 'milk', label: 'Milk & Dairy', step: 6 },
                   ] as const
                 ).map((cat) => (
                   <button
                     key={cat.id}
                     type="button"
-                    onClick={() => setSurveyCategoryFilter(cat.id)}
+                    onClick={() => {
+                      setSurveyCategoryFilter(cat.id);
+                      goToWizardStep(cat.step);
+                    }}
                     className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all border ${
-                      surveyCategoryFilter === cat.id
+                      wizardStep === cat.step
                         ? 'bg-emerald-950 text-white border-emerald-950 shadow-sm'
                         : 'bg-white text-ink-700 border-ink-200 hover:bg-emerald-50 hover:border-emerald-300'
                     }`}
