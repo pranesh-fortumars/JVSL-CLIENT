@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { getSavedOnboardingRecord } from '@/components/MandatoryOnboardingModal';
 import { VisualSelectionCard } from '@/components/VisualSelectionCard';
-import { DIETARY_LIFESTYLE_VISUALS, HOUSEHOLD_MEMBER_VISUALS, RECIPE_CUISINE_VISUALS } from '@/data/surveyVisualAssets';
+import { DIETARY_LIFESTYLE_VISUALS, HOUSEHOLD_MEMBER_VISUALS, PACK_SIZE_VISUALS, RECIPE_CUISINE_VISUALS, SERVING_SIZE_VISUALS } from '@/data/surveyVisualAssets';
 import { sanitizeAddressInput } from '@/lib/addressValidation';
 import {
   CUTTING_STYLES,
@@ -986,6 +986,7 @@ export function SurveyPage() {
                               packSizePref === pk.id ? 'bg-[#064E35] text-white border-[#064E35] shadow-xs' : 'bg-white text-ink-700 border-ink-200'
                             }`}
                           >
+                            <img src={PACK_SIZE_VISUALS[pk.id]} alt={pk.id} className="mx-auto mb-1 h-9 w-12 rounded-md object-contain" />
                             <div className="text-xs font-bold">{pk.id}</div>
                             <div className={`text-[10px] ${packSizePref === pk.id ? 'text-emerald-200' : 'text-ink-400'}`}>{pk.sub}</div>
                           </button>
@@ -1007,6 +1008,7 @@ export function SurveyPage() {
                               servingSizePref === sv.id ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs' : 'bg-white text-ink-700 border-ink-200'
                             }`}
                           >
+                            <img src={SERVING_SIZE_VISUALS[sv.id]} alt={sv.id} className="mx-auto mb-1 h-9 w-12 rounded-md object-contain" />
                             <div className="text-xs font-bold">{sv.id}</div>
                             <div className={`text-[10px] ${servingSizePref === sv.id ? 'text-emerald-100' : 'text-ink-400'}`}>{sv.sub}</div>
                           </button>
