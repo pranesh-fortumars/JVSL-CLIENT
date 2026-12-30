@@ -180,6 +180,11 @@ export function Navbar() {
               aria-current={accountActive ? 'page' : undefined}
             >
               <UserRound className="h-4 w-4" /> {accountLabel}
+              {!user && (
+                <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                  Guest
+                </span>
+              )}
             </button>
           </li>
           <li className="flex items-center gap-2 ml-2">

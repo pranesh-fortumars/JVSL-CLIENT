@@ -553,6 +553,24 @@ export function MandatoryOnboardingModal({ onComplete, onDismiss }: MandatoryOnb
             </div>
           </div>
         )}
+        {onDismiss && (
+          <div className="mt-4 border-t border-emerald-100 pt-3 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                try {
+                  sessionStorage.setItem('jvlsd_guest_mode', '1');
+                } catch {
+                  // ignore storage errors
+                }
+                onDismiss();
+              }}
+              className="text-xs font-bold text-emerald-700 underline hover:text-emerald-950"
+            >
+              Continue as Guest (Browse Catalogue) →
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
