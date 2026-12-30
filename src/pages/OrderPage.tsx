@@ -114,6 +114,8 @@ export function OrderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'vegetable' | 'fruit' | 'milk'>('all');
   const [seasonFilter, setSeasonFilter] = useState<'all' | 'all_year' | 'winter' | 'monsoon' | 'summer'>('all');
+  const [priceMin, setPriceMin] = useState<number>(0);
+  const [priceMax, setPriceMax] = useState<number>(1000);
   const [healthTipProduce, setHealthTipProduce] = useState<any | null>(null);
 
   // Cut Vegetables & Recipe Prep Customization State (Master Directive Section 12)
@@ -208,9 +210,12 @@ export function OrderPage() {
         matchSeason = seasonalMatch ? seasonalMatch.season === seasonFilter : seasonFilter === 'all_year';
       }
 
-      return matchCat && matchSearch && matchSeason;
+      const itemPrice = Number(p.price ?? 0);
+      const matchPrice = itemPrice >= priceMin && itemPrice <= priceMax;
+
+      return matchCat && matchSearch && matchSeason && matchPrice;
     });
-  }, [products, categoryFilter, searchQuery, seasonFilter]);
+  }, [products, categoryFilter, searchQuery, seasonFilter, priceMin, priceMax]);
 
   const grouped = useMemo(
     () => ({
@@ -646,6 +651,81 @@ export function OrderPage() {
                           </ul>
                         </div>
 
+                        {/* Price Range Filter */}
+                        <div className="border-t border-[#064E35]/10 pt-4 space-y-3">
+                          <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                            Price Range
+                          </h4>
+                          <div className="flex items-center justify-between rounded-xl bg-stone-50 px-3 py-2 text-xs font-bold text-[#064E35]">
+                            <span>₹{priceMin}</span>
+                            <span className="text-[11px] font-medium text-ink-400">to</span>
+                            <span>₹{priceMax}</span>
+                          </div>
+                          <div className="space-y-2">
+                            <div>
+                              <div className="flex justify-between text-[11px] text-ink-600 mb-0.5">
+                                <span className="font-semibold">Min: ₹{priceMin}</span>
+                                <span className="text-ink-400">₹0 - ₹1000</span>
+                              </div>
+                              <input
+                                type="range"
+                                min={0}
+                                max={1000}
+                                step={10}
+                                value={priceMin}
+                                onChange={(e) => setPriceMin(Math.min(Number(e.target.value), priceMax))}
+                                className="w-full accent-emerald-600"
+                              />
+                            </div>
+                            <div>
+                              <div className="flex justify-between text-[11px] text-ink-600 mb-0.5">
+                                <span className="font-semibold">Max: ₹{priceMax}</span>
+                                <span className="text-ink-400">₹0 - ₹1000</span>
+                              </div>
+                              <input
+                                type="range"
+                                min={0}
+                                max={1000}
+                                step={10}
+                                value={priceMax}
+                                onChange={(e) => setPriceMax(Math.max(Number(e.target.value), priceMin))}
+                                className="w-full accent-emerald-600"
+                              />
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {[
+                              { label: 'All Prices', min: 0, max: 1000 },
+                              { label: 'Under ₹100', min: 0, max: 100 },
+                              { label: '₹100-300', min: 100, max: 300 },
+                              { label: 'Over ₹300', min: 300, max: 1000 },
+                            ].map((preset) => {
+                              const active = priceMin === preset.min && priceMax === preset.max;
+                              return (
+                                <button
+                                  key={preset.label}
+                                  type="button"
+                                  onClick={() => {
+                                    setPriceMin(preset.min);
+                                    setPriceMax(preset.max);
+                                  }}
+                                  className={`rounded-lg px-2 py-1.5 text-[11px] font-bold border transition-all ${
+                                    active
+                                      ? 'bg-emerald-600 text-white border-emerald-600'
+                                      : 'bg-white text-ink-700 border-ink-200 hover:border-emerald-300'
+                                  }`}
+                                >
+                                  {preset.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          <div className="rounded-xl bg-stone-50 py-2 text-center border border-ink-100">
+                            <p className="text-base font-extrabold text-[#064E35]">{filteredProducts.length}</p>
+                            <p className="text-[11px] text-ink-500">Products Found</p>
+                          </div>
+                        </div>
+
                         <div className="border-t border-[#064E35]/10 pt-4">
                           <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#064E35] mb-2">
                             Quick Actions
@@ -656,6 +736,8 @@ export function OrderPage() {
                               setCategoryFilter('all');
                               setSearchQuery('');
                               setSeasonFilter('all');
+                              setPriceMin(0);
+                              setPriceMax(1000);
                             }}
                             className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-bold text-ink-700 hover:bg-stone-50 transition-colors"
                           >
