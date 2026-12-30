@@ -116,6 +116,8 @@ export function OrderPage() {
   const [seasonFilter, setSeasonFilter] = useState<'all' | 'all_year' | 'winter' | 'monsoon' | 'summer'>('all');
   const [priceMin, setPriceMin] = useState<number>(0);
   const [priceMax, setPriceMax] = useState<number>(1000);
+  const [formFilter, setFormFilter] = useState<'all' | 'whole' | 'cut' | 'recipe_ready'>('all');
+  const [sortBy, setSortBy] = useState<'default' | 'price_asc' | 'price_desc' | 'name_asc'>('default');
   const [healthTipProduce, setHealthTipProduce] = useState<any | null>(null);
 
   // Cut Vegetables & Recipe Prep Customization State (Master Directive Section 12)
@@ -212,10 +214,21 @@ export function OrderPage() {
 
       const itemPrice = Number(p.price ?? 0);
       const matchPrice = itemPrice >= priceMin && itemPrice <= priceMax;
+      const pForm = p.product_form || 'whole';
+      const matchForm =
+        formFilter === 'all' ||
+        (formFilter === 'whole' && pForm === 'whole') ||
+        (formFilter === 'cut' && (pForm === 'cut' || pForm === 'washed' || pForm === 'cleaned' || pForm === 'prepared')) ||
+        (formFilter === 'recipe_ready' && pForm === 'recipe_ready');
 
-      return matchCat && matchSearch && matchSeason && matchPrice;
+      return matchCat && matchSearch && matchSeason && matchPrice && matchForm;
+    }).sort((a, b) => {
+      if (sortBy === 'price_asc') return Number(a.price ?? 0) - Number(b.price ?? 0);
+      if (sortBy === 'price_desc') return Number(b.price ?? 0) - Number(a.price ?? 0);
+      if (sortBy === 'name_asc') return a.name.localeCompare(b.name);
+      return (a.display_order ?? 0) - (b.display_order ?? 0);
     });
-  }, [products, categoryFilter, searchQuery, seasonFilter, priceMin, priceMax]);
+  }, [products, categoryFilter, searchQuery, seasonFilter, priceMin, priceMax, formFilter, sortBy]);
 
   const grouped = useMemo(
     () => ({
@@ -726,6 +739,49 @@ export function OrderPage() {
                           </div>
                         </div>
 
+                        {/* Product Form & Sort Controls */}
+                        <div className="border-t border-[#064E35]/10 pt-4 space-y-3">
+                          <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#064E35]">
+                            Product Form
+                          </h4>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {[
+                              { id: 'all', label: 'All Forms' },
+                              { id: 'whole', label: 'Whole' },
+                              { id: 'cut', label: 'Cut & Cleaned' },
+                              { id: 'recipe_ready', label: 'Recipe-Ready' },
+                            ].map((fm) => (
+                              <button
+                                key={fm.id}
+                                type="button"
+                                onClick={() => setFormFilter(fm.id as typeof formFilter)}
+                                className={`rounded-lg px-2 py-1.5 text-[11px] font-bold border transition-all ${
+                                  formFilter === fm.id
+                                    ? 'bg-[#064E35] text-white border-[#064E35]'
+                                    : 'bg-white text-ink-700 border-ink-200 hover:border-emerald-300'
+                                }`}
+                              >
+                                {fm.label}
+                              </button>
+                            ))}
+                          </div>
+                          <div>
+                            <label className="block font-display text-[11px] font-extrabold uppercase tracking-wider text-[#064E35] mb-1">
+                              Sort By
+                            </label>
+                            <select
+                              value={sortBy}
+                              onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                              className="w-full rounded-xl border border-ink-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-ink-800"
+                            >
+                              <option value="default">Recommended Order</option>
+                              <option value="price_asc">Price: Low → High</option>
+                              <option value="price_desc">Price: High → Low</option>
+                              <option value="name_asc">Name: A–Z</option>
+                            </select>
+                          </div>
+                        </div>
+
                         <div className="border-t border-[#064E35]/10 pt-4">
                           <h4 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#064E35] mb-2">
                             Quick Actions
@@ -738,6 +794,8 @@ export function OrderPage() {
                               setSeasonFilter('all');
                               setPriceMin(0);
                               setPriceMax(1000);
+                              setFormFilter('all');
+                              setSortBy('default');
                             }}
                             className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-bold text-ink-700 hover:bg-stone-50 transition-colors"
                           >
