@@ -379,6 +379,25 @@ export type Product = {
   available_today: boolean;
   display_order: number;
   min_order_qty?: number; // Minimum order quantity required for delivery (e.g., 3kg leafy veg, 25kg tomato, 5kg fruits)
+  // Extended Catalogue Fields (backward-compatible optional)
+  sku?: string;
+  gujarati_name?: string;
+  hindi_name?: string;
+  subcategory?: string;
+  product_form?: 'whole' | 'washed' | 'cleaned' | 'cut' | 'prepared' | 'recipe_ready';
+  variety?: string;
+  brand?: string;
+  short_description?: string;
+  detailed_description?: string;
+  gallery_images?: string[];
+  season?: string;
+  available_months?: string;
+  origin?: { country?: string; state?: string; region?: string; supplier?: string };
+  nutrition?: { summary?: string; vitamins?: string; minerals?: string; benefits?: string; advisory?: string; advisory_verified?: boolean };
+  usage_instructions?: string;
+  storage_care?: string;
+  freshness_guidance?: string;
+  survey_only?: boolean;
 };
 
 export type Enquiry = {
