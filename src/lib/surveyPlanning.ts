@@ -7,13 +7,13 @@ export interface CuttingStyleOption {
 }
 
 export const CUTTING_STYLES: CuttingStyleOption[] = [
-  { id: 'diced', label: 'Diced / Cube Cut', description: 'Small, evenly cut cubes for curries & salads', example: 'Potato / Paneer', icon: '🧊' },
-  { id: 'large', label: 'Large Cuts', description: 'Larger vegetable or fruit pieces', example: 'Bottle Gourd / Pumpkin', icon: '🎃' },
-  { id: 'julienne', label: 'Julienne Cut', description: 'Thin, long strips for stir-fry & noodles', example: 'Carrot / Capsicum', icon: '🥕' },
-  { id: 'sandwich', label: 'Sandwich Cut', description: 'Thin slices for sandwiches & wraps', example: 'Cucumber / Tomato', icon: '🥪' },
-  { id: 'minced', label: 'Minced', description: 'Finely chopped or minced ingredients', example: 'Garlic / Ginger / Chilli', icon: '🧄' },
-  { id: 'thin_slices', label: 'Thin Slices', description: 'Thin circular or lengthwise slices', example: 'Onion / Radish', icon: '🧅' },
-  { id: 'custom', label: "Customer's Preferred Cut", description: 'Specify your own preparation style', example: 'Custom', icon: '✨' },
+  { id: 'diced', label: 'Diced / Cube Cut', description: '5–15 mm (¼–½ in) cubes — Dry sabzi, dal, sambar & salads', example: 'Potato / Paneer', icon: '🧊' },
+  { id: 'large', label: 'Large Cuts', description: '19–20 mm (¾ in) cubes — Wet curries, kadhai & slow-simmered gravies', example: 'Bottle Gourd / Pumpkin', icon: '🎃' },
+  { id: 'julienne', label: 'Julienne Cut', description: '3×3×50–65 mm matchsticks — Dry stir-fry, garnishes & wraps', example: 'Carrot / Capsicum', icon: '🥕' },
+  { id: 'sandwich', label: 'Sandwich Cut', description: '2–5 mm uniform slices — Sandwiches, wraps & fresh platters', example: 'Cucumber / Tomato', icon: '🥪' },
+  { id: 'minced', label: 'Minced', description: '1.5–3 mm (⅛ in) fine mince — Tadka aromatics & bhaji bases', example: 'Garlic / Ginger / Chilli', icon: '🧄' },
+  { id: 'thin_slices', label: 'Thin Slices', description: '2–6 mm rounds/coins — Lauki/bhindi tawa fry & koshimbir', example: 'Onion / Radish', icon: '🧅' },
+  { id: 'custom', label: "Customer's Preferred Cut", description: 'Specify your own preparation style or cut size', example: 'Custom', icon: '✨' },
 ];
 
 export const SERVING_PACK_SIZES = ['250 g', '500 g', 'Custom quantity'] as const;
