@@ -81,23 +81,23 @@ export function CheckoutDeliveryPreferenceCard({ onConfirmChange }: CheckoutDeli
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
         <div>
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-700">
-            YOUR DELIVERY PREFERENCE
+            DELIVERY PREFERENCE
           </span>
-          <h3 className="font-display text-lg font-extrabold text-[#064E35]">
-            Confirmed from Your Survey &amp; Profile
+          <h3 className="font-display text-base font-extrabold text-[#064E35]">
+            Saved Delivery Settings
           </h3>
         </div>
         <button
           type="button"
           onClick={() => setEditing((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1.5 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 transition-colors"
+          className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition-colors"
         >
-          <Edit3 className="h-3.5 w-3.5" /> {editing ? 'Cancel Edit' : 'Change / Edit Delivery Preference'}
+          <Edit3 className="h-3.5 w-3.5" /> {editing ? 'Cancel' : 'Edit'}
         </button>
       </div>
 
       {!editing ? (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 gap-2.5 text-xs">
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-1">
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">DELIVERY METHOD</p>
             <p className="font-extrabold text-sm text-[#064E35] flex items-center gap-1.5">
