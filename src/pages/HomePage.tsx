@@ -158,7 +158,7 @@ export function HomePage() {
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-6">
               {[
-                { k: '20%', v: 'Introductory offer' },
+                { k: '10%', v: 'Introductory offer' },
                 { k: '3 km', v: 'Same-day delivery' },
                 { k: '1 day', v: 'Pre-order planning' },
               ].map((s) => (

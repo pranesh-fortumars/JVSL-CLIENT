@@ -685,6 +685,28 @@ export function SurveyPage() {
               >
                 {wizardStep === 1 && (
                 <div className="sm:col-span-2 grid gap-5 sm:grid-cols-2">
+                  {info.customer_name && info.mobile && info.address_line && info.postal_code && (
+                    <div className="sm:col-span-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
+                      <div className="space-y-0.5 text-xs">
+                        <p className="font-extrabold uppercase tracking-wider text-[#064E35]">
+                          ✓ Verified Profile &amp; Address Prefilled
+                        </p>
+                        <p className="font-bold text-ink-900">
+                          {info.customer_name} · +91 {info.mobile}
+                        </p>
+                        <p className="text-ink-600">
+                          {info.address_line}, {info.city} — {info.postal_code}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => goToWizardStep(2)}
+                        className="rounded-xl bg-[#064E35] px-4 py-2 text-xs font-bold text-white hover:bg-emerald-900"
+                      >
+                        Confirm &amp; Continue →
+                      </button>
+                    </div>
+                  )}
                   <Field label="Full Name (Capital Letters)" required error={errors.customer_name}>
                     <input
                       className="input-field font-medium uppercase tracking-wide"

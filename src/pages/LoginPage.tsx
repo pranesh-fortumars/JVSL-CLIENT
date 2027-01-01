@@ -712,7 +712,7 @@ export function LoginPage() {
           <div className="relative mb-2 z-20 animate-bounce">
             <div className="rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-950 text-white px-4 py-2 text-xs font-black shadow-xl border-2 border-gold-400 flex items-center gap-1.5 text-center">
               <span>💬</span>
-              <span>"Scan to Save 20% on App!"</span>
+              <span>"Scan to Save 10% on App!"</span>
             </div>
             <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-emerald-800 mx-auto" />
           </div>

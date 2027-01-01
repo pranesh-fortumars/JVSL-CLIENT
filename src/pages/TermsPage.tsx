@@ -97,7 +97,7 @@ export function TermsPage() {
                   </ul>
                 </li>
                 <li><strong>Order Cancellation &amp; Non-Refundable Delivery Charge:</strong> In the event of standard order cancellation, promotional discount credits are accounted for and deducted from produce refunds. Any delivery charge collected is strictly retained and non-refundable.</li>
-                <li><strong>20% Monthly Volume Privilege Discount:</strong> Requires a qualifying first purchase of ₹500 and above each month. Subsequent smaller orders (₹100+) unlock the 20% discount (up to 3 orders monthly, with maximum wallet discount of ₹50 per order).</li>
+                <li><strong>10% Monthly Volume Privilege Discount:</strong> Requires a qualifying first purchase of ₹500 and above in eligible produce each month (10% instant discount). Subsequent qualifying orders (₹250+) earn 10% cashback up to the ₹100 monthly cap.</li>
                 <li><strong>Standing Subscriptions (+2% Off):</strong> Scheduled daily/weekly recurring deliveries carry an additional 2% privilege discount with automated OTP delivery verification.</li>
               </ul>
             </section>

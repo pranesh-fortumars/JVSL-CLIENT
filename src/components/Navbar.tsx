@@ -10,7 +10,7 @@ const NAV: { label: string; route: Route['name']; path: string; highlight?: bool
   { label: 'About JVLSD', route: 'about', path: PATHS.about },
   { label: 'Shakhwala', route: 'shakhwala', path: PATHS.shakhwala },
   { label: 'Fresh Daily', route: 'fresh-daily', path: PATHS.freshDaily },
-  { label: 'Scan & Save 20%', route: 'scan', path: PATHS.scan, highlight: true },
+  { label: 'Scan & Save 10%', route: 'scan', path: PATHS.scan, highlight: true },
   { label: 'Bites (Coming Soon)', route: 'bites', path: PATHS.bites },
   { label: 'Survey', route: 'survey', path: PATHS.survey },
   { label: 'Order Now', route: 'order', path: PATHS.order },
