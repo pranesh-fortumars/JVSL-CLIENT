@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ShoppingBudgetPlanner } from '@/components/shopping-planner/ShoppingBudgetPlanner';
 import { AMUL_DAIRY_CATALOG } from '@/lib/amulDairyCatalog';
 import { DeliveryInstructionsAndRefundCard } from '@/components/DeliveryInstructionsAndRefundCard';
 import { CheckoutDeliveryPreferenceCard } from '@/components/CheckoutDeliveryPreferenceCard';
@@ -118,6 +119,7 @@ export function OrderPage() {
   const [priceMax, setPriceMax] = useState<number>(1000);
   const [formFilter, setFormFilter] = useState<'all' | 'whole' | 'cut' | 'recipe_ready'>('all');
   const [sortBy, setSortBy] = useState<'default' | 'price_asc' | 'price_desc' | 'name_asc'>('default');
+  const [shoppingBudget, setShoppingBudget] = useState<number | null>(null);
   const [healthTipProduce, setHealthTipProduce] = useState<any | null>(null);
 
   // Cut Vegetables & Recipe Prep Customization State (Master Directive Section 12)
@@ -264,6 +266,9 @@ export function OrderPage() {
   const itemCount = cartItems.length;
   const totalQty = cartItems.reduce((s, i) => s + i.quantity, 0);
   const subtotal = cartItems.reduce((s, i) => s + (i.price || 0) * i.quantity, 0);
+  const eligibleProduceSubtotal = cartItems
+    .filter((i) => i.category === 'vegetable' || i.category === 'fruit')
+    .reduce((s, i) => s + (i.price || 0) * i.quantity, 0);
 
   // Minimum Order Delivery Quantity Violations Check
   const minQtyViolations = useMemo(() => {
@@ -829,6 +834,12 @@ export function OrderPage() {
 
                       {/* Right Product Grid */}
                       <div className="lg:col-span-9 space-y-6">
+                        <ShoppingBudgetPlanner
+                          budget={shoppingBudget}
+                          onBudgetChange={setShoppingBudget}
+                          cartSubtotal={subtotal}
+                          eligibleProduceSubtotal={eligibleProduceSubtotal}
+                        />
                         {/* Today's Fresh Deals Strip (Greenli Basket inspired) */}
                         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-emerald-50 px-4 py-3 text-xs shadow-2xs">
                           <div className="flex flex-wrap items-center gap-2">
