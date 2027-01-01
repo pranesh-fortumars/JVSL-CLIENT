@@ -267,7 +267,10 @@ export function OrderPage() {
   const totalQty = cartItems.reduce((s, i) => s + i.quantity, 0);
   const subtotal = cartItems.reduce((s, i) => s + (i.price || 0) * i.quantity, 0);
   const eligibleProduceSubtotal = cartItems
-    .filter((i) => i.category === 'vegetable' || i.category === 'fruit')
+    .filter((i) => {
+      const cat = products.find((p) => p.id === i.id)?.category;
+      return cat === 'vegetable' || cat === 'fruit';
+    })
     .reduce((s, i) => s + (i.price || 0) * i.quantity, 0);
 
   // Minimum Order Delivery Quantity Violations Check
@@ -2905,7 +2908,7 @@ function Checkout({
 
         {/* Coupon Code Section (Directly from reference page) */}
         <div className="mt-4 rounded-2xl border border-ink-200 bg-white p-3.5 shadow-2xs">
-          <form onSubmit={handleApplyCoupon} className="flex gap-2">
+          <div className="flex gap-2">
             <input
               type="text"
               value={couponCode}
@@ -2914,12 +2917,13 @@ function Checkout({
               className="input-field py-2 text-xs uppercase font-mono tracking-wider flex-1"
             />
             <button
-              type="submit"
+              type="button"
+              onClick={() => handleApplyCoupon({ preventDefault: () => {} } as React.FormEvent)}
               className="rounded-xl bg-[#2e7d32] px-5 py-2 text-xs font-bold text-white hover:bg-[#256629] shadow-soft shrink-0"
             >
               Apply
             </button>
-          </form>
+          </div>
           {couponMessage && (
             <p className={`mt-2 text-[11px] font-semibold ${couponApplied ? 'text-emerald-700' : 'text-amber-800'}`}>
               {couponMessage}
